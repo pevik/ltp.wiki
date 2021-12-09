@@ -17,6 +17,11 @@ https://github.com/linux-test-project/ltp/tree/master/doc/rules.tsv[doc/rules.ts
 you run 'make check' or 'make check-test' it will display these IDs as
 a reference.
 
+0. SPECIAL PARAGRAPH FOR TESTING
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+No more to update repository manually :).
+
 1. Guide to clean and understandable code
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
