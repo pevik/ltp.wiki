@@ -506,7 +506,7 @@ Formatting device with a filesystem
 'TST_FORMAT_DEVICE=1' can be used to format device before running the test.
 Uses '$TST_FS_TYPE' (used filesystem, by default ext2), '$TST_DEVICE' (used
 block device, usually prepared by 'TST_NEEDS_DEVICE=1'), '$TST_DEV_FS_OPTS'
-('mkfs' options *before* the device name) and '$TST_DEV_EXTRA_OPTS
+('mkfs' options *before* the device name) and '$TST_DEV_EXTRA_OPTS'
 (extra 'mkfs' options *after* the device name).
 Library internally uses 'tst_mkfs', which can be used for more complex setup.
 
