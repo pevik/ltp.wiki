@@ -195,16 +195,22 @@ simply by setting right '$TST_FOO'.
 |=============================================================================
 | Variable name            | Action done
 | 'TST_DEV_EXTRA_OPTS'     | Pass extra 'mkfs' options _after_ device name,
-|                          | use with 'TST_FORMAT_DEVICE=1'.
+                             to 'tst_mkfs', use with 'TST_FORMAT_DEVICE=1'.
 | 'TST_DEV_FS_OPTS'        | Pass 'mkfs' options _before_ the device name,
-|                          | use with 'TST_FORMAT_DEVICE=1'.
+                             to 'tst_mkfs', use with 'TST_FORMAT_DEVICE=1'.
 | 'TST_FORMAT_DEVICE'      | Format a block device with a filesystem, see
-|                          | https://github.com/linux-test-project/ltp/wiki/Shell-Test-API#formatting-device-with-a-filesystem[Formatting device with a filesystem]
-|                          | See also 'TST_DEV_EXTRA_OPTS', 'TST_DEV_FS_OPTS', 'TST_FS_TYPE'.
-|                          | Implies 'TST_NEEDS_DEVICE=1' (no need to set it).
+                             https://github.com/linux-test-project/ltp/wiki/Shell-Test-API#formatting-device-with-a-filesystem[Formatting device with a filesystem].
+                             See also 'TST_DEV_EXTRA_OPTS', 'TST_DEV_FS_OPTS', 'TST_FS_TYPE'.
+                             Implies 'TST_NEEDS_DEVICE=1' (no need to set it).
+| 'TST_DEVICE'             | Block device name for 'tst_mount' and 'tst_mkfs', see
+                             https://github.com/linux-test-project/ltp/wiki/Shell-Test-API#formatting-device-with-a-filesystem[Formatting device with a filesystem].
 | 'TST_FS_TYPE'            | Override the default filesystem to be used.
+| 'TST_MNTPOINT'           | Holds path to mountpoint used in 'tst_mount', see
+                             https://github.com/linux-test-project/ltp/wiki/Shell-Test-API#formatting-device-with-a-filesystem[Formatting device with a filesystem].
+| 'TST_MNT_PARAMS'         | Extra mount params for 'tst_mount', see
+                             https://github.com/linux-test-project/ltp/wiki/Shell-Test-API#formatting-device-with-a-filesystem[Formatting device with a filesystem].
 | 'TST_NEEDS_ROOT'         | Exit the test with 'TCONF' unless executed under root.
-|                          | Alternatively the 'tst_require_root' command can be used.
+                             Alternatively the 'tst_require_root' command can be used.
 | 'TST_NEEDS_TMPDIR'       | Create test temporary directory and cd into it.
 | 'TST_NEEDS_DEVICE'       | Prepare test temporary device, the path to testing
                              device is stored in '$TST_DEVICE' variable.
@@ -505,11 +511,10 @@ Formatting device with a filesystem
 +++++++++++++++++++++++++++++++++++
 
 'TST_FORMAT_DEVICE=1' can be used to format device before running the test.
-Uses '$TST_FS_TYPE' (used filesystem, by default ext2), '$TST_DEVICE' (used
-block device, usually prepared by 'TST_NEEDS_DEVICE=1'), '$TST_DEV_FS_OPTS'
-('mkfs' options _before_ the device name) and '$TST_DEV_EXTRA_OPTS'
-(extra 'mkfs' options _after_ the device name).
-Library internally uses 'tst_mkfs', which can be used for more complex setup.
+Uses '$TST_FS_TYPE' (by default ext2), '$TST_DEVICE' a block device to be
+formatted, usually prepared by the library (TST_NEEDS_DEVICE=1 must be set).
+'$TST_DEV_FS_OPTS' a 'mkfs' options _before_ the device path and
+'$TST_DEV_EXTRA_OPTS' extra 'mkfs'' options _after_ the device path.
 
 [source,sh]
 -------------------------------------------------------------------------------
@@ -518,7 +523,7 @@ TST_DEV_FS_OPTS="-b 1024 -O quota"
 TST_DEV_EXTRA_OPTS="5m"
 TST_TESTFUNC=test
 
-test1()
+test()
 {
 	tst_res TPASS "device formatted"
 }
