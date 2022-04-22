@@ -28,8 +28,8 @@ and in help output (`-h`) for both C and shell API.
 2.1 LTP-001: Sources have tst_ prefix
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-API source code is in headers 'include/*.h', 'include/lapi/*.h' (backward
-compatibility for old kernel and libc) and C sources in 'lib/*.c'.
+API source code is in headers in 'include/{empty}*.h', 'include/lapi/{empty}*.h'
+(backward compatibility for old kernel and libc) and C sources in 'lib/{empty}*.c'.
 Files have `tst_` prefix.
 
 2.2 LTP-002: TST_RET and TST_ERR are not modified
