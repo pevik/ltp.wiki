@@ -130,16 +130,10 @@ Cloning into 'ltp-full-YYYYMMDD'...
 done.
 ===== Update submodules =====
 Submodule 'tools/kirk' (https://github.com/linux-test-project/kirk.git) registered for path 'tools/kirk'
-Submodule 'tools/ltx/ltx-src' (https://github.com/linux-test-project/ltx.git) registered for path 'tools/ltx/ltx-src'
-Submodule 'tools/sparse/sparse-src' (git://git.kernel.org/pub/scm/devel/sparse/sparse.git) registered for path 'tools/sparse/sparse-src'
 ...
 ===== Generate configure script =====
 sed -n '1{s:LTP-:m4_define([LTP_VERSION],[:;s:$:]):;p;q}' VERSION > m4/ltp-version.m4
 aclocal -I m4
-autoconf
-autoheader
-automake -c -a
-configure.ac:21: installing './compile'
 ...
 make[1]: Leaving directory '/home/foo/ltp-release-YYYYMMDD/ltp-full-YYYYMMDD/testcases/open_posix_testsuite'
 ===== Generate tarballs =====
@@ -147,9 +141,6 @@ make[1]: Leaving directory '/home/foo/ltp-release-YYYYMMDD/ltp-full-YYYYMMDD/tes
 ===== Generate metadata documentation =====
 checking for a BSD-compatible install... /usr/bin/install -c
 ...
-asciidoctor -d book metadata.txt -b xhtml
-make[1]: Leaving directory '/home/foo/ltp-release-YYYYMMDD/ltp-full-YYYYMMDD/docparse'
-make: Leaving directory '/home/foo/ltp-release-YYYYMMDD/ltp-full-YYYYMMDD/metadata'
 'docparse/metadata.html' -> '/home/foo/ltp-release-YYYYMMDD/metadata.YYYYMMDD.html'
 Generated files are in '/home/foo/ltp-release-YYYYMMDD', upload them to github
 --------------------------------------------------------------------
