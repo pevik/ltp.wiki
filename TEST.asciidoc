@@ -148,8 +148,10 @@ Generated files are in '/home/foo/ltp-release-YYYYMMDD', upload them to github
 5. Upload the generated files to GitHub
 ---------------------------------------
 
-Click on 'releases' then switch to 'tags', then click on 'Add release notes'.
-There should be 'Attach binaries ...' link at the bottom of the page.
+Click on https://github.com/linux-test-project/ltp/releases[releases] then
+switch to https://github.com/linux-test-project/ltp/tags[tags], then click on
+'Add release notes'.  There should be 'Attach binaries ...' link at the
+bottom of the page.
 
 Don't forget to upload checksums for the tarballs and metadata documentation as well.
 
