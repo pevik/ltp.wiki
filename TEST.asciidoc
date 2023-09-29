@@ -4,7 +4,7 @@ LTP Release Procedure
 1. Release preparations
 -----------------------
 
-The release procedure generally takes a few weeks. In the first week or two
+The release procedure generally takes a few weeks. In the first week or two,
 patches that should go into the release are reviewed and possibly merged. These
 patches are either fixes or patches pointed out by the community.
 
@@ -18,13 +18,12 @@ architectures.
 Once the stabilization period has ended the time has finally come to proceed
 with the release.
 
-NOTE: The string YYYYMMDD should be substituted to the current date.
-
 2. Prepare the release notes
 ----------------------------
 
-Part of the preparation is also to write the release notes, which are then add
-to GitHub release and also send as announcement to various mailing list (see below).
+Part of the preparation is also to write the release notes, which are then
+added to the GitHub release and also sent as announcement to various mailing
+lists (see below).
 
 Have a look at https://lore.kernel.org/ltp/ZGNiQ1sMGvPU_ETp@yuki/ to get the
 idea how it should look.
@@ -41,6 +40,8 @@ git tag -s -a YYYYMMDD -m 'LTP YYYYMMDD'
 git push origin master:master
 git push origin YYYYMMDD
 --------------------------------------------------------------------
+
+NOTE: The string YYYYMMDD should be substituted to the current date.
 
 NOTE: You can use './tools/tag-release.sh' script to have the above automated.
       It allows you to verify the tag before pushing it and does other checks.
@@ -170,7 +171,7 @@ Don't forget to upload checksums for the tarballs and metadata documentation as 
 5. Send release announcement
 ----------------------------
 
-The announcement is send to:
+The announcement is sent to:
 
 * ltp at lists.linux.it
 * linux-kernel at vger.kernel.org
