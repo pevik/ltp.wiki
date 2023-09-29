@@ -50,7 +50,7 @@ NOTE: You can use './tools/tag-release.sh' script to have the above automated.
 --------------------------------------------------------------------
 $ ./tools/tag-release.sh
 ===== git push =====
-echo "new tag: 'YYYYMMDD', previous tag: '20230127'"
+new tag: 'YYYYMMDD', previous tag: '20230127'
 tag YYYYMMDD
 Tagger: Person-who-released LTP <foo@example.com>
 Date:   Tue May 16 07:08:27 2023 +0200
