@@ -135,7 +135,6 @@ Submodule 'tools/kirk' (https://github.com/linux-test-project/kirk.git) register
 sed -n '1{s:LTP-:m4_define([LTP_VERSION],[:;s:$:]):;p;q}' VERSION > m4/ltp-version.m4
 aclocal -I m4
 ...
-make[1]: Leaving directory '/home/foo/ltp-release-YYYYMMDD/ltp-full-YYYYMMDD/testcases/open_posix_testsuite'
 ===== Generate tarballs =====
 ===== Generate checksums =====
 ===== Generate metadata documentation =====
@@ -148,8 +147,8 @@ Generated files are in '/home/foo/ltp-release-YYYYMMDD', upload them to github
 5. Upload the generated files to GitHub
 ---------------------------------------
 
-Click on https://github.com/linux-test-project/ltp/releases[releases] then
-switch to https://github.com/linux-test-project/ltp/tags[tags], then click on
+Click on https://github.com/linux-test-project/ltp/releases['Releases'] then
+switch to https://github.com/linux-test-project/ltp/tags['Tags'], then click on
 'Add release notes'.  There should be 'Attach binaries ...' link at the
 bottom of the page.
 
