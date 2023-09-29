@@ -175,4 +175,4 @@ CCed to:
 
 * lwn at lwn.net
 * akpm at linux-foundation.org
-* torvalds at linux-foundation.org.
+* torvalds at linux-foundation.org
