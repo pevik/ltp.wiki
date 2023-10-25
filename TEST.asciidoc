@@ -1,189 +1,78 @@
-LTP Release Procedure
-=====================
+Supported kernel, libc, toolchain versions
+==========================================
 
-1. Release preparations
------------------------
+1. Build testing with GitHub Actions
+------------------------------------
 
-The release procedure generally takes a few weeks. In the first week or two,
-patches that should go into the release are reviewed and possibly merged. These
-patches are either fixes or patches pointed out by the community.
+We test master branch in https://github.com/linux-test-project/ltp/actions[GitHub Actions]
+to ensure LTP builds on various distributions including old, current and bleeding edge.
+We test both gcc and clang toolchains, various architectures with cross-compilation.
+For list of tested distros see
+https://github.com/linux-test-project/ltp/blob/master/.github/workflows/ci.yml[.github/workflows/ci.yml].
 
-Patch review, when finished, is followed by a git freeze, which is a period
-where only fixes are pushed to the git. During that period community is
-expected to run a LTP pre-release tests, reports problems, and/or send fixes to
-the mailing list. In this period we are especially making sure that there are
-no regressions in the test results on a wide range of distributions and
-architectures.
 
-Once the stabilization period has ended the time has finally come to proceed
-with the release.
+NOTE: GitHub Actions does only build testing, passing the CI means only that
+      the test compiles fine on variety of different distributions and releases.
+      GitHub Actions also uses the latest distribution image of a particular release.
 
-Before release check
-https://github.com/linux-test-project/ltp/blob/master/runtest/staging[`runtest/staging`]
-file, which contains tests of
-https://github.com/linux-test-project/ltp/wiki/Test-Writing-Guidelines#7-testing-pre-release-kernel-features[pre-release kernel features].
-If there was new kernel release, some of the entries may need to be moved to regular runtest files.
+1.1 Oldest tested distributions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-2. Prepare the release notes
-----------------------------
+[align="center",options="header"]
+|=====================================================================================
+| Distro                       | kernel  | glibc | gcc   | clang | Tested in GitHub CI
+| SLES 12-SP2                  | 4.4     | 2.22  | 4.8.5 | -     | no
+| Ubuntu 16.04 LTS xenial      | 4.4     | 2.23  | 5.3.1 | -     | yes
+| Ubuntu 18.04 LTS bionic      | 4.15    | 2.27  | 7.3.0 | -     | yes
+| Debian 10 oldstable (buster) | 4.19.37 | 2.28  | 8.3.0 | 7.0   | yes
+|=====================================================================================
 
-Part of the preparation is also to write the release notes, which are then
-added to the GitHub release and also sent as announcement to various mailing
-lists (see below).
+Older distributions are not officially supported, which means that it
+may or may not work. It all depends on your luck. It should be possible
+to compile latest LTP even on slightly older distributions than we
+support with a few manual tweaks, e.g. disabling manually tests for
+newly added syscalls, etc. Trivial fixes/workarounds may be accepted,
+but users are encouraged to move to a newer distro.
 
-Have a look at https://lore.kernel.org/ltp/ZGNiQ1sMGvPU_ETp@yuki/ to get the
-idea how it should look.
+If latest LTP cannot be compiled even with some amount of workarounds,
+you may result to older LTP releases, however these are _not_ supported
+in any way. Also if you are trying to run LTP on more than 10 years old
+distribution you may as well reconsider you life choices.
 
-Please fix typos in names or invalid emails in the 'Credit' section for users
-which have wrong git setup (e.g. 'via ltp <ltp@lists.linux.it>' or
-'@users.noreply.github.com'). This may change also the credit counting.
+1.2 Tested architectures
+~~~~~~~~~~~~~~~~~~~~~~~~
 
-3. Tag the git and push changes to github
------------------------------------------
+[align="center",options="header"]
+|==================================
+| arch          | build
+| x86_64        | native
+| x86 emulation | native
+| aarch64       | cross compilation
+| ppc64le       | cross compilation
+| s390x         | cross compilation
+|==================================
 
-[source,sh]
---------------------------------------------------------------------
-cd ltp
-echo YYYYMMDD > VERSION
-git commit -S -s -m 'LTP YYYYMMDD' VERSION
-git tag -s -a YYYYMMDD -m 'LTP YYYYMMDD'
-git push origin master:master
-git push origin YYYYMMDD
---------------------------------------------------------------------
+1.3 Minimal supported kernel version
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-NOTE: The string `YYYYMMDD` should be substituted to the current date.
+Minimal supported kernel version is 3.10.
 
-NOTE: You can use https://github.com/linux-test-project/ltp/blob/master/tools/tag-release.sh[`tools/tag-release.sh`]
-      script to have the above automated.
-      It allows you to verify the tag before pushing it and does other checks.
+1.4 Supported libc
+~~~~~~~~~~~~~~~~~~
 
-[source,sh]
---------------------------------------------------------------------
-$ ./tools/tag-release.sh
-===== git push =====
-new tag: 'YYYYMMDD', previous tag: '20230127'
-tag YYYYMMDD
-Tagger: Person-who-released LTP <foo@example.com>
-Date:   ...
+[align="center",options="header"]
+|==================================
+| Libc      | Note
+| https://www.gnu.org/software/libc/[GNU C Library (glibc)] | Targeted libc, tested both compilation and actual test results.
+| https://uclibc-ng.org/[uClibc-ng] | Although not being tested it should work as well as it attempt to maintain a glibc compatible interface.
+| https://www.uclibc.org/[uClibc]   | Older https://www.uclibc.org/[uClibc] might have problems.
+| https://musl.libc.org/[musl] | Not yet fully supported (see
+                                 https://github.com/linux-test-project/ltp/blob/master/ci/alpine.sh[CI script]
+                                 for list of files which need to be deleted in order to compile under musl).
+| binder (Android) | Please use https://android.googlesource.com/platform/external/ltp/[AOSP fork].
+|==================================
 
-LTP YYYYMMDD
------BEGIN PGP SIGNATURE-----
-...
------END PGP SIGNATURE-----
+1.5 Used C standard
+~~~~~~~~~~~~~~~~~~~
 
-commit 3ebc2dfa85c2445bb68d8c0d66e33c4da1e1b3a7
-gpg:                using RSA key ...
-...
-Primary key fingerprint: ...
-Author: Person-who-released LTP <foo@example.com>
-Date:   ...
-
-    LTP YYYYMMDD
-
-    Signed-off-by: Person-who-released LTP <foo@example.com>
-
-diff --git a/VERSION b/VERSION
-index af4c41fec..ae488c0e7 100644
---- a/VERSION
-+++ b/VERSION
-@@ -1 +1 @@
--20230127
-+YYYYMMDD
-
-Please check tag and signature. Proceed? [N/y]: y
-Pushing changes to upstream git. Proceed? [N/y]: y
-...
-To github.com:linux-test-project/ltp.git
- * [new tag]             YYYYMMDD -> YYYYMMDD
---------------------------------------------------------------------
-
-4. Prepare tarballs and metadata documentation
-----------------------------------------------
-
-[source,sh]
---------------------------------------------------------------------
-# clone already clonned git repository to new folder
-cd ..
-git clone ltp ltp-full-YYYYMMDD
-cd ltp-full-YYYYMMDD
-
-# update all submodules
-git submodule update --init
-
-# Generate configure script
-make autotools
-
-# Generate tarballs
-cd ..
-tar -cjf ltp-full-YYYYMMDD.tar.bz2 ltp-full-YYYYMMDD --exclude .git
-tar -cJf ltp-full-YYYYMMDD.tar.xz ltp-full-YYYYMMDD --exclude .git
-
-# Generate checksums
-md5 ltp-full-YYYYMMDD.tar.xz > ltp-full-YYYYMMDD.tar.xz.md5
-sha1 ltp-full-YYYYMMDD.tar.xz > ltp-full-YYYYMMDD.tar.xz.sha1
-sha256sum ltp-full-YYYYMMDD.tar.xz > ltp-full-YYYYMMDD.tar.xz.sha256
-
-# Generate metadata documentation
-./configure --with-metadata-generator=asciidoctor
-make -C metadata
-cp -v docparse/metadata.html ../metadata.YYYYMMDD.html
---------------------------------------------------------------------
-
-NOTE: You can use https://github.com/linux-test-project/ltp/blob/master/tools/create-tarballs-metadata.sh[`tools/create-tarballs-metadata.sh`]
-	  script to have the above automated. All generated files are placed in
-	  ltp-release-YYYYMMDD directory.
-
-[source,sh]
---------------------------------------------------------------------
-$ ./tools/create-tarballs-metadata.sh
-===== git clone =====
-Cloning into 'ltp-full-YYYYMMDD'...
-done.
-===== Update submodules =====
-Submodule 'tools/kirk' (https://github.com/linux-test-project/kirk.git) registered for path 'tools/kirk'
-...
-===== Generate configure script =====
-sed -n '1{s:LTP-:m4_define([LTP_VERSION],[:;s:$:]):;p;q}' VERSION > m4/ltp-version.m4
-aclocal -I m4
-...
-===== Generate tarballs =====
-===== Generate checksums =====
-===== Generate metadata documentation =====
-checking for a BSD-compatible install... /usr/bin/install -c
-...
-'docparse/metadata.html' -> '/home/foo/ltp-release-YYYYMMDD/metadata.YYYYMMDD.html'
-Generated files are in '/home/foo/ltp-release-YYYYMMDD', upload them to github
---------------------------------------------------------------------
-
-5. Create release in GitHub
----------------------------
-
-Click on https://github.com/linux-test-project/ltp/releases['Releases'], then
-switch to https://github.com/linux-test-project/ltp/tags['Tags'].
-You will see the new tag at the top of the tag lists.
-Click on it and then create release with 'Create release from tag' button
-on the top right side. Then:
-
-* Fill the release title and the release notes. Shell
-commands output in the 'Credit' section will require to add formatting.
-* *Upload tarballs, checksums and metadata documentation.*
-* Remove the preface (used only in the announcement).
-
-and click on 'Publish release'.
-
-5. Send release announcement
-----------------------------
-
-The announcement is sent to:
-
-* ltp at lists.linux.it
-* linux-kernel at vger.kernel.org
-* libc-alpha at sourceware.org (requires a subscription)
-
-CCed to:
-
-* lwn at lwn.net
-* akpm at linux-foundation.org
-* torvalds at linux-foundation.org
-
-Don't forget to replace `YYYYMMDD` in the link in the 'DOWNLOAD AND LINKS' section :).
+LTP compiles with '-std=gnu99'.
