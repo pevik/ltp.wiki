@@ -1,0 +1,20055 @@
+```c
+
+// SPDX-License-Identifier: GPL-2.0-or-later
+/************************************************
+ * GENERATED FILE: DO NOT EDIT/PATCH THIS FILE  *
+ *  change your arch specific .in file instead  *
+ ************************************************/
+
+/*
+ * Here we stick all the ugly *fallback* logic for linux
+ * system call numbers (those __NR_ thingies).
+ */
+
+#ifndef LAPI_SYSCALLS_H__
+#define LAPI_SYSCALLS_H__
+
+#include <errno.h>
+#include <sys/syscall.h>
+#include <asm/unistd.h>
+
+#ifdef TST_TEST_H__
+#define TST_SYSCALL_BRK__(NR, SNR) ({ \
+tst_brk(TCONF, \
+	"syscall(%d) " SNR " not supported on your arch", NR); \
+})
+#else
+inline static void dummy_cleanup(void) {}
+
+#define TST_SYSCALL_BRK__(NR, SNR) ({ \
+tst_brkm(TCONF, dummy_cleanup, \
+	"syscall(%d) " SNR " not supported on your arch", NR); \
+})
+#endif
+
+#define tst_syscall(NR, ...) ({ \
+intptr_t tst_ret; \
+if (NR == __LTP__NR_INVALID_SYSCALL) { \
+	errno = ENOSYS; \
+	tst_ret = -1; \
+} else { \
+	tst_ret = syscall(NR, ##__VA_ARGS__); \
+} \
+if (tst_ret == -1 && errno == ENOSYS) { \
+	TST_SYSCALL_BRK__(NR, #NR); \
+} \
+tst_ret; \
+})
+
+#define __LTP__NR_INVALID_SYSCALL -1
+
+#ifdef __arc__
+# ifndef __NR_io_setup
+#  define __NR_io_setup 0
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy 1
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 2
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel 3
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents 4
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr 5
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr 6
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr 7
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr 8
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr 9
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr 10
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr 11
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr 12
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr 13
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr 14
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr 15
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr 16
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd 17
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie 18
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 19
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 20
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl 21
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait 22
+# endif
+# ifndef __NR_dup
+#  define __NR_dup 23
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 24
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl 25
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 26
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch 27
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch 28
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 29
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set 30
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get 31
+# endif
+# ifndef __NR_flock
+#  define __NR_flock 32
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat 33
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat 34
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat 35
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat 36
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat 37
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat 38
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 39
+# endif
+# ifndef __NR_mount
+#  define __NR_mount 40
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root 41
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl 42
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs 43
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs 44
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate 45
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate 46
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate 47
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat 48
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir 49
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir 50
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot 51
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod 52
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat 53
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat 54
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown 55
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 56
+# endif
+# ifndef __NR_close
+#  define __NR_close 57
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup 58
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 59
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl 60
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 61
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek 62
+# endif
+# ifndef __NR_read
+#  define __NR_read 63
+# endif
+# ifndef __NR_write
+#  define __NR_write 64
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 65
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 66
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 67
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 68
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 69
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 70
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile 71
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 72
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll 73
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 74
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 75
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 76
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 77
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat 78
+# endif
+# ifndef __NR_fstatat
+#  define __NR_fstatat 79
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat 80
+# endif
+# ifndef __NR_sync
+#  define __NR_sync 81
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync 82
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync 83
+# endif
+# ifndef __NR_sync_file_range2
+#  define __NR_sync_file_range2 84
+# endif
+# ifndef __NR_sync_file_range
+#  define __NR_sync_file_range 84
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create 85
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime 86
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime 87
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat 88
+# endif
+# ifndef __NR_acct
+#  define __NR_acct 89
+# endif
+# ifndef __NR_capget
+#  define __NR_capget 90
+# endif
+# ifndef __NR_capset
+#  define __NR_capset 91
+# endif
+# ifndef __NR_personality
+#  define __NR_personality 92
+# endif
+# ifndef __NR_exit
+#  define __NR_exit 93
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group 94
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 95
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address 96
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare 97
+# endif
+# ifndef __NR_futex
+#  define __NR_futex 98
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 99
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 100
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep 101
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer 102
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer 103
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 104
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module 105
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module 106
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 107
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime 108
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun 109
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime 110
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete 111
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime 112
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime 113
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres 114
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep 115
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog 116
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 117
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam 118
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler 119
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler 120
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam 121
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity 122
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity 123
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield 124
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max 125
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min 126
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval 127
+# endif
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall 128
+# endif
+# ifndef __NR_kill
+#  define __NR_kill 129
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill 130
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill 131
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 132
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend 133
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 134
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask 135
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 136
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 137
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 138
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 139
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority 140
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority 141
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot 142
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid 143
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid 144
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid 145
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid 146
+# endif
+# ifndef __NR_setresuid
+#  define __NR_setresuid 147
+# endif
+# ifndef __NR_getresuid
+#  define __NR_getresuid 148
+# endif
+# ifndef __NR_setresgid
+#  define __NR_setresgid 149
+# endif
+# ifndef __NR_getresgid
+#  define __NR_getresgid 150
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid 151
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid 152
+# endif
+# ifndef __NR_times
+#  define __NR_times 153
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid 154
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid 155
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid 156
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid 157
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups 158
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups 159
+# endif
+# ifndef __NR_uname
+#  define __NR_uname 160
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname 161
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname 162
+# endif
+# ifndef __NR_getrlimit
+#  define __NR_getrlimit 163
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit 164
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage 165
+# endif
+# ifndef __NR_umask
+#  define __NR_umask 166
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl 167
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu 168
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday 169
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday 170
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex 171
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid 172
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid 173
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid 174
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid 175
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid 176
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid 177
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid 178
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo 179
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open 180
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink 181
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend 182
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive 183
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 184
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr 185
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget 186
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl 187
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv 188
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd 189
+# endif
+# ifndef __NR_semget
+#  define __NR_semget 190
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl 191
+# endif
+# ifndef __NR_semtimedop
+#  define __NR_semtimedop 192
+# endif
+# ifndef __NR_semop
+#  define __NR_semop 193
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget 194
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl 195
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat 196
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt 197
+# endif
+# ifndef __NR_socket
+#  define __NR_socket 198
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair 199
+# endif
+# ifndef __NR_bind
+#  define __NR_bind 200
+# endif
+# ifndef __NR_listen
+#  define __NR_listen 201
+# endif
+# ifndef __NR_accept
+#  define __NR_accept 202
+# endif
+# ifndef __NR_connect
+#  define __NR_connect 203
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname 204
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername 205
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto 206
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 207
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 208
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 209
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown 210
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 211
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 212
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead 213
+# endif
+# ifndef __NR_brk
+#  define __NR_brk 214
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap 215
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap 216
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key 217
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key 218
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl 219
+# endif
+# ifndef __NR_clone
+#  define __NR_clone 220
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 221
+# endif
+# ifndef __NR_mmap
+#  define __NR_mmap 222
+# endif
+# ifndef __NR_fadvise64
+#  define __NR_fadvise64 223
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon 224
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff 225
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect 226
+# endif
+# ifndef __NR_msync
+#  define __NR_msync 227
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock 228
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock 229
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall 230
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall 231
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore 232
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise 233
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages 234
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind 235
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy 236
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy 237
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages 238
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 239
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 240
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open 241
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 242
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 243
+# endif
+# ifndef __NR_cacheflush
+#  define __NR_cacheflush 244
+# endif
+# ifndef __NR_arc_settls
+#  define __NR_arc_settls 245
+# endif
+# ifndef __NR_arc_gettls
+#  define __NR_arc_gettls 246
+# endif
+# ifndef __NR_sysfs
+#  define __NR_sysfs 247
+# endif
+# ifndef __NR_arc_usr_cmpxchg
+#  define __NR_arc_usr_cmpxchg 248
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 260
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 261
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init 262
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark 263
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at 264
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at 265
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime 266
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 267
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 268
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 269
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 270
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 271
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp 272
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom 278
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 279
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf 280
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 281
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd 282
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 283
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 284
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 285
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 286
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 287
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect 288
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc 289
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free 290
+# endif
+# ifndef __NR_statx
+#  define __NR_statx 291
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents 292
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq 293
+# endif
+# ifndef __NR_kexec_file_load
+#  define __NR_kexec_file_load 294
+# endif
+# ifndef __NR_clock_gettime64
+#  define __NR_clock_gettime64 403
+# endif
+# ifndef __NR_clock_settime64
+#  define __NR_clock_settime64 404
+# endif
+# ifndef __NR_clock_adjtime64
+#  define __NR_clock_adjtime64 405
+# endif
+# ifndef __NR_clock_getres_time64
+#  define __NR_clock_getres_time64 406
+# endif
+# ifndef __NR_clock_nanosleep_time64
+#  define __NR_clock_nanosleep_time64 407
+# endif
+# ifndef __NR_timer_gettime64
+#  define __NR_timer_gettime64 408
+# endif
+# ifndef __NR_timer_settime64
+#  define __NR_timer_settime64 409
+# endif
+# ifndef __NR_timerfd_gettime64
+#  define __NR_timerfd_gettime64 410
+# endif
+# ifndef __NR_timerfd_settime64
+#  define __NR_timerfd_settime64 411
+# endif
+# ifndef __NR_utimensat_time64
+#  define __NR_utimensat_time64 412
+# endif
+# ifndef __NR_pselect6_time64
+#  define __NR_pselect6_time64 413
+# endif
+# ifndef __NR_ppoll_time64
+#  define __NR_ppoll_time64 414
+# endif
+# ifndef __NR_io_pgetevents_time64
+#  define __NR_io_pgetevents_time64 416
+# endif
+# ifndef __NR_recvmmsg_time64
+#  define __NR_recvmmsg_time64 417
+# endif
+# ifndef __NR_mq_timedsend_time64
+#  define __NR_mq_timedsend_time64 418
+# endif
+# ifndef __NR_mq_timedreceive_time64
+#  define __NR_mq_timedreceive_time64 419
+# endif
+# ifndef __NR_semtimedop_time64
+#  define __NR_semtimedop_time64 420
+# endif
+# ifndef __NR_rt_sigtimedwait_time64
+#  define __NR_rt_sigtimedwait_time64 421
+# endif
+# ifndef __NR_futex_time64
+#  define __NR_futex_time64 422
+# endif
+# ifndef __NR_sched_rr_get_interval_time64
+#  define __NR_sched_rr_get_interval_time64 423
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 424
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 425
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 426
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 427
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 428
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 429
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 430
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 431
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 432
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 433
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 434
+# endif
+# ifndef __NR_clone3
+#  define __NR_clone3 435
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 436
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 437
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd 438
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 439
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 441
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 443
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 444
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 445
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 446
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 449
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 451
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 452
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 462
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 457
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 458
+# endif
+#endif
+
+
+#ifdef __aarch64__
+# ifndef __NR_io_setup
+#  define __NR_io_setup 0
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy 1
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 2
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel 3
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents 4
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr 5
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr 6
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr 7
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr 8
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr 9
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr 10
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr 11
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr 12
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr 13
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr 14
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr 15
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr 16
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd 17
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie 18
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 19
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 20
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl 21
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait 22
+# endif
+# ifndef __NR_dup
+#  define __NR_dup 23
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 24
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl 25
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 26
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch 27
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch 28
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 29
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set 30
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get 31
+# endif
+# ifndef __NR_flock
+#  define __NR_flock 32
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat 33
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat 34
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat 35
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat 36
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat 37
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat 38
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 39
+# endif
+# ifndef __NR_mount
+#  define __NR_mount 40
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root 41
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl 42
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs 43
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs 44
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate 45
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate 46
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate 47
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat 48
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir 49
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir 50
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot 51
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod 52
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat 53
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat 54
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown 55
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 56
+# endif
+# ifndef __NR_close
+#  define __NR_close 57
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup 58
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 59
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl 60
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 61
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek 62
+# endif
+# ifndef __NR_read
+#  define __NR_read 63
+# endif
+# ifndef __NR_write
+#  define __NR_write 64
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 65
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 66
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 67
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 68
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 69
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 70
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile 71
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 72
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll 73
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 74
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 75
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 76
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 77
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat 78
+# endif
+# ifndef __NR_fstatat
+#  define __NR_fstatat 79
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat 80
+# endif
+# ifndef __NR_sync
+#  define __NR_sync 81
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync 82
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync 83
+# endif
+# ifndef __NR_sync_file_range2
+#  define __NR_sync_file_range2 84
+# endif
+# ifndef __NR_sync_file_range
+#  define __NR_sync_file_range 84
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create 85
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime 86
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime 87
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat 88
+# endif
+# ifndef __NR_acct
+#  define __NR_acct 89
+# endif
+# ifndef __NR_capget
+#  define __NR_capget 90
+# endif
+# ifndef __NR_capset
+#  define __NR_capset 91
+# endif
+# ifndef __NR_personality
+#  define __NR_personality 92
+# endif
+# ifndef __NR_exit
+#  define __NR_exit 93
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group 94
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 95
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address 96
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare 97
+# endif
+# ifndef __NR_futex
+#  define __NR_futex 98
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 99
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 100
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep 101
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer 102
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer 103
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 104
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module 105
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module 106
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 107
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime 108
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun 109
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime 110
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete 111
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime 112
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime 113
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres 114
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep 115
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog 116
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 117
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam 118
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler 119
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler 120
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam 121
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity 122
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity 123
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield 124
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max 125
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min 126
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval 127
+# endif
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall 128
+# endif
+# ifndef __NR_kill
+#  define __NR_kill 129
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill 130
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill 131
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 132
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend 133
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 134
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask 135
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 136
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 137
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 138
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 139
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority 140
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority 141
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot 142
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid 143
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid 144
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid 145
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid 146
+# endif
+# ifndef __NR_setresuid
+#  define __NR_setresuid 147
+# endif
+# ifndef __NR_getresuid
+#  define __NR_getresuid 148
+# endif
+# ifndef __NR_setresgid
+#  define __NR_setresgid 149
+# endif
+# ifndef __NR_getresgid
+#  define __NR_getresgid 150
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid 151
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid 152
+# endif
+# ifndef __NR_times
+#  define __NR_times 153
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid 154
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid 155
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid 156
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid 157
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups 158
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups 159
+# endif
+# ifndef __NR_uname
+#  define __NR_uname 160
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname 161
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname 162
+# endif
+# ifndef __NR_getrlimit
+#  define __NR_getrlimit 163
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit 164
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage 165
+# endif
+# ifndef __NR_umask
+#  define __NR_umask 166
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl 167
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu 168
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday 169
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday 170
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex 171
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid 172
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid 173
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid 174
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid 175
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid 176
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid 177
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid 178
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo 179
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open 180
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink 181
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend 182
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive 183
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 184
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr 185
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget 186
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl 187
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv 188
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd 189
+# endif
+# ifndef __NR_semget
+#  define __NR_semget 190
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl 191
+# endif
+# ifndef __NR_semtimedop
+#  define __NR_semtimedop 192
+# endif
+# ifndef __NR_semop
+#  define __NR_semop 193
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget 194
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl 195
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat 196
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt 197
+# endif
+# ifndef __NR_socket
+#  define __NR_socket 198
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair 199
+# endif
+# ifndef __NR_bind
+#  define __NR_bind 200
+# endif
+# ifndef __NR_listen
+#  define __NR_listen 201
+# endif
+# ifndef __NR_accept
+#  define __NR_accept 202
+# endif
+# ifndef __NR_connect
+#  define __NR_connect 203
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname 204
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername 205
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto 206
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 207
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 208
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 209
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown 210
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 211
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 212
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead 213
+# endif
+# ifndef __NR_brk
+#  define __NR_brk 214
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap 215
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap 216
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key 217
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key 218
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl 219
+# endif
+# ifndef __NR_clone
+#  define __NR_clone 220
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 221
+# endif
+# ifndef __NR_mmap
+#  define __NR_mmap 222
+# endif
+# ifndef __NR_fadvise64
+#  define __NR_fadvise64 223
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon 224
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff 225
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect 226
+# endif
+# ifndef __NR_msync
+#  define __NR_msync 227
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock 228
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock 229
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall 230
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall 231
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore 232
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise 233
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages 234
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind 235
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy 236
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy 237
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages 238
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 239
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 240
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open 241
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 242
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 243
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 260
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 261
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init 262
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark 263
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at 264
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at 265
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime 266
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 267
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 268
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 269
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 270
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 271
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp 272
+# endif
+# ifndef __NR_finit_module
+#  define __NR_finit_module 273
+# endif
+# ifndef __NR_sched_setattr
+#  define __NR_sched_setattr 274
+# endif
+# ifndef __NR_sched_getattr
+#  define __NR_sched_getattr 275
+# endif
+# ifndef __NR_renameat2
+#  define __NR_renameat2 276
+# endif
+# ifndef __NR_seccomp
+#  define __NR_seccomp 277
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom 278
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 279
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf 280
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 281
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd 282
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 283
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 284
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 285
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 286
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 287
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect 288
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc 289
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free 290
+# endif
+# ifndef __NR_statx
+#  define __NR_statx 291
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents 292
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq 293
+# endif
+# ifndef __NR_kexec_file_load
+#  define __NR_kexec_file_load 294
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 424
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 425
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 426
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 427
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 428
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 429
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 430
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 431
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 432
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 433
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 434
+# endif
+# ifndef __NR_clone3
+#  define __NR_clone3 435
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 436
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 437
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd 438
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 439
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 441
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 443
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 444
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 445
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 446
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 449
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 451
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 452
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 462
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 457
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 458
+# endif
+# ifndef __NR__sysctl
+#  define __NR__sysctl 1078
+# endif
+#endif
+
+
+#ifdef __arm__
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall (__NR_SYSCALL_BASE+ 0)
+# endif
+# ifndef __NR_exit
+#  define __NR_exit (__NR_SYSCALL_BASE+ 1)
+# endif
+# ifndef __NR_fork
+#  define __NR_fork (__NR_SYSCALL_BASE+ 2)
+# endif
+# ifndef __NR_read
+#  define __NR_read (__NR_SYSCALL_BASE+ 3)
+# endif
+# ifndef __NR_write
+#  define __NR_write (__NR_SYSCALL_BASE+ 4)
+# endif
+# ifndef __NR_open
+#  define __NR_open (__NR_SYSCALL_BASE+ 5)
+# endif
+# ifndef __NR_close
+#  define __NR_close (__NR_SYSCALL_BASE+ 6)
+# endif
+# ifndef __NR_creat
+#  define __NR_creat (__NR_SYSCALL_BASE+ 8)
+# endif
+# ifndef __NR_link
+#  define __NR_link (__NR_SYSCALL_BASE+ 9)
+# endif
+# ifndef __NR_unlink
+#  define __NR_unlink (__NR_SYSCALL_BASE+ 10)
+# endif
+# ifndef __NR_execve
+#  define __NR_execve (__NR_SYSCALL_BASE+ 11)
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir (__NR_SYSCALL_BASE+ 12)
+# endif
+# ifndef __NR_mknod
+#  define __NR_mknod (__NR_SYSCALL_BASE+ 14)
+# endif
+# ifndef __NR_chmod
+#  define __NR_chmod (__NR_SYSCALL_BASE+ 15)
+# endif
+# ifndef __NR_lchown
+#  define __NR_lchown (__NR_SYSCALL_BASE+ 16)
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek (__NR_SYSCALL_BASE+ 19)
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid (__NR_SYSCALL_BASE+ 20)
+# endif
+# ifndef __NR_mount
+#  define __NR_mount (__NR_SYSCALL_BASE+ 21)
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid (__NR_SYSCALL_BASE+ 23)
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid (__NR_SYSCALL_BASE+ 24)
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace (__NR_SYSCALL_BASE+ 26)
+# endif
+# ifndef __NR_pause
+#  define __NR_pause (__NR_SYSCALL_BASE+ 29)
+# endif
+# ifndef __NR_access
+#  define __NR_access (__NR_SYSCALL_BASE+ 33)
+# endif
+# ifndef __NR_nice
+#  define __NR_nice (__NR_SYSCALL_BASE+ 34)
+# endif
+# ifndef __NR_sync
+#  define __NR_sync (__NR_SYSCALL_BASE+ 36)
+# endif
+# ifndef __NR_kill
+#  define __NR_kill (__NR_SYSCALL_BASE+ 37)
+# endif
+# ifndef __NR_rename
+#  define __NR_rename (__NR_SYSCALL_BASE+ 38)
+# endif
+# ifndef __NR_mkdir
+#  define __NR_mkdir (__NR_SYSCALL_BASE+ 39)
+# endif
+# ifndef __NR_rmdir
+#  define __NR_rmdir (__NR_SYSCALL_BASE+ 40)
+# endif
+# ifndef __NR_dup
+#  define __NR_dup (__NR_SYSCALL_BASE+ 41)
+# endif
+# ifndef __NR_pipe
+#  define __NR_pipe (__NR_SYSCALL_BASE+ 42)
+# endif
+# ifndef __NR_times
+#  define __NR_times (__NR_SYSCALL_BASE+ 43)
+# endif
+# ifndef __NR_brk
+#  define __NR_brk (__NR_SYSCALL_BASE+ 45)
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid (__NR_SYSCALL_BASE+ 46)
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid (__NR_SYSCALL_BASE+ 47)
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid (__NR_SYSCALL_BASE+ 49)
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid (__NR_SYSCALL_BASE+ 50)
+# endif
+# ifndef __NR_acct
+#  define __NR_acct (__NR_SYSCALL_BASE+ 51)
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 (__NR_SYSCALL_BASE+ 52)
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl (__NR_SYSCALL_BASE+ 54)
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl (__NR_SYSCALL_BASE+ 55)
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid (__NR_SYSCALL_BASE+ 57)
+# endif
+# ifndef __NR_umask
+#  define __NR_umask (__NR_SYSCALL_BASE+ 60)
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot (__NR_SYSCALL_BASE+ 61)
+# endif
+# ifndef __NR_ustat
+#  define __NR_ustat (__NR_SYSCALL_BASE+ 62)
+# endif
+# ifndef __NR_dup2
+#  define __NR_dup2 (__NR_SYSCALL_BASE+ 63)
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid (__NR_SYSCALL_BASE+ 64)
+# endif
+# ifndef __NR_getpgrp
+#  define __NR_getpgrp (__NR_SYSCALL_BASE+ 65)
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid (__NR_SYSCALL_BASE+ 66)
+# endif
+# ifndef __NR_sigaction
+#  define __NR_sigaction (__NR_SYSCALL_BASE+ 67)
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid (__NR_SYSCALL_BASE+ 70)
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid (__NR_SYSCALL_BASE+ 71)
+# endif
+# ifndef __NR_sigsuspend
+#  define __NR_sigsuspend (__NR_SYSCALL_BASE+ 72)
+# endif
+# ifndef __NR_sigpending
+#  define __NR_sigpending (__NR_SYSCALL_BASE+ 73)
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname (__NR_SYSCALL_BASE+ 74)
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit (__NR_SYSCALL_BASE+ 75)
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage (__NR_SYSCALL_BASE+ 77)
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday (__NR_SYSCALL_BASE+ 78)
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday (__NR_SYSCALL_BASE+ 79)
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups (__NR_SYSCALL_BASE+ 80)
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups (__NR_SYSCALL_BASE+ 81)
+# endif
+# ifndef __NR_symlink
+#  define __NR_symlink (__NR_SYSCALL_BASE+ 83)
+# endif
+# ifndef __NR_readlink
+#  define __NR_readlink (__NR_SYSCALL_BASE+ 85)
+# endif
+# ifndef __NR_uselib
+#  define __NR_uselib (__NR_SYSCALL_BASE+ 86)
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon (__NR_SYSCALL_BASE+ 87)
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot (__NR_SYSCALL_BASE+ 88)
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap (__NR_SYSCALL_BASE+ 91)
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate (__NR_SYSCALL_BASE+ 92)
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate (__NR_SYSCALL_BASE+ 93)
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod (__NR_SYSCALL_BASE+ 94)
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown (__NR_SYSCALL_BASE+ 95)
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority (__NR_SYSCALL_BASE+ 96)
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority (__NR_SYSCALL_BASE+ 97)
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs (__NR_SYSCALL_BASE+ 99)
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs (__NR_SYSCALL_BASE+100)
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog (__NR_SYSCALL_BASE+103)
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer (__NR_SYSCALL_BASE+104)
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer (__NR_SYSCALL_BASE+105)
+# endif
+# ifndef __NR_stat
+#  define __NR_stat (__NR_SYSCALL_BASE+106)
+# endif
+# ifndef __NR_lstat
+#  define __NR_lstat (__NR_SYSCALL_BASE+107)
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat (__NR_SYSCALL_BASE+108)
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup (__NR_SYSCALL_BASE+111)
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 (__NR_SYSCALL_BASE+114)
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff (__NR_SYSCALL_BASE+115)
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo (__NR_SYSCALL_BASE+116)
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync (__NR_SYSCALL_BASE+118)
+# endif
+# ifndef __NR_sigreturn
+#  define __NR_sigreturn (__NR_SYSCALL_BASE+119)
+# endif
+# ifndef __NR_clone
+#  define __NR_clone (__NR_SYSCALL_BASE+120)
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname (__NR_SYSCALL_BASE+121)
+# endif
+# ifndef __NR_uname
+#  define __NR_uname (__NR_SYSCALL_BASE+122)
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex (__NR_SYSCALL_BASE+124)
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect (__NR_SYSCALL_BASE+125)
+# endif
+# ifndef __NR_sigprocmask
+#  define __NR_sigprocmask (__NR_SYSCALL_BASE+126)
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module (__NR_SYSCALL_BASE+128)
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module (__NR_SYSCALL_BASE+129)
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl (__NR_SYSCALL_BASE+131)
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid (__NR_SYSCALL_BASE+132)
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir (__NR_SYSCALL_BASE+133)
+# endif
+# ifndef __NR_bdflush
+#  define __NR_bdflush (__NR_SYSCALL_BASE+134)
+# endif
+# ifndef __NR_sysfs
+#  define __NR_sysfs (__NR_SYSCALL_BASE+135)
+# endif
+# ifndef __NR_personality
+#  define __NR_personality (__NR_SYSCALL_BASE+136)
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid (__NR_SYSCALL_BASE+138)
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid (__NR_SYSCALL_BASE+139)
+# endif
+# ifndef __NR__llseek
+#  define __NR__llseek (__NR_SYSCALL_BASE+140)
+# endif
+# ifndef __NR_getdents
+#  define __NR_getdents (__NR_SYSCALL_BASE+141)
+# endif
+# ifndef __NR__newselect
+#  define __NR__newselect (__NR_SYSCALL_BASE+142)
+# endif
+# ifndef __NR_flock
+#  define __NR_flock (__NR_SYSCALL_BASE+143)
+# endif
+# ifndef __NR_msync
+#  define __NR_msync (__NR_SYSCALL_BASE+144)
+# endif
+# ifndef __NR_readv
+#  define __NR_readv (__NR_SYSCALL_BASE+145)
+# endif
+# ifndef __NR_writev
+#  define __NR_writev (__NR_SYSCALL_BASE+146)
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid (__NR_SYSCALL_BASE+147)
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync (__NR_SYSCALL_BASE+148)
+# endif
+# ifndef __NR__sysctl
+#  define __NR__sysctl (__NR_SYSCALL_BASE+149)
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock (__NR_SYSCALL_BASE+150)
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock (__NR_SYSCALL_BASE+151)
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall (__NR_SYSCALL_BASE+152)
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall (__NR_SYSCALL_BASE+153)
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam (__NR_SYSCALL_BASE+154)
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam (__NR_SYSCALL_BASE+155)
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler (__NR_SYSCALL_BASE+156)
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler (__NR_SYSCALL_BASE+157)
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield (__NR_SYSCALL_BASE+158)
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max (__NR_SYSCALL_BASE+159)
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min (__NR_SYSCALL_BASE+160)
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval (__NR_SYSCALL_BASE+161)
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep (__NR_SYSCALL_BASE+162)
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap (__NR_SYSCALL_BASE+163)
+# endif
+# ifndef __NR_setresuid
+#  define __NR_setresuid (__NR_SYSCALL_BASE+164)
+# endif
+# ifndef __NR_getresuid
+#  define __NR_getresuid (__NR_SYSCALL_BASE+165)
+# endif
+# ifndef __NR_poll
+#  define __NR_poll (__NR_SYSCALL_BASE+168)
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl (__NR_SYSCALL_BASE+169)
+# endif
+# ifndef __NR_setresgid
+#  define __NR_setresgid (__NR_SYSCALL_BASE+170)
+# endif
+# ifndef __NR_getresgid
+#  define __NR_getresgid (__NR_SYSCALL_BASE+171)
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl (__NR_SYSCALL_BASE+172)
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn (__NR_SYSCALL_BASE+173)
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction (__NR_SYSCALL_BASE+174)
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask (__NR_SYSCALL_BASE+175)
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending (__NR_SYSCALL_BASE+176)
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait (__NR_SYSCALL_BASE+177)
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo (__NR_SYSCALL_BASE+178)
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend (__NR_SYSCALL_BASE+179)
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 (__NR_SYSCALL_BASE+180)
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 (__NR_SYSCALL_BASE+181)
+# endif
+# ifndef __NR_chown
+#  define __NR_chown (__NR_SYSCALL_BASE+182)
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd (__NR_SYSCALL_BASE+183)
+# endif
+# ifndef __NR_capget
+#  define __NR_capget (__NR_SYSCALL_BASE+184)
+# endif
+# ifndef __NR_capset
+#  define __NR_capset (__NR_SYSCALL_BASE+185)
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack (__NR_SYSCALL_BASE+186)
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile (__NR_SYSCALL_BASE+187)
+# endif
+# ifndef __NR_vfork
+#  define __NR_vfork (__NR_SYSCALL_BASE+190)
+# endif
+# ifndef __NR_ugetrlimit
+#  define __NR_ugetrlimit (__NR_SYSCALL_BASE+191)
+# endif
+# ifndef __NR_mmap2
+#  define __NR_mmap2 (__NR_SYSCALL_BASE+192)
+# endif
+# ifndef __NR_truncate64
+#  define __NR_truncate64 (__NR_SYSCALL_BASE+193)
+# endif
+# ifndef __NR_ftruncate64
+#  define __NR_ftruncate64 (__NR_SYSCALL_BASE+194)
+# endif
+# ifndef __NR_stat64
+#  define __NR_stat64 (__NR_SYSCALL_BASE+195)
+# endif
+# ifndef __NR_lstat64
+#  define __NR_lstat64 (__NR_SYSCALL_BASE+196)
+# endif
+# ifndef __NR_fstat64
+#  define __NR_fstat64 (__NR_SYSCALL_BASE+197)
+# endif
+# ifndef __NR_lchown32
+#  define __NR_lchown32 (__NR_SYSCALL_BASE+198)
+# endif
+# ifndef __NR_getuid32
+#  define __NR_getuid32 (__NR_SYSCALL_BASE+199)
+# endif
+# ifndef __NR_getgid32
+#  define __NR_getgid32 (__NR_SYSCALL_BASE+200)
+# endif
+# ifndef __NR_geteuid32
+#  define __NR_geteuid32 (__NR_SYSCALL_BASE+201)
+# endif
+# ifndef __NR_getegid32
+#  define __NR_getegid32 (__NR_SYSCALL_BASE+202)
+# endif
+# ifndef __NR_setreuid32
+#  define __NR_setreuid32 (__NR_SYSCALL_BASE+203)
+# endif
+# ifndef __NR_setregid32
+#  define __NR_setregid32 (__NR_SYSCALL_BASE+204)
+# endif
+# ifndef __NR_getgroups32
+#  define __NR_getgroups32 (__NR_SYSCALL_BASE+205)
+# endif
+# ifndef __NR_setgroups32
+#  define __NR_setgroups32 (__NR_SYSCALL_BASE+206)
+# endif
+# ifndef __NR_fchown32
+#  define __NR_fchown32 (__NR_SYSCALL_BASE+207)
+# endif
+# ifndef __NR_setresuid32
+#  define __NR_setresuid32 (__NR_SYSCALL_BASE+208)
+# endif
+# ifndef __NR_getresuid32
+#  define __NR_getresuid32 (__NR_SYSCALL_BASE+209)
+# endif
+# ifndef __NR_setresgid32
+#  define __NR_setresgid32 (__NR_SYSCALL_BASE+210)
+# endif
+# ifndef __NR_getresgid32
+#  define __NR_getresgid32 (__NR_SYSCALL_BASE+211)
+# endif
+# ifndef __NR_chown32
+#  define __NR_chown32 (__NR_SYSCALL_BASE+212)
+# endif
+# ifndef __NR_setuid32
+#  define __NR_setuid32 (__NR_SYSCALL_BASE+213)
+# endif
+# ifndef __NR_setgid32
+#  define __NR_setgid32 (__NR_SYSCALL_BASE+214)
+# endif
+# ifndef __NR_setfsuid32
+#  define __NR_setfsuid32 (__NR_SYSCALL_BASE+215)
+# endif
+# ifndef __NR_setfsgid32
+#  define __NR_setfsgid32 (__NR_SYSCALL_BASE+216)
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 (__NR_SYSCALL_BASE+217)
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root (__NR_SYSCALL_BASE+218)
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore (__NR_SYSCALL_BASE+219)
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise (__NR_SYSCALL_BASE+220)
+# endif
+# ifndef __NR_fcntl64
+#  define __NR_fcntl64 (__NR_SYSCALL_BASE+221)
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid (__NR_SYSCALL_BASE+224)
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead (__NR_SYSCALL_BASE+225)
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr (__NR_SYSCALL_BASE+226)
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr (__NR_SYSCALL_BASE+227)
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr (__NR_SYSCALL_BASE+228)
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr (__NR_SYSCALL_BASE+229)
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr (__NR_SYSCALL_BASE+230)
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr (__NR_SYSCALL_BASE+231)
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr (__NR_SYSCALL_BASE+232)
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr (__NR_SYSCALL_BASE+233)
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr (__NR_SYSCALL_BASE+234)
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr (__NR_SYSCALL_BASE+235)
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr (__NR_SYSCALL_BASE+236)
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr (__NR_SYSCALL_BASE+237)
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill (__NR_SYSCALL_BASE+238)
+# endif
+# ifndef __NR_sendfile64
+#  define __NR_sendfile64 (__NR_SYSCALL_BASE+239)
+# endif
+# ifndef __NR_futex
+#  define __NR_futex (__NR_SYSCALL_BASE+240)
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity (__NR_SYSCALL_BASE+241)
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity (__NR_SYSCALL_BASE+242)
+# endif
+# ifndef __NR_io_setup
+#  define __NR_io_setup (__NR_SYSCALL_BASE+243)
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy (__NR_SYSCALL_BASE+244)
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents (__NR_SYSCALL_BASE+245)
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit (__NR_SYSCALL_BASE+246)
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel (__NR_SYSCALL_BASE+247)
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group (__NR_SYSCALL_BASE+248)
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie (__NR_SYSCALL_BASE+249)
+# endif
+# ifndef __NR_epoll_create
+#  define __NR_epoll_create (__NR_SYSCALL_BASE+250)
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl (__NR_SYSCALL_BASE+251)
+# endif
+# ifndef __NR_epoll_wait
+#  define __NR_epoll_wait (__NR_SYSCALL_BASE+252)
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages (__NR_SYSCALL_BASE+253)
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address (__NR_SYSCALL_BASE+256)
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create (__NR_SYSCALL_BASE+257)
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime (__NR_SYSCALL_BASE+258)
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime (__NR_SYSCALL_BASE+259)
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun (__NR_SYSCALL_BASE+260)
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete (__NR_SYSCALL_BASE+261)
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime (__NR_SYSCALL_BASE+262)
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime (__NR_SYSCALL_BASE+263)
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres (__NR_SYSCALL_BASE+264)
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep (__NR_SYSCALL_BASE+265)
+# endif
+# ifndef __NR_statfs64
+#  define __NR_statfs64 (__NR_SYSCALL_BASE+266)
+# endif
+# ifndef __NR_fstatfs64
+#  define __NR_fstatfs64 (__NR_SYSCALL_BASE+267)
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill (__NR_SYSCALL_BASE+268)
+# endif
+# ifndef __NR_utimes
+#  define __NR_utimes (__NR_SYSCALL_BASE+269)
+# endif
+# ifndef __NR_arm_fadvise64_64
+#  define __NR_arm_fadvise64_64 (__NR_SYSCALL_BASE+270)
+# endif
+# ifndef __NR_pciconfig_iobase
+#  define __NR_pciconfig_iobase (__NR_SYSCALL_BASE+271)
+# endif
+# ifndef __NR_pciconfig_read
+#  define __NR_pciconfig_read (__NR_SYSCALL_BASE+272)
+# endif
+# ifndef __NR_pciconfig_write
+#  define __NR_pciconfig_write (__NR_SYSCALL_BASE+273)
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open (__NR_SYSCALL_BASE+274)
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink (__NR_SYSCALL_BASE+275)
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend (__NR_SYSCALL_BASE+276)
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive (__NR_SYSCALL_BASE+277)
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify (__NR_SYSCALL_BASE+278)
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr (__NR_SYSCALL_BASE+279)
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid (__NR_SYSCALL_BASE+280)
+# endif
+# ifndef __NR_socket
+#  define __NR_socket (__NR_SYSCALL_BASE+281)
+# endif
+# ifndef __NR_bind
+#  define __NR_bind (__NR_SYSCALL_BASE+282)
+# endif
+# ifndef __NR_connect
+#  define __NR_connect (__NR_SYSCALL_BASE+283)
+# endif
+# ifndef __NR_listen
+#  define __NR_listen (__NR_SYSCALL_BASE+284)
+# endif
+# ifndef __NR_accept
+#  define __NR_accept (__NR_SYSCALL_BASE+285)
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname (__NR_SYSCALL_BASE+286)
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername (__NR_SYSCALL_BASE+287)
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair (__NR_SYSCALL_BASE+288)
+# endif
+# ifndef __NR_send
+#  define __NR_send (__NR_SYSCALL_BASE+289)
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto (__NR_SYSCALL_BASE+290)
+# endif
+# ifndef __NR_recv
+#  define __NR_recv (__NR_SYSCALL_BASE+291)
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom (__NR_SYSCALL_BASE+292)
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown (__NR_SYSCALL_BASE+293)
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt (__NR_SYSCALL_BASE+294)
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt (__NR_SYSCALL_BASE+295)
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg (__NR_SYSCALL_BASE+296)
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg (__NR_SYSCALL_BASE+297)
+# endif
+# ifndef __NR_semop
+#  define __NR_semop (__NR_SYSCALL_BASE+298)
+# endif
+# ifndef __NR_semget
+#  define __NR_semget (__NR_SYSCALL_BASE+299)
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl (__NR_SYSCALL_BASE+300)
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd (__NR_SYSCALL_BASE+301)
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv (__NR_SYSCALL_BASE+302)
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget (__NR_SYSCALL_BASE+303)
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl (__NR_SYSCALL_BASE+304)
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat (__NR_SYSCALL_BASE+305)
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt (__NR_SYSCALL_BASE+306)
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget (__NR_SYSCALL_BASE+307)
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl (__NR_SYSCALL_BASE+308)
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key (__NR_SYSCALL_BASE+309)
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key (__NR_SYSCALL_BASE+310)
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl (__NR_SYSCALL_BASE+311)
+# endif
+# ifndef __NR_semtimedop
+#  define __NR_semtimedop (__NR_SYSCALL_BASE+312)
+# endif
+# ifndef __NR_vserver
+#  define __NR_vserver (__NR_SYSCALL_BASE+313)
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set (__NR_SYSCALL_BASE+314)
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get (__NR_SYSCALL_BASE+315)
+# endif
+# ifndef __NR_inotify_init
+#  define __NR_inotify_init (__NR_SYSCALL_BASE+316)
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch (__NR_SYSCALL_BASE+317)
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch (__NR_SYSCALL_BASE+318)
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind (__NR_SYSCALL_BASE+319)
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy (__NR_SYSCALL_BASE+320)
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy (__NR_SYSCALL_BASE+321)
+# endif
+# ifndef __NR_openat
+#  define __NR_openat (__NR_SYSCALL_BASE+322)
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat (__NR_SYSCALL_BASE+323)
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat (__NR_SYSCALL_BASE+324)
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat (__NR_SYSCALL_BASE+325)
+# endif
+# ifndef __NR_futimesat
+#  define __NR_futimesat (__NR_SYSCALL_BASE+326)
+# endif
+# ifndef __NR_fstatat64
+#  define __NR_fstatat64 (__NR_SYSCALL_BASE+327)
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat (__NR_SYSCALL_BASE+328)
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat (__NR_SYSCALL_BASE+329)
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat (__NR_SYSCALL_BASE+330)
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat (__NR_SYSCALL_BASE+331)
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat (__NR_SYSCALL_BASE+332)
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat (__NR_SYSCALL_BASE+333)
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat (__NR_SYSCALL_BASE+334)
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 (__NR_SYSCALL_BASE+335)
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll (__NR_SYSCALL_BASE+336)
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare (__NR_SYSCALL_BASE+337)
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list (__NR_SYSCALL_BASE+338)
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list (__NR_SYSCALL_BASE+339)
+# endif
+# ifndef __NR_splice
+#  define __NR_splice (__NR_SYSCALL_BASE+340)
+# endif
+# ifndef __NR_arm_sync_file_range
+#  define __NR_arm_sync_file_range (__NR_SYSCALL_BASE+341)
+# endif
+# ifndef __NR_sync_file_range2
+#  define __NR_sync_file_range2 __NR_arm_sync_file_range
+# endif
+# ifndef __NR_tee
+#  define __NR_tee (__NR_SYSCALL_BASE+342)
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice (__NR_SYSCALL_BASE+343)
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages (__NR_SYSCALL_BASE+344)
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu (__NR_SYSCALL_BASE+345)
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait (__NR_SYSCALL_BASE+346)
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load (__NR_SYSCALL_BASE+347)
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat (__NR_SYSCALL_BASE+348)
+# endif
+# ifndef __NR_signalfd
+#  define __NR_signalfd (__NR_SYSCALL_BASE+349)
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create (__NR_SYSCALL_BASE+350)
+# endif
+# ifndef __NR_eventfd
+#  define __NR_eventfd (__NR_SYSCALL_BASE+351)
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate (__NR_SYSCALL_BASE+352)
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime (__NR_SYSCALL_BASE+353)
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime (__NR_SYSCALL_BASE+354)
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 (__NR_SYSCALL_BASE+355)
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 (__NR_SYSCALL_BASE+356)
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 (__NR_SYSCALL_BASE+357)
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 (__NR_SYSCALL_BASE+358)
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 (__NR_SYSCALL_BASE+359)
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 (__NR_SYSCALL_BASE+360)
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv (__NR_SYSCALL_BASE+361)
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev (__NR_SYSCALL_BASE+362)
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo (__NR_SYSCALL_BASE+363)
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open (__NR_SYSCALL_BASE+364)
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg (__NR_SYSCALL_BASE+365)
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 (__NR_SYSCALL_BASE+366)
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init (__NR_SYSCALL_BASE+367)
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark (__NR_SYSCALL_BASE+368)
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 (__NR_SYSCALL_BASE+369)
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at (__NR_SYSCALL_BASE+370)
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at (__NR_SYSCALL_BASE+371)
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime (__NR_SYSCALL_BASE+372)
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs (__NR_SYSCALL_BASE+373)
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg (__NR_SYSCALL_BASE+374)
+# endif
+# ifndef __NR_setns
+#  define __NR_setns (__NR_SYSCALL_BASE+375)
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv (__NR_SYSCALL_BASE+376)
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev (__NR_SYSCALL_BASE+377)
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp (__NR_SYSCALL_BASE+378)
+# endif
+# ifndef __NR_finit_module
+#  define __NR_finit_module (__NR_SYSCALL_BASE+379)
+# endif
+# ifndef __NR_sched_setattr
+#  define __NR_sched_setattr (__NR_SYSCALL_BASE+380)
+# endif
+# ifndef __NR_sched_getattr
+#  define __NR_sched_getattr (__NR_SYSCALL_BASE+381)
+# endif
+# ifndef __NR_renameat2
+#  define __NR_renameat2 (__NR_SYSCALL_BASE+382)
+# endif
+# ifndef __NR_seccomp
+#  define __NR_seccomp (__NR_SYSCALL_BASE+383)
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom (__NR_SYSCALL_BASE+384)
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create (__NR_SYSCALL_BASE+385)
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf (__NR_SYSCALL_BASE+386)
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat (__NR_SYSCALL_BASE+387)
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd (__NR_SYSCALL_BASE+388)
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier (__NR_SYSCALL_BASE+389)
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 (__NR_SYSCALL_BASE+390)
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range (__NR_SYSCALL_BASE+391)
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 (__NR_SYSCALL_BASE+392)
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 (__NR_SYSCALL_BASE+393)
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect (__NR_SYSCALL_BASE+394)
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc (__NR_SYSCALL_BASE+395)
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free (__NR_SYSCALL_BASE+396)
+# endif
+# ifndef __NR_statx
+#  define __NR_statx (__NR_SYSCALL_BASE+397)
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq (__NR_SYSCALL_BASE+398)
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents (__NR_SYSCALL_BASE+399)
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages (__NR_SYSCALL_BASE+400)
+# endif
+# ifndef __NR_kexec_file_load
+#  define __NR_kexec_file_load (__NR_SYSCALL_BASE+401)
+# endif
+# ifndef __NR_clock_gettime64
+#  define __NR_clock_gettime64 (__NR_SYSCALL_BASE+403)
+# endif
+# ifndef __NR_clock_settime64
+#  define __NR_clock_settime64 (__NR_SYSCALL_BASE+404)
+# endif
+# ifndef __NR_clock_adjtime64
+#  define __NR_clock_adjtime64 (__NR_SYSCALL_BASE+405)
+# endif
+# ifndef __NR_clock_getres_time64
+#  define __NR_clock_getres_time64 (__NR_SYSCALL_BASE+406)
+# endif
+# ifndef __NR_clock_nanosleep_time64
+#  define __NR_clock_nanosleep_time64 (__NR_SYSCALL_BASE+407)
+# endif
+# ifndef __NR_timer_gettime64
+#  define __NR_timer_gettime64 (__NR_SYSCALL_BASE+408)
+# endif
+# ifndef __NR_timer_settime64
+#  define __NR_timer_settime64 (__NR_SYSCALL_BASE+409)
+# endif
+# ifndef __NR_timerfd_gettime64
+#  define __NR_timerfd_gettime64 (__NR_SYSCALL_BASE+410)
+# endif
+# ifndef __NR_timerfd_settime64
+#  define __NR_timerfd_settime64 (__NR_SYSCALL_BASE+411)
+# endif
+# ifndef __NR_utimensat_time64
+#  define __NR_utimensat_time64 (__NR_SYSCALL_BASE+412)
+# endif
+# ifndef __NR_pselect6_time64
+#  define __NR_pselect6_time64 (__NR_SYSCALL_BASE+413)
+# endif
+# ifndef __NR_ppoll_time64
+#  define __NR_ppoll_time64 (__NR_SYSCALL_BASE+414)
+# endif
+# ifndef __NR_io_pgetevents_time64
+#  define __NR_io_pgetevents_time64 (__NR_SYSCALL_BASE+416)
+# endif
+# ifndef __NR_recvmmsg_time64
+#  define __NR_recvmmsg_time64 (__NR_SYSCALL_BASE+417)
+# endif
+# ifndef __NR_mq_timedsend_time64
+#  define __NR_mq_timedsend_time64 (__NR_SYSCALL_BASE+418)
+# endif
+# ifndef __NR_mq_timedreceive_time64
+#  define __NR_mq_timedreceive_time64 (__NR_SYSCALL_BASE+419)
+# endif
+# ifndef __NR_semtimedop_time64
+#  define __NR_semtimedop_time64 (__NR_SYSCALL_BASE+420)
+# endif
+# ifndef __NR_rt_sigtimedwait_time64
+#  define __NR_rt_sigtimedwait_time64 (__NR_SYSCALL_BASE+421)
+# endif
+# ifndef __NR_futex_time64
+#  define __NR_futex_time64 (__NR_SYSCALL_BASE+422)
+# endif
+# ifndef __NR_sched_rr_get_interval_time64
+#  define __NR_sched_rr_get_interval_time64 (__NR_SYSCALL_BASE+423)
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal (__NR_SYSCALL_BASE+424)
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup (__NR_SYSCALL_BASE+425)
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter (__NR_SYSCALL_BASE+426)
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register (__NR_SYSCALL_BASE+427)
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree (__NR_SYSCALL_BASE+428)
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount (__NR_SYSCALL_BASE+429)
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen (__NR_SYSCALL_BASE+430)
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig (__NR_SYSCALL_BASE+431)
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount (__NR_SYSCALL_BASE+432)
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick (__NR_SYSCALL_BASE+433)
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open (__NR_SYSCALL_BASE+434)
+# endif
+# ifndef __NR_clone3
+#  define __NR_clone3 (__NR_SYSCALL_BASE+435)
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range (__NR_SYSCALL_BASE+436)
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 (__NR_SYSCALL_BASE+437)
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd (__NR_SYSCALL_BASE+438)
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 (__NR_SYSCALL_BASE+439)
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 (__NR_SYSCALL_BASE+441)
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd (__NR_SYSCALL_BASE+443)
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset (__NR_SYSCALL_BASE+444)
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule (__NR_SYSCALL_BASE+445)
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self (__NR_SYSCALL_BASE+446)
+# endif
+# ifndef __NR_memfd_secret
+#  define __NR_memfd_secret (__NR_SYSCALL_BASE+447)
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv (__NR_SYSCALL_BASE+449)
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat (__NR_SYSCALL_BASE+451)
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 (__NR_SYSCALL_BASE+452)
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal (__NR_SYSCALL_BASE+462)
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount (__NR_SYSCALL_BASE+457)
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount (__NR_SYSCALL_BASE+458)
+# endif
+#endif
+
+
+#ifdef __i386__
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall 0
+# endif
+# ifndef __NR_exit
+#  define __NR_exit 1
+# endif
+# ifndef __NR_fork
+#  define __NR_fork 2
+# endif
+# ifndef __NR_read
+#  define __NR_read 3
+# endif
+# ifndef __NR_write
+#  define __NR_write 4
+# endif
+# ifndef __NR_open
+#  define __NR_open 5
+# endif
+# ifndef __NR_close
+#  define __NR_close 6
+# endif
+# ifndef __NR_waitpid
+#  define __NR_waitpid 7
+# endif
+# ifndef __NR_creat
+#  define __NR_creat 8
+# endif
+# ifndef __NR_link
+#  define __NR_link 9
+# endif
+# ifndef __NR_unlink
+#  define __NR_unlink 10
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 11
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir 12
+# endif
+# ifndef __NR_time
+#  define __NR_time 13
+# endif
+# ifndef __NR_mknod
+#  define __NR_mknod 14
+# endif
+# ifndef __NR_chmod
+#  define __NR_chmod 15
+# endif
+# ifndef __NR_lchown
+#  define __NR_lchown 16
+# endif
+# ifndef __NR_break
+#  define __NR_break 17
+# endif
+# ifndef __NR_oldstat
+#  define __NR_oldstat 18
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek 19
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid 20
+# endif
+# ifndef __NR_mount
+#  define __NR_mount 21
+# endif
+# ifndef __NR_umount
+#  define __NR_umount 22
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid 23
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid 24
+# endif
+# ifndef __NR_stime
+#  define __NR_stime 25
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 26
+# endif
+# ifndef __NR_alarm
+#  define __NR_alarm 27
+# endif
+# ifndef __NR_oldfstat
+#  define __NR_oldfstat 28
+# endif
+# ifndef __NR_pause
+#  define __NR_pause 29
+# endif
+# ifndef __NR_utime
+#  define __NR_utime 30
+# endif
+# ifndef __NR_stty
+#  define __NR_stty 31
+# endif
+# ifndef __NR_gtty
+#  define __NR_gtty 32
+# endif
+# ifndef __NR_access
+#  define __NR_access 33
+# endif
+# ifndef __NR_nice
+#  define __NR_nice 34
+# endif
+# ifndef __NR_ftime
+#  define __NR_ftime 35
+# endif
+# ifndef __NR_sync
+#  define __NR_sync 36
+# endif
+# ifndef __NR_kill
+#  define __NR_kill 37
+# endif
+# ifndef __NR_rename
+#  define __NR_rename 38
+# endif
+# ifndef __NR_mkdir
+#  define __NR_mkdir 39
+# endif
+# ifndef __NR_rmdir
+#  define __NR_rmdir 40
+# endif
+# ifndef __NR_dup
+#  define __NR_dup 41
+# endif
+# ifndef __NR_pipe
+#  define __NR_pipe 42
+# endif
+# ifndef __NR_times
+#  define __NR_times 43
+# endif
+# ifndef __NR_prof
+#  define __NR_prof 44
+# endif
+# ifndef __NR_brk
+#  define __NR_brk 45
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid 46
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid 47
+# endif
+# ifndef __NR_signal
+#  define __NR_signal 48
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid 49
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid 50
+# endif
+# ifndef __NR_acct
+#  define __NR_acct 51
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 52
+# endif
+# ifndef __NR_lock
+#  define __NR_lock 53
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 54
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl 55
+# endif
+# ifndef __NR_mpx
+#  define __NR_mpx 56
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid 57
+# endif
+# ifndef __NR_ulimit
+#  define __NR_ulimit 58
+# endif
+# ifndef __NR_oldolduname
+#  define __NR_oldolduname 59
+# endif
+# ifndef __NR_umask
+#  define __NR_umask 60
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot 61
+# endif
+# ifndef __NR_ustat
+#  define __NR_ustat 62
+# endif
+# ifndef __NR_dup2
+#  define __NR_dup2 63
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid 64
+# endif
+# ifndef __NR_getpgrp
+#  define __NR_getpgrp 65
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid 66
+# endif
+# ifndef __NR_sigaction
+#  define __NR_sigaction 67
+# endif
+# ifndef __NR_sgetmask
+#  define __NR_sgetmask 68
+# endif
+# ifndef __NR_ssetmask
+#  define __NR_ssetmask 69
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid 70
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid 71
+# endif
+# ifndef __NR_sigsuspend
+#  define __NR_sigsuspend 72
+# endif
+# ifndef __NR_sigpending
+#  define __NR_sigpending 73
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname 74
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit 75
+# endif
+# ifndef __NR_getrlimit
+#  define __NR_getrlimit 76
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage 77
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday 78
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday 79
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups 80
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups 81
+# endif
+# ifndef __NR_select
+#  define __NR_select 82
+# endif
+# ifndef __NR_symlink
+#  define __NR_symlink 83
+# endif
+# ifndef __NR_oldlstat
+#  define __NR_oldlstat 84
+# endif
+# ifndef __NR_readlink
+#  define __NR_readlink 85
+# endif
+# ifndef __NR_uselib
+#  define __NR_uselib 86
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon 87
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot 88
+# endif
+# ifndef __NR_readdir
+#  define __NR_readdir 89
+# endif
+# ifndef __NR_mmap
+#  define __NR_mmap 90
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap 91
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate 92
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate 93
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod 94
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown 95
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority 96
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority 97
+# endif
+# ifndef __NR_profil
+#  define __NR_profil 98
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs 99
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs 100
+# endif
+# ifndef __NR_ioperm
+#  define __NR_ioperm 101
+# endif
+# ifndef __NR_socketcall
+#  define __NR_socketcall 102
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog 103
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer 104
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer 105
+# endif
+# ifndef __NR_stat
+#  define __NR_stat 106
+# endif
+# ifndef __NR_lstat
+#  define __NR_lstat 107
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat 108
+# endif
+# ifndef __NR_olduname
+#  define __NR_olduname 109
+# endif
+# ifndef __NR_iopl
+#  define __NR_iopl 110
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup 111
+# endif
+# ifndef __NR_idle
+#  define __NR_idle 112
+# endif
+# ifndef __NR_vm86old
+#  define __NR_vm86old 113
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 114
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff 115
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo 116
+# endif
+# ifndef __NR_ipc
+#  define __NR_ipc 117
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync 118
+# endif
+# ifndef __NR_sigreturn
+#  define __NR_sigreturn 119
+# endif
+# ifndef __NR_clone
+#  define __NR_clone 120
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname 121
+# endif
+# ifndef __NR_uname
+#  define __NR_uname 122
+# endif
+# ifndef __NR_modify_ldt
+#  define __NR_modify_ldt 123
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex 124
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect 125
+# endif
+# ifndef __NR_sigprocmask
+#  define __NR_sigprocmask 126
+# endif
+# ifndef __NR_create_module
+#  define __NR_create_module 127
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module 128
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module 129
+# endif
+# ifndef __NR_get_kernel_syms
+#  define __NR_get_kernel_syms 130
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl 131
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid 132
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir 133
+# endif
+# ifndef __NR_bdflush
+#  define __NR_bdflush 134
+# endif
+# ifndef __NR_sysfs
+#  define __NR_sysfs 135
+# endif
+# ifndef __NR_personality
+#  define __NR_personality 136
+# endif
+# ifndef __NR_afs_syscall
+#  define __NR_afs_syscall 137
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid 138
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid 139
+# endif
+# ifndef __NR__llseek
+#  define __NR__llseek 140
+# endif
+# ifndef __NR_getdents
+#  define __NR_getdents 141
+# endif
+# ifndef __NR__newselect
+#  define __NR__newselect 142
+# endif
+# ifndef __NR_flock
+#  define __NR_flock 143
+# endif
+# ifndef __NR_msync
+#  define __NR_msync 144
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 145
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 146
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid 147
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync 148
+# endif
+# ifndef __NR__sysctl
+#  define __NR__sysctl 149
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock 150
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock 151
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall 152
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall 153
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam 154
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam 155
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler 156
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler 157
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield 158
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max 159
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min 160
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval 161
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep 162
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap 163
+# endif
+# ifndef __NR_setresuid
+#  define __NR_setresuid 164
+# endif
+# ifndef __NR_getresuid
+#  define __NR_getresuid 165
+# endif
+# ifndef __NR_vm86
+#  define __NR_vm86 166
+# endif
+# ifndef __NR_query_module
+#  define __NR_query_module 167
+# endif
+# ifndef __NR_poll
+#  define __NR_poll 168
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl 169
+# endif
+# ifndef __NR_setresgid
+#  define __NR_setresgid 170
+# endif
+# ifndef __NR_getresgid
+#  define __NR_getresgid 171
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl 172
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 173
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 174
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask 175
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 176
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 177
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 178
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend 179
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 180
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 181
+# endif
+# ifndef __NR_chown
+#  define __NR_chown 182
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd 183
+# endif
+# ifndef __NR_capget
+#  define __NR_capget 184
+# endif
+# ifndef __NR_capset
+#  define __NR_capset 185
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 186
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile 187
+# endif
+# ifndef __NR_getpmsg
+#  define __NR_getpmsg 188
+# endif
+# ifndef __NR_putpmsg
+#  define __NR_putpmsg 189
+# endif
+# ifndef __NR_vfork
+#  define __NR_vfork 190
+# endif
+# ifndef __NR_ugetrlimit
+#  define __NR_ugetrlimit 191
+# endif
+# ifndef __NR_mmap2
+#  define __NR_mmap2 192
+# endif
+# ifndef __NR_truncate64
+#  define __NR_truncate64 193
+# endif
+# ifndef __NR_ftruncate64
+#  define __NR_ftruncate64 194
+# endif
+# ifndef __NR_stat64
+#  define __NR_stat64 195
+# endif
+# ifndef __NR_lstat64
+#  define __NR_lstat64 196
+# endif
+# ifndef __NR_fstat64
+#  define __NR_fstat64 197
+# endif
+# ifndef __NR_lchown32
+#  define __NR_lchown32 198
+# endif
+# ifndef __NR_getuid32
+#  define __NR_getuid32 199
+# endif
+# ifndef __NR_getgid32
+#  define __NR_getgid32 200
+# endif
+# ifndef __NR_geteuid32
+#  define __NR_geteuid32 201
+# endif
+# ifndef __NR_getegid32
+#  define __NR_getegid32 202
+# endif
+# ifndef __NR_setreuid32
+#  define __NR_setreuid32 203
+# endif
+# ifndef __NR_setregid32
+#  define __NR_setregid32 204
+# endif
+# ifndef __NR_getgroups32
+#  define __NR_getgroups32 205
+# endif
+# ifndef __NR_setgroups32
+#  define __NR_setgroups32 206
+# endif
+# ifndef __NR_fchown32
+#  define __NR_fchown32 207
+# endif
+# ifndef __NR_setresuid32
+#  define __NR_setresuid32 208
+# endif
+# ifndef __NR_getresuid32
+#  define __NR_getresuid32 209
+# endif
+# ifndef __NR_setresgid32
+#  define __NR_setresgid32 210
+# endif
+# ifndef __NR_getresgid32
+#  define __NR_getresgid32 211
+# endif
+# ifndef __NR_chown32
+#  define __NR_chown32 212
+# endif
+# ifndef __NR_setuid32
+#  define __NR_setuid32 213
+# endif
+# ifndef __NR_setgid32
+#  define __NR_setgid32 214
+# endif
+# ifndef __NR_setfsuid32
+#  define __NR_setfsuid32 215
+# endif
+# ifndef __NR_setfsgid32
+#  define __NR_setfsgid32 216
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root 217
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore 218
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise 219
+# endif
+# ifndef __NR_madvise1
+#  define __NR_madvise1 219
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 220
+# endif
+# ifndef __NR_fcntl64
+#  define __NR_fcntl64 221
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid 224
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead 225
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr 226
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr 227
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr 228
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr 229
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr 230
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr 231
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr 232
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr 233
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr 234
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr 235
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr 236
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr 237
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill 238
+# endif
+# ifndef __NR_sendfile64
+#  define __NR_sendfile64 239
+# endif
+# ifndef __NR_futex
+#  define __NR_futex 240
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity 241
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity 242
+# endif
+# ifndef __NR_set_thread_area
+#  define __NR_set_thread_area 243
+# endif
+# ifndef __NR_get_thread_area
+#  define __NR_get_thread_area 244
+# endif
+# ifndef __NR_io_setup
+#  define __NR_io_setup 245
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy 246
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents 247
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 248
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel 249
+# endif
+# ifndef __NR_fadvise64
+#  define __NR_fadvise64 250
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group 252
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie 253
+# endif
+# ifndef __NR_epoll_create
+#  define __NR_epoll_create 254
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl 255
+# endif
+# ifndef __NR_epoll_wait
+#  define __NR_epoll_wait 256
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages 257
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address 258
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 259
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime 260
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime 261
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun 262
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete 263
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime 264
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime 265
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres 266
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep 267
+# endif
+# ifndef __NR_statfs64
+#  define __NR_statfs64 268
+# endif
+# ifndef __NR_fstatfs64
+#  define __NR_fstatfs64 269
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill 270
+# endif
+# ifndef __NR_utimes
+#  define __NR_utimes 271
+# endif
+# ifndef __NR_fadvise64_64
+#  define __NR_fadvise64_64 272
+# endif
+# ifndef __NR_vserver
+#  define __NR_vserver 273
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind 274
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy 275
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy 276
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open 277
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink 278
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend 279
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive 280
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 281
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr 282
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 283
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 284
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key 286
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key 287
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl 288
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set 289
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get 290
+# endif
+# ifndef __NR_inotify_init
+#  define __NR_inotify_init 291
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch 292
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch 293
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages 294
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 295
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat 296
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat 297
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat 298
+# endif
+# ifndef __NR_futimesat
+#  define __NR_futimesat 299
+# endif
+# ifndef __NR_fstatat64
+#  define __NR_fstatat64 300
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat 301
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat 302
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat 303
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat 304
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat 305
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat 306
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat 307
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 308
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll 309
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare 310
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 311
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 312
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 313
+# endif
+# ifndef __NR_sync_file_range
+#  define __NR_sync_file_range 314
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 315
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 316
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 317
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu 318
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait 319
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat 320
+# endif
+# ifndef __NR_signalfd
+#  define __NR_signalfd 321
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create 322
+# endif
+# ifndef __NR_eventfd
+#  define __NR_eventfd 323
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate 324
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime 325
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime 326
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 327
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 328
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 329
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 330
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 331
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 332
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 333
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 334
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 335
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open 336
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 337
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init 338
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark 339
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 340
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at 341
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at 342
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime 343
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 344
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 345
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 346
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 347
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 348
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp 349
+# endif
+# ifndef __NR_finit_module
+#  define __NR_finit_module 350
+# endif
+# ifndef __NR_sched_setattr
+#  define __NR_sched_setattr 351
+# endif
+# ifndef __NR_sched_getattr
+#  define __NR_sched_getattr 352
+# endif
+# ifndef __NR_renameat2
+#  define __NR_renameat2 353
+# endif
+# ifndef __NR_seccomp
+#  define __NR_seccomp 354
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom 355
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 356
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf 357
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 358
+# endif
+# ifndef __NR_socket
+#  define __NR_socket 359
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair 360
+# endif
+# ifndef __NR_bind
+#  define __NR_bind 361
+# endif
+# ifndef __NR_connect
+#  define __NR_connect 362
+# endif
+# ifndef __NR_listen
+#  define __NR_listen 363
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 364
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 365
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 366
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname 367
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername 368
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto 369
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 370
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 371
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 372
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown 373
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd 374
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 375
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 376
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 377
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 378
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 379
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect 380
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc 381
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free 382
+# endif
+# ifndef __NR_statx
+#  define __NR_statx 383
+# endif
+# ifndef __NR_arch_prctl
+#  define __NR_arch_prctl 384
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents 385
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq 386
+# endif
+# ifndef __NR_semget
+#  define __NR_semget 393
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl 394
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget 395
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl 396
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat 397
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt 398
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget 399
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd 400
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv 401
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl 402
+# endif
+# ifndef __NR_clock_gettime64
+#  define __NR_clock_gettime64 403
+# endif
+# ifndef __NR_clock_settime64
+#  define __NR_clock_settime64 404
+# endif
+# ifndef __NR_clock_adjtime64
+#  define __NR_clock_adjtime64 405
+# endif
+# ifndef __NR_clock_getres_time64
+#  define __NR_clock_getres_time64 406
+# endif
+# ifndef __NR_clock_nanosleep_time64
+#  define __NR_clock_nanosleep_time64 407
+# endif
+# ifndef __NR_timer_gettime64
+#  define __NR_timer_gettime64 408
+# endif
+# ifndef __NR_timer_settime64
+#  define __NR_timer_settime64 409
+# endif
+# ifndef __NR_timerfd_gettime64
+#  define __NR_timerfd_gettime64 410
+# endif
+# ifndef __NR_timerfd_settime64
+#  define __NR_timerfd_settime64 411
+# endif
+# ifndef __NR_utimensat_time64
+#  define __NR_utimensat_time64 412
+# endif
+# ifndef __NR_pselect6_time64
+#  define __NR_pselect6_time64 413
+# endif
+# ifndef __NR_ppoll_time64
+#  define __NR_ppoll_time64 414
+# endif
+# ifndef __NR_io_pgetevents_time64
+#  define __NR_io_pgetevents_time64 416
+# endif
+# ifndef __NR_recvmmsg_time64
+#  define __NR_recvmmsg_time64 417
+# endif
+# ifndef __NR_mq_timedsend_time64
+#  define __NR_mq_timedsend_time64 418
+# endif
+# ifndef __NR_mq_timedreceive_time64
+#  define __NR_mq_timedreceive_time64 419
+# endif
+# ifndef __NR_semtimedop_time64
+#  define __NR_semtimedop_time64 420
+# endif
+# ifndef __NR_rt_sigtimedwait_time64
+#  define __NR_rt_sigtimedwait_time64 421
+# endif
+# ifndef __NR_futex_time64
+#  define __NR_futex_time64 422
+# endif
+# ifndef __NR_sched_rr_get_interval_time64
+#  define __NR_sched_rr_get_interval_time64 423
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 424
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 425
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 426
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 427
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 428
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 429
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 430
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 431
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 432
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 433
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 434
+# endif
+# ifndef __NR_clone3
+#  define __NR_clone3 435
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 436
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 437
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd 438
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 439
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 441
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 443
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 444
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 445
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 446
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 449
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 451
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 452
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 462
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 457
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 458
+# endif
+#endif
+
+
+#ifdef __ia64__
+# ifndef __NR_ni_syscall
+#  define __NR_ni_syscall 1024
+# endif
+# ifndef __NR_exit
+#  define __NR_exit 1025
+# endif
+# ifndef __NR_read
+#  define __NR_read 1026
+# endif
+# ifndef __NR_write
+#  define __NR_write 1027
+# endif
+# ifndef __NR_open
+#  define __NR_open 1028
+# endif
+# ifndef __NR_close
+#  define __NR_close 1029
+# endif
+# ifndef __NR_creat
+#  define __NR_creat 1030
+# endif
+# ifndef __NR_link
+#  define __NR_link 1031
+# endif
+# ifndef __NR_unlink
+#  define __NR_unlink 1032
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 1033
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir 1034
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir 1035
+# endif
+# ifndef __NR_utimes
+#  define __NR_utimes 1036
+# endif
+# ifndef __NR_mknod
+#  define __NR_mknod 1037
+# endif
+# ifndef __NR_chmod
+#  define __NR_chmod 1038
+# endif
+# ifndef __NR_chown
+#  define __NR_chown 1039
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek 1040
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid 1041
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid 1042
+# endif
+# ifndef __NR_mount
+#  define __NR_mount 1043
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 1044
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid 1045
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid 1046
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid 1047
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 1048
+# endif
+# ifndef __NR_access
+#  define __NR_access 1049
+# endif
+# ifndef __NR_sync
+#  define __NR_sync 1050
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync 1051
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync 1052
+# endif
+# ifndef __NR_kill
+#  define __NR_kill 1053
+# endif
+# ifndef __NR_rename
+#  define __NR_rename 1054
+# endif
+# ifndef __NR_mkdir
+#  define __NR_mkdir 1055
+# endif
+# ifndef __NR_rmdir
+#  define __NR_rmdir 1056
+# endif
+# ifndef __NR_dup
+#  define __NR_dup 1057
+# endif
+# ifndef __NR_pipe
+#  define __NR_pipe 1058
+# endif
+# ifndef __NR_times
+#  define __NR_times 1059
+# endif
+# ifndef __NR_brk
+#  define __NR_brk 1060
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid 1061
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid 1062
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid 1063
+# endif
+# ifndef __NR_acct
+#  define __NR_acct 1064
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 1065
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl 1066
+# endif
+# ifndef __NR_umask
+#  define __NR_umask 1067
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot 1068
+# endif
+# ifndef __NR_ustat
+#  define __NR_ustat 1069
+# endif
+# ifndef __NR_dup2
+#  define __NR_dup2 1070
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid 1071
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid 1072
+# endif
+# ifndef __NR_getresuid
+#  define __NR_getresuid 1073
+# endif
+# ifndef __NR_setresuid
+#  define __NR_setresuid 1074
+# endif
+# ifndef __NR_getresgid
+#  define __NR_getresgid 1075
+# endif
+# ifndef __NR_setresgid
+#  define __NR_setresgid 1076
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups 1077
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups 1078
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid 1079
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid 1080
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid 1081
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid 1082
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname 1083
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit 1084
+# endif
+# ifndef __NR_getrlimit
+#  define __NR_getrlimit 1085
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage 1086
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday 1087
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday 1088
+# endif
+# ifndef __NR_select
+#  define __NR_select 1089
+# endif
+# ifndef __NR_poll
+#  define __NR_poll 1090
+# endif
+# ifndef __NR_symlink
+#  define __NR_symlink 1091
+# endif
+# ifndef __NR_readlink
+#  define __NR_readlink 1092
+# endif
+# ifndef __NR_uselib
+#  define __NR_uselib 1093
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon 1094
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff 1095
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot 1096
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate 1097
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate 1098
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod 1099
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown 1100
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority 1101
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority 1102
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs 1103
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs 1104
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid 1105
+# endif
+# ifndef __NR_semget
+#  define __NR_semget 1106
+# endif
+# ifndef __NR_semop
+#  define __NR_semop 1107
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl 1108
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget 1109
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd 1110
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv 1111
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl 1112
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget 1113
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat 1114
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt 1115
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl 1116
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog 1117
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer 1118
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer 1119
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup 1123
+# endif
+# ifndef __NR_lchown
+#  define __NR_lchown 1124
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages 1125
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 1126
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo 1127
+# endif
+# ifndef __NR_clone
+#  define __NR_clone 1128
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname 1129
+# endif
+# ifndef __NR_uname
+#  define __NR_uname 1130
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex 1131
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module 1133
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module 1134
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl 1137
+# endif
+# ifndef __NR_bdflush
+#  define __NR_bdflush 1138
+# endif
+# ifndef __NR_sysfs
+#  define __NR_sysfs 1139
+# endif
+# ifndef __NR_personality
+#  define __NR_personality 1140
+# endif
+# ifndef __NR_afs_syscall
+#  define __NR_afs_syscall 1141
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid 1142
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid 1143
+# endif
+# ifndef __NR_getdents
+#  define __NR_getdents 1144
+# endif
+# ifndef __NR_flock
+#  define __NR_flock 1145
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 1146
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 1147
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 1148
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 1149
+# endif
+# ifndef __NR__sysctl
+#  define __NR__sysctl 1150
+# endif
+# ifndef __NR_mmap
+#  define __NR_mmap 1151
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap 1152
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock 1153
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall 1154
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect 1155
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap 1156
+# endif
+# ifndef __NR_msync
+#  define __NR_msync 1157
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock 1158
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall 1159
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam 1160
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam 1161
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler 1162
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler 1163
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield 1164
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max 1165
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min 1166
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval 1167
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep 1168
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl 1169
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl 1170
+# endif
+# ifndef __NR_old_getpagesize
+#  define __NR_old_getpagesize 1171
+# endif
+# ifndef __NR_mmap2
+#  define __NR_mmap2 1172
+# endif
+# ifndef __NR_pciconfig_read
+#  define __NR_pciconfig_read 1173
+# endif
+# ifndef __NR_pciconfig_write
+#  define __NR_pciconfig_write 1174
+# endif
+# ifndef __NR_perfmonctl
+#  define __NR_perfmonctl 1175
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 1176
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 1177
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 1178
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask 1179
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 1180
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 1181
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend 1182
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 1183
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd 1184
+# endif
+# ifndef __NR_capget
+#  define __NR_capget 1185
+# endif
+# ifndef __NR_capset
+#  define __NR_capset 1186
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile 1187
+# endif
+# ifndef __NR_getpmsg
+#  define __NR_getpmsg 1188
+# endif
+# ifndef __NR_putpmsg
+#  define __NR_putpmsg 1189
+# endif
+# ifndef __NR_socket
+#  define __NR_socket 1190
+# endif
+# ifndef __NR_bind
+#  define __NR_bind 1191
+# endif
+# ifndef __NR_connect
+#  define __NR_connect 1192
+# endif
+# ifndef __NR_listen
+#  define __NR_listen 1193
+# endif
+# ifndef __NR_accept
+#  define __NR_accept 1194
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname 1195
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername 1196
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair 1197
+# endif
+# ifndef __NR_send
+#  define __NR_send 1198
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto 1199
+# endif
+# ifndef __NR_recv
+#  define __NR_recv 1200
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 1201
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown 1202
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 1203
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 1204
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 1205
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 1206
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root 1207
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore 1208
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise 1209
+# endif
+# ifndef __NR_stat
+#  define __NR_stat 1210
+# endif
+# ifndef __NR_lstat
+#  define __NR_lstat 1211
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat 1212
+# endif
+# ifndef __NR_clone2
+#  define __NR_clone2 1213
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 1214
+# endif
+# ifndef __NR_getunwind
+#  define __NR_getunwind 1215
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead 1216
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr 1217
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr 1218
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr 1219
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr 1220
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr 1221
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr 1222
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr 1223
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr 1224
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr 1225
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr 1226
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr 1227
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr 1228
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill 1229
+# endif
+# ifndef __NR_futex
+#  define __NR_futex 1230
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity 1231
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity 1232
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address 1233
+# endif
+# ifndef __NR_fadvise64
+#  define __NR_fadvise64 1234
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill 1235
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group 1236
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie 1237
+# endif
+# ifndef __NR_io_setup
+#  define __NR_io_setup 1238
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy 1239
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents 1240
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 1241
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel 1242
+# endif
+# ifndef __NR_epoll_create
+#  define __NR_epoll_create 1243
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl 1244
+# endif
+# ifndef __NR_epoll_wait
+#  define __NR_epoll_wait 1245
+# endif
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall 1246
+# endif
+# ifndef __NR_semtimedop
+#  define __NR_semtimedop 1247
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 1248
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime 1249
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime 1250
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun 1251
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete 1252
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime 1253
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime 1254
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres 1255
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep 1256
+# endif
+# ifndef __NR_fstatfs64
+#  define __NR_fstatfs64 1257
+# endif
+# ifndef __NR_statfs64
+#  define __NR_statfs64 1258
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind 1259
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy 1260
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy 1261
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open 1262
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink 1263
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend 1264
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive 1265
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 1266
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr 1267
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 1268
+# endif
+# ifndef __NR_vserver
+#  define __NR_vserver 1269
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 1270
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key 1271
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key 1272
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl 1273
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set 1274
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get 1275
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 1276
+# endif
+# ifndef __NR_inotify_init
+#  define __NR_inotify_init 1277
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch 1278
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch 1279
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages 1280
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 1281
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat 1282
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat 1283
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat 1284
+# endif
+# ifndef __NR_futimesat
+#  define __NR_futimesat 1285
+# endif
+# ifndef __NR_newfstatat
+#  define __NR_newfstatat 1286
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat 1287
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat 1288
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat 1289
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat 1290
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat 1291
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat 1292
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat 1293
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 1294
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll 1295
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare 1296
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 1297
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 1298
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 1299
+# endif
+# ifndef __NR_sync_file_range
+#  define __NR_sync_file_range 1300
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 1301
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 1302
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate 1303
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu 1304
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait 1305
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat 1306
+# endif
+# ifndef __NR_signalfd
+#  define __NR_signalfd 1307
+# endif
+# ifndef __NR_timerfd
+#  define __NR_timerfd 1308
+# endif
+# ifndef __NR_eventfd
+#  define __NR_eventfd 1309
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create 1310
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime 1311
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime 1312
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 1313
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 1314
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 1315
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 1316
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 1317
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 1318
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 1319
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 1320
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 1321
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 1322
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init 1323
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark 1324
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 1325
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at 1326
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at 1327
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime 1328
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 1329
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 1330
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 1331
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 1332
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 1333
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 1334
+# endif
+# ifndef __NR_finit_module
+#  define __NR_finit_module 1335
+# endif
+# ifndef __NR_sched_setattr
+#  define __NR_sched_setattr 1336
+# endif
+# ifndef __NR_sched_getattr
+#  define __NR_sched_getattr 1337
+# endif
+# ifndef __NR_renameat2
+#  define __NR_renameat2 1338
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom 1339
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 1340
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf 1341
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 1342
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd 1343
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 1344
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp 1345
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 1346
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 1347
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 1348
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 1349
+# endif
+# ifndef __NR_statx
+#  define __NR_statx 1350
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents 1351
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open 1352
+# endif
+# ifndef __NR_seccomp
+#  define __NR_seccomp 1353
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect 1354
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc 1355
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free 1356
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq 1357
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 1448
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 1449
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 1450
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 1451
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 1452
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 1453
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 1454
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 1455
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 1456
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 1457
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 1458
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 1460
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 1461
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd 1462
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 1463
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 1465
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 1467
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 1468
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 1469
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 1470
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 1473
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 1475
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 1476
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 1486
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 1481
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 1482
+# endif
+#endif
+
+
+#ifdef __loongarch__
+# ifndef __NR_io_setup
+#  define __NR_io_setup 0
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy 1
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 2
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel 3
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents 4
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr 5
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr 6
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr 7
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr 8
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr 9
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr 10
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr 11
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr 12
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr 13
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr 14
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr 15
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr 16
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd 17
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie 18
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 19
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 20
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl 21
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait 22
+# endif
+# ifndef __NR_dup
+#  define __NR_dup 23
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 24
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl 25
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 26
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch 27
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch 28
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 29
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set 30
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get 31
+# endif
+# ifndef __NR_flock
+#  define __NR_flock 32
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat 33
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat 34
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat 35
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat 36
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat 37
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat 38
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 39
+# endif
+# ifndef __NR_mount
+#  define __NR_mount 40
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root 41
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl 42
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs 43
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs 44
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate 45
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate 46
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate 47
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat 48
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir 49
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir 50
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot 51
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod 52
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat 53
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat 54
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown 55
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 56
+# endif
+# ifndef __NR_close
+#  define __NR_close 57
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup 58
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 59
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl 60
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 61
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek 62
+# endif
+# ifndef __NR_read
+#  define __NR_read 63
+# endif
+# ifndef __NR_write
+#  define __NR_write 64
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 65
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 66
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 67
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 68
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 69
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 70
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile 71
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 72
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll 73
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 74
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 75
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 76
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 77
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat 78
+# endif
+# ifndef __NR_fstatat
+#  define __NR_fstatat 79
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat 80
+# endif
+# ifndef __NR_sync
+#  define __NR_sync 81
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync 82
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync 83
+# endif
+# ifndef __NR_sync_file_range2
+#  define __NR_sync_file_range2 84
+# endif
+# ifndef __NR_sync_file_range
+#  define __NR_sync_file_range 84
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create 85
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime 86
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime 87
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat 88
+# endif
+# ifndef __NR_acct
+#  define __NR_acct 89
+# endif
+# ifndef __NR_capget
+#  define __NR_capget 90
+# endif
+# ifndef __NR_capset
+#  define __NR_capset 91
+# endif
+# ifndef __NR_personality
+#  define __NR_personality 92
+# endif
+# ifndef __NR_exit
+#  define __NR_exit 93
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group 94
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 95
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address 96
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare 97
+# endif
+# ifndef __NR_futex
+#  define __NR_futex 98
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 99
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 100
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep 101
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer 102
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer 103
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 104
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module 105
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module 106
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 107
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime 108
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun 109
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime 110
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete 111
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime 112
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime 113
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres 114
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep 115
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog 116
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 117
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam 118
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler 119
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler 120
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam 121
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity 122
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity 123
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield 124
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max 125
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min 126
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval 127
+# endif
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall 128
+# endif
+# ifndef __NR_kill
+#  define __NR_kill 129
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill 130
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill 131
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 132
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend 133
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 134
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask 135
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 136
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 137
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 138
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 139
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority 140
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority 141
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot 142
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid 143
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid 144
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid 145
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid 146
+# endif
+# ifndef __NR_setresuid
+#  define __NR_setresuid 147
+# endif
+# ifndef __NR_getresuid
+#  define __NR_getresuid 148
+# endif
+# ifndef __NR_setresgid
+#  define __NR_setresgid 149
+# endif
+# ifndef __NR_getresgid
+#  define __NR_getresgid 150
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid 151
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid 152
+# endif
+# ifndef __NR_times
+#  define __NR_times 153
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid 154
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid 155
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid 156
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid 157
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups 158
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups 159
+# endif
+# ifndef __NR_uname
+#  define __NR_uname 160
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname 161
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname 162
+# endif
+# ifndef __NR_getrlimit
+#  define __NR_getrlimit 163
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit 164
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage 165
+# endif
+# ifndef __NR_umask
+#  define __NR_umask 166
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl 167
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu 168
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday 169
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday 170
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex 171
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid 172
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid 173
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid 174
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid 175
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid 176
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid 177
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid 178
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo 179
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open 180
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink 181
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend 182
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive 183
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 184
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr 185
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget 186
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl 187
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv 188
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd 189
+# endif
+# ifndef __NR_semget
+#  define __NR_semget 190
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl 191
+# endif
+# ifndef __NR_semtimedop
+#  define __NR_semtimedop 192
+# endif
+# ifndef __NR_semop
+#  define __NR_semop 193
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget 194
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl 195
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat 196
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt 197
+# endif
+# ifndef __NR_socket
+#  define __NR_socket 198
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair 199
+# endif
+# ifndef __NR_bind
+#  define __NR_bind 200
+# endif
+# ifndef __NR_listen
+#  define __NR_listen 201
+# endif
+# ifndef __NR_accept
+#  define __NR_accept 202
+# endif
+# ifndef __NR_connect
+#  define __NR_connect 203
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname 204
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername 205
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto 206
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 207
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 208
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 209
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown 210
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 211
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 212
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead 213
+# endif
+# ifndef __NR_brk
+#  define __NR_brk 214
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap 215
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap 216
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key 217
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key 218
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl 219
+# endif
+# ifndef __NR_clone
+#  define __NR_clone 220
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 221
+# endif
+# ifndef __NR_mmap
+#  define __NR_mmap 222
+# endif
+# ifndef __NR_fadvise64
+#  define __NR_fadvise64 223
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon 224
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff 225
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect 226
+# endif
+# ifndef __NR_msync
+#  define __NR_msync 227
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock 228
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock 229
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall 230
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall 231
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore 232
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise 233
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages 234
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind 235
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy 236
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy 237
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages 238
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 239
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 240
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open 241
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 242
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 243
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 260
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 261
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init 262
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark 263
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at 264
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at 265
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime 266
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 267
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 268
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 269
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 270
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 271
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp 272
+# endif
+# ifndef __NR_finit_module
+#  define __NR_finit_module 273
+# endif
+# ifndef __NR_sched_setattr
+#  define __NR_sched_setattr 274
+# endif
+# ifndef __NR_sched_getattr
+#  define __NR_sched_getattr 275
+# endif
+# ifndef __NR_renameat2
+#  define __NR_renameat2 276
+# endif
+# ifndef __NR_seccomp
+#  define __NR_seccomp 277
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom 278
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 279
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf 280
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 281
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd 282
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 283
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 284
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 285
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 286
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 287
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect 288
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc 289
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free 290
+# endif
+# ifndef __NR_statx
+#  define __NR_statx 291
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents 292
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq 293
+# endif
+# ifndef __NR_kexec_file_load
+#  define __NR_kexec_file_load 294
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 424
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 425
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 426
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 427
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 428
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 429
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 430
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 431
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 432
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 433
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 434
+# endif
+# ifndef __NR_clone3
+#  define __NR_clone3 435
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 436
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 437
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd 438
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 439
+# endif
+# ifndef __NR_process_madvise
+#  define __NR_process_madvise 440
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 441
+# endif
+# ifndef __NR_mount_setattr
+#  define __NR_mount_setattr 442
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 443
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 444
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 445
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 446
+# endif
+# ifndef __NR_memfd_secret
+#  define __NR_memfd_secret 447
+# endif
+# ifndef __NR_process_mrelease
+#  define __NR_process_mrelease 448
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 449
+# endif
+# ifndef __NR_set_mempolicy_home_node
+#  define __NR_set_mempolicy_home_node 450
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 451
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 452
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 462
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 457
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 458
+# endif
+#endif
+
+
+#if defined(__mips__) && defined(_ABIN32)
+# ifndef __NR_read
+#  define __NR_read 6000
+# endif
+# ifndef __NR_write
+#  define __NR_write 6001
+# endif
+# ifndef __NR_open
+#  define __NR_open 6002
+# endif
+# ifndef __NR_close
+#  define __NR_close 6003
+# endif
+# ifndef __NR_stat
+#  define __NR_stat 6004
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat 6005
+# endif
+# ifndef __NR_lstat
+#  define __NR_lstat 6006
+# endif
+# ifndef __NR_poll
+#  define __NR_poll 6007
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek 6008
+# endif
+# ifndef __NR_mmap
+#  define __NR_mmap 6009
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect 6010
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap 6011
+# endif
+# ifndef __NR_brk
+#  define __NR_brk 6012
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 6013
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask 6014
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 6015
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 6016
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 6017
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 6018
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 6019
+# endif
+# ifndef __NR_access
+#  define __NR_access 6020
+# endif
+# ifndef __NR_pipe
+#  define __NR_pipe 6021
+# endif
+# ifndef __NR__newselect
+#  define __NR__newselect 6022
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield 6023
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap 6024
+# endif
+# ifndef __NR_msync
+#  define __NR_msync 6025
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore 6026
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise 6027
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget 6028
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat 6029
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl 6030
+# endif
+# ifndef __NR_dup
+#  define __NR_dup 6031
+# endif
+# ifndef __NR_dup2
+#  define __NR_dup2 6032
+# endif
+# ifndef __NR_pause
+#  define __NR_pause 6033
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep 6034
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer 6035
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer 6036
+# endif
+# ifndef __NR_alarm
+#  define __NR_alarm 6037
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid 6038
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile 6039
+# endif
+# ifndef __NR_socket
+#  define __NR_socket 6040
+# endif
+# ifndef __NR_connect
+#  define __NR_connect 6041
+# endif
+# ifndef __NR_accept
+#  define __NR_accept 6042
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto 6043
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 6044
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 6045
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 6046
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown 6047
+# endif
+# ifndef __NR_bind
+#  define __NR_bind 6048
+# endif
+# ifndef __NR_listen
+#  define __NR_listen 6049
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname 6050
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername 6051
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair 6052
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 6053
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 6054
+# endif
+# ifndef __NR_clone
+#  define __NR_clone 6055
+# endif
+# ifndef __NR_fork
+#  define __NR_fork 6056
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 6057
+# endif
+# ifndef __NR_exit
+#  define __NR_exit 6058
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 6059
+# endif
+# ifndef __NR_kill
+#  define __NR_kill 6060
+# endif
+# ifndef __NR_uname
+#  define __NR_uname 6061
+# endif
+# ifndef __NR_semget
+#  define __NR_semget 6062
+# endif
+# ifndef __NR_semop
+#  define __NR_semop 6063
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl 6064
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt 6065
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget 6066
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd 6067
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv 6068
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl 6069
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl 6070
+# endif
+# ifndef __NR_flock
+#  define __NR_flock 6071
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync 6072
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync 6073
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate 6074
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate 6075
+# endif
+# ifndef __NR_getdents
+#  define __NR_getdents 6076
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd 6077
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir 6078
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir 6079
+# endif
+# ifndef __NR_rename
+#  define __NR_rename 6080
+# endif
+# ifndef __NR_mkdir
+#  define __NR_mkdir 6081
+# endif
+# ifndef __NR_rmdir
+#  define __NR_rmdir 6082
+# endif
+# ifndef __NR_creat
+#  define __NR_creat 6083
+# endif
+# ifndef __NR_link
+#  define __NR_link 6084
+# endif
+# ifndef __NR_unlink
+#  define __NR_unlink 6085
+# endif
+# ifndef __NR_symlink
+#  define __NR_symlink 6086
+# endif
+# ifndef __NR_readlink
+#  define __NR_readlink 6087
+# endif
+# ifndef __NR_chmod
+#  define __NR_chmod 6088
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod 6089
+# endif
+# ifndef __NR_chown
+#  define __NR_chown 6090
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown 6091
+# endif
+# ifndef __NR_lchown
+#  define __NR_lchown 6092
+# endif
+# ifndef __NR_umask
+#  define __NR_umask 6093
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday 6094
+# endif
+# ifndef __NR_getrlimit
+#  define __NR_getrlimit 6095
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage 6096
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo 6097
+# endif
+# ifndef __NR_times
+#  define __NR_times 6098
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 6099
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid 6100
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog 6101
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid 6102
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid 6103
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid 6104
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid 6105
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid 6106
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid 6107
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid 6108
+# endif
+# ifndef __NR_getpgrp
+#  define __NR_getpgrp 6109
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid 6110
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid 6111
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid 6112
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups 6113
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups 6114
+# endif
+# ifndef __NR_setresuid
+#  define __NR_setresuid 6115
+# endif
+# ifndef __NR_getresuid
+#  define __NR_getresuid 6116
+# endif
+# ifndef __NR_setresgid
+#  define __NR_setresgid 6117
+# endif
+# ifndef __NR_getresgid
+#  define __NR_getresgid 6118
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid 6119
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid 6120
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid 6121
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid 6122
+# endif
+# ifndef __NR_capget
+#  define __NR_capget 6123
+# endif
+# ifndef __NR_capset
+#  define __NR_capset 6124
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 6125
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 6126
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 6127
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend 6128
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 6129
+# endif
+# ifndef __NR_utime
+#  define __NR_utime 6130
+# endif
+# ifndef __NR_mknod
+#  define __NR_mknod 6131
+# endif
+# ifndef __NR_personality
+#  define __NR_personality 6132
+# endif
+# ifndef __NR_ustat
+#  define __NR_ustat 6133
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs 6134
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs 6135
+# endif
+# ifndef __NR_sysfs
+#  define __NR_sysfs 6136
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority 6137
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority 6138
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam 6139
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam 6140
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler 6141
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler 6142
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max 6143
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min 6144
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval 6145
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock 6146
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock 6147
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall 6148
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall 6149
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup 6150
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root 6151
+# endif
+# ifndef __NR__sysctl
+#  define __NR__sysctl 6152
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl 6153
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex 6154
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit 6155
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot 6156
+# endif
+# ifndef __NR_sync
+#  define __NR_sync 6157
+# endif
+# ifndef __NR_acct
+#  define __NR_acct 6158
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday 6159
+# endif
+# ifndef __NR_mount
+#  define __NR_mount 6160
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 6161
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon 6162
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff 6163
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot 6164
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname 6165
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname 6166
+# endif
+# ifndef __NR_create_module
+#  define __NR_create_module 6167
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module 6168
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module 6169
+# endif
+# ifndef __NR_get_kernel_syms
+#  define __NR_get_kernel_syms 6170
+# endif
+# ifndef __NR_query_module
+#  define __NR_query_module 6171
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl 6172
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl 6173
+# endif
+# ifndef __NR_getpmsg
+#  define __NR_getpmsg 6174
+# endif
+# ifndef __NR_putpmsg
+#  define __NR_putpmsg 6175
+# endif
+# ifndef __NR_afs_syscall
+#  define __NR_afs_syscall 6176
+# endif
+# ifndef __NR_reserved177
+#  define __NR_reserved177 6177
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid 6178
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead 6179
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr 6180
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr 6181
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr 6182
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr 6183
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr 6184
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr 6185
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr 6186
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr 6187
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr 6188
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr 6189
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr 6190
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr 6191
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill 6192
+# endif
+# ifndef __NR_reserved193
+#  define __NR_reserved193 6193
+# endif
+# ifndef __NR_futex
+#  define __NR_futex 6194
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity 6195
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity 6196
+# endif
+# ifndef __NR_cacheflush
+#  define __NR_cacheflush 6197
+# endif
+# ifndef __NR_cachectl
+#  define __NR_cachectl 6198
+# endif
+# ifndef __NR_sysmips
+#  define __NR_sysmips 6199
+# endif
+# ifndef __NR_io_setup
+#  define __NR_io_setup 6200
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy 6201
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents 6202
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 6203
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel 6204
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group 6205
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie 6206
+# endif
+# ifndef __NR_epoll_create
+#  define __NR_epoll_create 6207
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl 6208
+# endif
+# ifndef __NR_epoll_wait
+#  define __NR_epoll_wait 6209
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages 6210
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 6211
+# endif
+# ifndef __NR_fcntl64
+#  define __NR_fcntl64 6212
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address 6213
+# endif
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall 6214
+# endif
+# ifndef __NR_semtimedop
+#  define __NR_semtimedop 6215
+# endif
+# ifndef __NR_fadvise64
+#  define __NR_fadvise64 6216
+# endif
+# ifndef __NR_statfs64
+#  define __NR_statfs64 6217
+# endif
+# ifndef __NR_fstatfs64
+#  define __NR_fstatfs64 6218
+# endif
+# ifndef __NR_sendfile64
+#  define __NR_sendfile64 6219
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 6220
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime 6221
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime 6222
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun 6223
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete 6224
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime 6225
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime 6226
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres 6227
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep 6228
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill 6229
+# endif
+# ifndef __NR_utimes
+#  define __NR_utimes 6230
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind 6231
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy 6232
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy 6233
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open 6234
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink 6235
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend 6236
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive 6237
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 6238
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr 6239
+# endif
+# ifndef __NR_vserver
+#  define __NR_vserver 6240
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 6241
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key 6243
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key 6244
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl 6245
+# endif
+# ifndef __NR_set_thread_area
+#  define __NR_set_thread_area 6246
+# endif
+# ifndef __NR_inotify_init
+#  define __NR_inotify_init 6247
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch 6248
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch 6249
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages 6250
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 6251
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat 6252
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat 6253
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat 6254
+# endif
+# ifndef __NR_futimesat
+#  define __NR_futimesat 6255
+# endif
+# ifndef __NR_newfstatat
+#  define __NR_newfstatat 6256
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat 6257
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat 6258
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat 6259
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat 6260
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat 6261
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat 6262
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat 6263
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 6264
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll 6265
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare 6266
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 6267
+# endif
+# ifndef __NR_sync_file_range
+#  define __NR_sync_file_range 6268
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 6269
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 6270
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 6271
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 6272
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 6273
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 6274
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu 6275
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait 6276
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set 6277
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get 6278
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat 6279
+# endif
+# ifndef __NR_signalfd
+#  define __NR_signalfd 6280
+# endif
+# ifndef __NR_timerfd
+#  define __NR_timerfd 6281
+# endif
+# ifndef __NR_eventfd
+#  define __NR_eventfd 6282
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate 6283
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create 6284
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime 6285
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime 6286
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 6287
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 6288
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 6289
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 6290
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 6291
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 6292
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 6293
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 6294
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 6295
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open 6296
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 6297
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 6298
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 6299
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init 6300
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark 6301
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 6302
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at 6303
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at 6304
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime 6305
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 6306
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 6307
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 6308
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 6309
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 6310
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp 6311
+# endif
+# ifndef __NR_finit_module
+#  define __NR_finit_module 6312
+# endif
+# ifndef __NR_sched_setattr
+#  define __NR_sched_setattr 6313
+# endif
+# ifndef __NR_sched_getattr
+#  define __NR_sched_getattr 6314
+# endif
+# ifndef __NR_renameat2
+#  define __NR_renameat2 6315
+# endif
+# ifndef __NR_seccomp
+#  define __NR_seccomp 6316
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom 6317
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 6318
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf 6319
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 6320
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd 6321
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 6322
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 6323
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 6324
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 6325
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 6326
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect 6327
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc 6328
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free 6329
+# endif
+# ifndef __NR_statx
+#  define __NR_statx 6330
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq 6331
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents 6332
+# endif
+# ifndef __NR_clock_gettime64
+#  define __NR_clock_gettime64 6403
+# endif
+# ifndef __NR_clock_settime64
+#  define __NR_clock_settime64 6404
+# endif
+# ifndef __NR_clock_adjtime64
+#  define __NR_clock_adjtime64 6405
+# endif
+# ifndef __NR_clock_getres_time64
+#  define __NR_clock_getres_time64 6406
+# endif
+# ifndef __NR_clock_nanosleep_time64
+#  define __NR_clock_nanosleep_time64 6407
+# endif
+# ifndef __NR_timer_gettime64
+#  define __NR_timer_gettime64 6408
+# endif
+# ifndef __NR_timer_settime64
+#  define __NR_timer_settime64 6409
+# endif
+# ifndef __NR_timerfd_gettime64
+#  define __NR_timerfd_gettime64 6410
+# endif
+# ifndef __NR_timerfd_settime64
+#  define __NR_timerfd_settime64 6411
+# endif
+# ifndef __NR_utimensat_time64
+#  define __NR_utimensat_time64 6412
+# endif
+# ifndef __NR_pselect6_time64
+#  define __NR_pselect6_time64 6413
+# endif
+# ifndef __NR_ppoll_time64
+#  define __NR_ppoll_time64 6414
+# endif
+# ifndef __NR_io_pgetevents_time64
+#  define __NR_io_pgetevents_time64 6416
+# endif
+# ifndef __NR_recvmmsg_time64
+#  define __NR_recvmmsg_time64 6417
+# endif
+# ifndef __NR_mq_timedsend_time64
+#  define __NR_mq_timedsend_time64 6418
+# endif
+# ifndef __NR_mq_timedreceive_time64
+#  define __NR_mq_timedreceive_time64 6419
+# endif
+# ifndef __NR_semtimedop_time64
+#  define __NR_semtimedop_time64 6420
+# endif
+# ifndef __NR_rt_sigtimedwait_time64
+#  define __NR_rt_sigtimedwait_time64 6421
+# endif
+# ifndef __NR_futex_time64
+#  define __NR_futex_time64 6422
+# endif
+# ifndef __NR_sched_rr_get_interval_time64
+#  define __NR_sched_rr_get_interval_time64 6423
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 6424
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 6425
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 6426
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 6427
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 6428
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 6429
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 6430
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 6431
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 6432
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 6433
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 6434
+# endif
+# ifndef __NR_clone3
+#  define __NR_clone3 6435
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 6436
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 6437
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd 6438
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 6439
+# endif
+# ifndef __NR_process_madvise
+#  define __NR_process_madvise 6440
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 6441
+# endif
+# ifndef __NR_mount_setattr
+#  define __NR_mount_setattr 6442
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 6443
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 6444
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 6445
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 6446
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 6449
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 6451
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 6452
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 6462
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 6457
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 6458
+# endif
+#endif
+
+
+#if defined(__mips__) && defined(_ABI64)
+# ifndef __NR_read
+#  define __NR_read 5000
+# endif
+# ifndef __NR_write
+#  define __NR_write 5001
+# endif
+# ifndef __NR_open
+#  define __NR_open 5002
+# endif
+# ifndef __NR_close
+#  define __NR_close 5003
+# endif
+# ifndef __NR_stat
+#  define __NR_stat 5004
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat 5005
+# endif
+# ifndef __NR_lstat
+#  define __NR_lstat 5006
+# endif
+# ifndef __NR_poll
+#  define __NR_poll 5007
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek 5008
+# endif
+# ifndef __NR_mmap
+#  define __NR_mmap 5009
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect 5010
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap 5011
+# endif
+# ifndef __NR_brk
+#  define __NR_brk 5012
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 5013
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask 5014
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 5015
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 5016
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 5017
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 5018
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 5019
+# endif
+# ifndef __NR_access
+#  define __NR_access 5020
+# endif
+# ifndef __NR_pipe
+#  define __NR_pipe 5021
+# endif
+# ifndef __NR__newselect
+#  define __NR__newselect 5022
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield 5023
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap 5024
+# endif
+# ifndef __NR_msync
+#  define __NR_msync 5025
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore 5026
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise 5027
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget 5028
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat 5029
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl 5030
+# endif
+# ifndef __NR_dup
+#  define __NR_dup 5031
+# endif
+# ifndef __NR_dup2
+#  define __NR_dup2 5032
+# endif
+# ifndef __NR_pause
+#  define __NR_pause 5033
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep 5034
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer 5035
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer 5036
+# endif
+# ifndef __NR_alarm
+#  define __NR_alarm 5037
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid 5038
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile 5039
+# endif
+# ifndef __NR_socket
+#  define __NR_socket 5040
+# endif
+# ifndef __NR_connect
+#  define __NR_connect 5041
+# endif
+# ifndef __NR_accept
+#  define __NR_accept 5042
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto 5043
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 5044
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 5045
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 5046
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown 5047
+# endif
+# ifndef __NR_bind
+#  define __NR_bind 5048
+# endif
+# ifndef __NR_listen
+#  define __NR_listen 5049
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname 5050
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername 5051
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair 5052
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 5053
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 5054
+# endif
+# ifndef __NR_clone
+#  define __NR_clone 5055
+# endif
+# ifndef __NR_fork
+#  define __NR_fork 5056
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 5057
+# endif
+# ifndef __NR_exit
+#  define __NR_exit 5058
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 5059
+# endif
+# ifndef __NR_kill
+#  define __NR_kill 5060
+# endif
+# ifndef __NR_uname
+#  define __NR_uname 5061
+# endif
+# ifndef __NR_semget
+#  define __NR_semget 5062
+# endif
+# ifndef __NR_semop
+#  define __NR_semop 5063
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl 5064
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt 5065
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget 5066
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd 5067
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv 5068
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl 5069
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl 5070
+# endif
+# ifndef __NR_flock
+#  define __NR_flock 5071
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync 5072
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync 5073
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate 5074
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate 5075
+# endif
+# ifndef __NR_getdents
+#  define __NR_getdents 5076
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd 5077
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir 5078
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir 5079
+# endif
+# ifndef __NR_rename
+#  define __NR_rename 5080
+# endif
+# ifndef __NR_mkdir
+#  define __NR_mkdir 5081
+# endif
+# ifndef __NR_rmdir
+#  define __NR_rmdir 5082
+# endif
+# ifndef __NR_creat
+#  define __NR_creat 5083
+# endif
+# ifndef __NR_link
+#  define __NR_link 5084
+# endif
+# ifndef __NR_unlink
+#  define __NR_unlink 5085
+# endif
+# ifndef __NR_symlink
+#  define __NR_symlink 5086
+# endif
+# ifndef __NR_readlink
+#  define __NR_readlink 5087
+# endif
+# ifndef __NR_chmod
+#  define __NR_chmod 5088
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod 5089
+# endif
+# ifndef __NR_chown
+#  define __NR_chown 5090
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown 5091
+# endif
+# ifndef __NR_lchown
+#  define __NR_lchown 5092
+# endif
+# ifndef __NR_umask
+#  define __NR_umask 5093
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday 5094
+# endif
+# ifndef __NR_getrlimit
+#  define __NR_getrlimit 5095
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage 5096
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo 5097
+# endif
+# ifndef __NR_times
+#  define __NR_times 5098
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 5099
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid 5100
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog 5101
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid 5102
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid 5103
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid 5104
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid 5105
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid 5106
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid 5107
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid 5108
+# endif
+# ifndef __NR_getpgrp
+#  define __NR_getpgrp 5109
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid 5110
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid 5111
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid 5112
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups 5113
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups 5114
+# endif
+# ifndef __NR_setresuid
+#  define __NR_setresuid 5115
+# endif
+# ifndef __NR_getresuid
+#  define __NR_getresuid 5116
+# endif
+# ifndef __NR_setresgid
+#  define __NR_setresgid 5117
+# endif
+# ifndef __NR_getresgid
+#  define __NR_getresgid 5118
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid 5119
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid 5120
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid 5121
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid 5122
+# endif
+# ifndef __NR_capget
+#  define __NR_capget 5123
+# endif
+# ifndef __NR_capset
+#  define __NR_capset 5124
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 5125
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 5126
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 5127
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend 5128
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 5129
+# endif
+# ifndef __NR_utime
+#  define __NR_utime 5130
+# endif
+# ifndef __NR_mknod
+#  define __NR_mknod 5131
+# endif
+# ifndef __NR_personality
+#  define __NR_personality 5132
+# endif
+# ifndef __NR_ustat
+#  define __NR_ustat 5133
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs 5134
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs 5135
+# endif
+# ifndef __NR_sysfs
+#  define __NR_sysfs 5136
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority 5137
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority 5138
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam 5139
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam 5140
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler 5141
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler 5142
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max 5143
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min 5144
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval 5145
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock 5146
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock 5147
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall 5148
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall 5149
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup 5150
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root 5151
+# endif
+# ifndef __NR__sysctl
+#  define __NR__sysctl 5152
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl 5153
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex 5154
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit 5155
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot 5156
+# endif
+# ifndef __NR_sync
+#  define __NR_sync 5157
+# endif
+# ifndef __NR_acct
+#  define __NR_acct 5158
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday 5159
+# endif
+# ifndef __NR_mount
+#  define __NR_mount 5160
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 5161
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon 5162
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff 5163
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot 5164
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname 5165
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname 5166
+# endif
+# ifndef __NR_create_module
+#  define __NR_create_module 5167
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module 5168
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module 5169
+# endif
+# ifndef __NR_get_kernel_syms
+#  define __NR_get_kernel_syms 5170
+# endif
+# ifndef __NR_query_module
+#  define __NR_query_module 5171
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl 5172
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl 5173
+# endif
+# ifndef __NR_getpmsg
+#  define __NR_getpmsg 5174
+# endif
+# ifndef __NR_putpmsg
+#  define __NR_putpmsg 5175
+# endif
+# ifndef __NR_afs_syscall
+#  define __NR_afs_syscall 5176
+# endif
+# ifndef __NR_reserved177
+#  define __NR_reserved177 5177
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid 5178
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead 5179
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr 5180
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr 5181
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr 5182
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr 5183
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr 5184
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr 5185
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr 5186
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr 5187
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr 5188
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr 5189
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr 5190
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr 5191
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill 5192
+# endif
+# ifndef __NR_reserved193
+#  define __NR_reserved193 5193
+# endif
+# ifndef __NR_futex
+#  define __NR_futex 5194
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity 5195
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity 5196
+# endif
+# ifndef __NR_cacheflush
+#  define __NR_cacheflush 5197
+# endif
+# ifndef __NR_cachectl
+#  define __NR_cachectl 5198
+# endif
+# ifndef __NR_sysmips
+#  define __NR_sysmips 5199
+# endif
+# ifndef __NR_io_setup
+#  define __NR_io_setup 5200
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy 5201
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents 5202
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 5203
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel 5204
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group 5205
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie 5206
+# endif
+# ifndef __NR_epoll_create
+#  define __NR_epoll_create 5207
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl 5208
+# endif
+# ifndef __NR_epoll_wait
+#  define __NR_epoll_wait 5209
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages 5210
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 5211
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address 5212
+# endif
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall 5213
+# endif
+# ifndef __NR_semtimedop
+#  define __NR_semtimedop 5214
+# endif
+# ifndef __NR_fadvise64
+#  define __NR_fadvise64 5215
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 5216
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime 5217
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime 5218
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun 5219
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete 5220
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime 5221
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime 5222
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres 5223
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep 5224
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill 5225
+# endif
+# ifndef __NR_utimes
+#  define __NR_utimes 5226
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind 5227
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy 5228
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy 5229
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open 5230
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink 5231
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend 5232
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive 5233
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 5234
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr 5235
+# endif
+# ifndef __NR_vserver
+#  define __NR_vserver 5236
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 5237
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key 5239
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key 5240
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl 5241
+# endif
+# ifndef __NR_set_thread_area
+#  define __NR_set_thread_area 5242
+# endif
+# ifndef __NR_inotify_init
+#  define __NR_inotify_init 5243
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch 5244
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch 5245
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages 5246
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 5247
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat 5248
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat 5249
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat 5250
+# endif
+# ifndef __NR_futimesat
+#  define __NR_futimesat 5251
+# endif
+# ifndef __NR_newfstatat
+#  define __NR_newfstatat 5252
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat 5253
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat 5254
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat 5255
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat 5256
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat 5257
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat 5258
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat 5259
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 5260
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll 5261
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare 5262
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 5263
+# endif
+# ifndef __NR_sync_file_range
+#  define __NR_sync_file_range 5264
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 5265
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 5266
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 5267
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 5268
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 5269
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 5270
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu 5271
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait 5272
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set 5273
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get 5274
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat 5275
+# endif
+# ifndef __NR_signalfd
+#  define __NR_signalfd 5276
+# endif
+# ifndef __NR_timerfd
+#  define __NR_timerfd 5277
+# endif
+# ifndef __NR_eventfd
+#  define __NR_eventfd 5278
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate 5279
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create 5280
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime 5281
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime 5282
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 5283
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 5284
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 5285
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 5286
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 5287
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 5288
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 5289
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 5290
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 5291
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open 5292
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 5293
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 5294
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init 5295
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark 5296
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 5297
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at 5298
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at 5299
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime 5300
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 5301
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 5302
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 5303
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 5304
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 5305
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp 5306
+# endif
+# ifndef __NR_finit_module
+#  define __NR_finit_module 5307
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 5308
+# endif
+# ifndef __NR_sched_setattr
+#  define __NR_sched_setattr 5309
+# endif
+# ifndef __NR_sched_getattr
+#  define __NR_sched_getattr 5310
+# endif
+# ifndef __NR_renameat2
+#  define __NR_renameat2 5311
+# endif
+# ifndef __NR_seccomp
+#  define __NR_seccomp 5312
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom 5313
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 5314
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf 5315
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 5316
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd 5317
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 5318
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 5319
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 5320
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 5321
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 5322
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect 5323
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc 5324
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free 5325
+# endif
+# ifndef __NR_statx
+#  define __NR_statx 5326
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq 5327
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents 5328
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 5424
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 5425
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 5426
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 5427
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 5428
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 5429
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 5430
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 5431
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 5432
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 5433
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 5434
+# endif
+# ifndef __NR_clone3
+#  define __NR_clone3 5435
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 5436
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 5437
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd 5438
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 5439
+# endif
+# ifndef __NR_process_madvise
+#  define __NR_process_madvise 5440
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 5441
+# endif
+# ifndef __NR_mount_setattr
+#  define __NR_mount_setattr 5442
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 5443
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 5444
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 5445
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 5446
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 5449
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 5451
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 5452
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 5462
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 5457
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 5458
+# endif
+#endif
+
+
+#if defined(__mips__) && defined(_ABIO32) && _MIPS_SZLONG == 32
+# ifndef __NR_syscall
+#  define __NR_syscall 4000
+# endif
+# ifndef __NR_exit
+#  define __NR_exit 4001
+# endif
+# ifndef __NR_fork
+#  define __NR_fork 4002
+# endif
+# ifndef __NR_read
+#  define __NR_read 4003
+# endif
+# ifndef __NR_write
+#  define __NR_write 4004
+# endif
+# ifndef __NR_open
+#  define __NR_open 4005
+# endif
+# ifndef __NR_close
+#  define __NR_close 4006
+# endif
+# ifndef __NR_waitpid
+#  define __NR_waitpid 4007
+# endif
+# ifndef __NR_creat
+#  define __NR_creat 4008
+# endif
+# ifndef __NR_link
+#  define __NR_link 4009
+# endif
+# ifndef __NR_unlink
+#  define __NR_unlink 4010
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 4011
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir 4012
+# endif
+# ifndef __NR_time
+#  define __NR_time 4013
+# endif
+# ifndef __NR_mknod
+#  define __NR_mknod 4014
+# endif
+# ifndef __NR_chmod
+#  define __NR_chmod 4015
+# endif
+# ifndef __NR_lchown
+#  define __NR_lchown 4016
+# endif
+# ifndef __NR_break
+#  define __NR_break 4017
+# endif
+# ifndef __NR_unused18
+#  define __NR_unused18 4018
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek 4019
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid 4020
+# endif
+# ifndef __NR_mount
+#  define __NR_mount 4021
+# endif
+# ifndef __NR_umount
+#  define __NR_umount 4022
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid 4023
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid 4024
+# endif
+# ifndef __NR_stime
+#  define __NR_stime 4025
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 4026
+# endif
+# ifndef __NR_alarm
+#  define __NR_alarm 4027
+# endif
+# ifndef __NR_unused28
+#  define __NR_unused28 4028
+# endif
+# ifndef __NR_pause
+#  define __NR_pause 4029
+# endif
+# ifndef __NR_utime
+#  define __NR_utime 4030
+# endif
+# ifndef __NR_stty
+#  define __NR_stty 4031
+# endif
+# ifndef __NR_gtty
+#  define __NR_gtty 4032
+# endif
+# ifndef __NR_access
+#  define __NR_access 4033
+# endif
+# ifndef __NR_nice
+#  define __NR_nice 4034
+# endif
+# ifndef __NR_ftime
+#  define __NR_ftime 4035
+# endif
+# ifndef __NR_sync
+#  define __NR_sync 4036
+# endif
+# ifndef __NR_kill
+#  define __NR_kill 4037
+# endif
+# ifndef __NR_rename
+#  define __NR_rename 4038
+# endif
+# ifndef __NR_mkdir
+#  define __NR_mkdir 4039
+# endif
+# ifndef __NR_rmdir
+#  define __NR_rmdir 4040
+# endif
+# ifndef __NR_dup
+#  define __NR_dup 4041
+# endif
+# ifndef __NR_pipe
+#  define __NR_pipe 4042
+# endif
+# ifndef __NR_times
+#  define __NR_times 4043
+# endif
+# ifndef __NR_prof
+#  define __NR_prof 4044
+# endif
+# ifndef __NR_brk
+#  define __NR_brk 4045
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid 4046
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid 4047
+# endif
+# ifndef __NR_signal
+#  define __NR_signal 4048
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid 4049
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid 4050
+# endif
+# ifndef __NR_acct
+#  define __NR_acct 4051
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 4052
+# endif
+# ifndef __NR_lock
+#  define __NR_lock 4053
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 4054
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl 4055
+# endif
+# ifndef __NR_mpx
+#  define __NR_mpx 4056
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid 4057
+# endif
+# ifndef __NR_ulimit
+#  define __NR_ulimit 4058
+# endif
+# ifndef __NR_unused59
+#  define __NR_unused59 4059
+# endif
+# ifndef __NR_umask
+#  define __NR_umask 4060
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot 4061
+# endif
+# ifndef __NR_ustat
+#  define __NR_ustat 4062
+# endif
+# ifndef __NR_dup2
+#  define __NR_dup2 4063
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid 4064
+# endif
+# ifndef __NR_getpgrp
+#  define __NR_getpgrp 4065
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid 4066
+# endif
+# ifndef __NR_sigaction
+#  define __NR_sigaction 4067
+# endif
+# ifndef __NR_sgetmask
+#  define __NR_sgetmask 4068
+# endif
+# ifndef __NR_ssetmask
+#  define __NR_ssetmask 4069
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid 4070
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid 4071
+# endif
+# ifndef __NR_sigsuspend
+#  define __NR_sigsuspend 4072
+# endif
+# ifndef __NR_sigpending
+#  define __NR_sigpending 4073
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname 4074
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit 4075
+# endif
+# ifndef __NR_getrlimit
+#  define __NR_getrlimit 4076
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage 4077
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday 4078
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday 4079
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups 4080
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups 4081
+# endif
+# ifndef __NR_reserved82
+#  define __NR_reserved82 4082
+# endif
+# ifndef __NR_symlink
+#  define __NR_symlink 4083
+# endif
+# ifndef __NR_unused84
+#  define __NR_unused84 4084
+# endif
+# ifndef __NR_readlink
+#  define __NR_readlink 4085
+# endif
+# ifndef __NR_uselib
+#  define __NR_uselib 4086
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon 4087
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot 4088
+# endif
+# ifndef __NR_readdir
+#  define __NR_readdir 4089
+# endif
+# ifndef __NR_mmap
+#  define __NR_mmap 4090
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap 4091
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate 4092
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate 4093
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod 4094
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown 4095
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority 4096
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority 4097
+# endif
+# ifndef __NR_profil
+#  define __NR_profil 4098
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs 4099
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs 4100
+# endif
+# ifndef __NR_ioperm
+#  define __NR_ioperm 4101
+# endif
+# ifndef __NR_socketcall
+#  define __NR_socketcall 4102
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog 4103
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer 4104
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer 4105
+# endif
+# ifndef __NR_stat
+#  define __NR_stat 4106
+# endif
+# ifndef __NR_lstat
+#  define __NR_lstat 4107
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat 4108
+# endif
+# ifndef __NR_unused109
+#  define __NR_unused109 4109
+# endif
+# ifndef __NR_iopl
+#  define __NR_iopl 4110
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup 4111
+# endif
+# ifndef __NR_idle
+#  define __NR_idle 4112
+# endif
+# ifndef __NR_vm86
+#  define __NR_vm86 4113
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 4114
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff 4115
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo 4116
+# endif
+# ifndef __NR_ipc
+#  define __NR_ipc 4117
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync 4118
+# endif
+# ifndef __NR_sigreturn
+#  define __NR_sigreturn 4119
+# endif
+# ifndef __NR_clone
+#  define __NR_clone 4120
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname 4121
+# endif
+# ifndef __NR_uname
+#  define __NR_uname 4122
+# endif
+# ifndef __NR_modify_ldt
+#  define __NR_modify_ldt 4123
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex 4124
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect 4125
+# endif
+# ifndef __NR_sigprocmask
+#  define __NR_sigprocmask 4126
+# endif
+# ifndef __NR_create_module
+#  define __NR_create_module 4127
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module 4128
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module 4129
+# endif
+# ifndef __NR_get_kernel_syms
+#  define __NR_get_kernel_syms 4130
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl 4131
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid 4132
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir 4133
+# endif
+# ifndef __NR_bdflush
+#  define __NR_bdflush 4134
+# endif
+# ifndef __NR_sysfs
+#  define __NR_sysfs 4135
+# endif
+# ifndef __NR_personality
+#  define __NR_personality 4136
+# endif
+# ifndef __NR_afs_syscall
+#  define __NR_afs_syscall 4137
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid 4138
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid 4139
+# endif
+# ifndef __NR__llseek
+#  define __NR__llseek 4140
+# endif
+# ifndef __NR_getdents
+#  define __NR_getdents 4141
+# endif
+# ifndef __NR__newselect
+#  define __NR__newselect 4142
+# endif
+# ifndef __NR_flock
+#  define __NR_flock 4143
+# endif
+# ifndef __NR_msync
+#  define __NR_msync 4144
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 4145
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 4146
+# endif
+# ifndef __NR_cacheflush
+#  define __NR_cacheflush 4147
+# endif
+# ifndef __NR_cachectl
+#  define __NR_cachectl 4148
+# endif
+# ifndef __NR_sysmips
+#  define __NR_sysmips 4149
+# endif
+# ifndef __NR_unused150
+#  define __NR_unused150 4150
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid 4151
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync 4152
+# endif
+# ifndef __NR__sysctl
+#  define __NR__sysctl 4153
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock 4154
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock 4155
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall 4156
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall 4157
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam 4158
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam 4159
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler 4160
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler 4161
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield 4162
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max 4163
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min 4164
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval 4165
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep 4166
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap 4167
+# endif
+# ifndef __NR_accept
+#  define __NR_accept 4168
+# endif
+# ifndef __NR_bind
+#  define __NR_bind 4169
+# endif
+# ifndef __NR_connect
+#  define __NR_connect 4170
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername 4171
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname 4172
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 4173
+# endif
+# ifndef __NR_listen
+#  define __NR_listen 4174
+# endif
+# ifndef __NR_recv
+#  define __NR_recv 4175
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 4176
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 4177
+# endif
+# ifndef __NR_send
+#  define __NR_send 4178
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 4179
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto 4180
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 4181
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown 4182
+# endif
+# ifndef __NR_socket
+#  define __NR_socket 4183
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair 4184
+# endif
+# ifndef __NR_setresuid
+#  define __NR_setresuid 4185
+# endif
+# ifndef __NR_getresuid
+#  define __NR_getresuid 4186
+# endif
+# ifndef __NR_query_module
+#  define __NR_query_module 4187
+# endif
+# ifndef __NR_poll
+#  define __NR_poll 4188
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl 4189
+# endif
+# ifndef __NR_setresgid
+#  define __NR_setresgid 4190
+# endif
+# ifndef __NR_getresgid
+#  define __NR_getresgid 4191
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl 4192
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 4193
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 4194
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask 4195
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 4196
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 4197
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 4198
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend 4199
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 4200
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 4201
+# endif
+# ifndef __NR_chown
+#  define __NR_chown 4202
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd 4203
+# endif
+# ifndef __NR_capget
+#  define __NR_capget 4204
+# endif
+# ifndef __NR_capset
+#  define __NR_capset 4205
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 4206
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile 4207
+# endif
+# ifndef __NR_getpmsg
+#  define __NR_getpmsg 4208
+# endif
+# ifndef __NR_putpmsg
+#  define __NR_putpmsg 4209
+# endif
+# ifndef __NR_mmap2
+#  define __NR_mmap2 4210
+# endif
+# ifndef __NR_truncate64
+#  define __NR_truncate64 4211
+# endif
+# ifndef __NR_ftruncate64
+#  define __NR_ftruncate64 4212
+# endif
+# ifndef __NR_stat64
+#  define __NR_stat64 4213
+# endif
+# ifndef __NR_lstat64
+#  define __NR_lstat64 4214
+# endif
+# ifndef __NR_fstat64
+#  define __NR_fstat64 4215
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root 4216
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore 4217
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise 4218
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 4219
+# endif
+# ifndef __NR_fcntl64
+#  define __NR_fcntl64 4220
+# endif
+# ifndef __NR_reserved221
+#  define __NR_reserved221 4221
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid 4222
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead 4223
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr 4224
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr 4225
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr 4226
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr 4227
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr 4228
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr 4229
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr 4230
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr 4231
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr 4232
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr 4233
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr 4234
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr 4235
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill 4236
+# endif
+# ifndef __NR_sendfile64
+#  define __NR_sendfile64 4237
+# endif
+# ifndef __NR_futex
+#  define __NR_futex 4238
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity 4239
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity 4240
+# endif
+# ifndef __NR_io_setup
+#  define __NR_io_setup 4241
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy 4242
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents 4243
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 4244
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel 4245
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group 4246
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie 4247
+# endif
+# ifndef __NR_epoll_create
+#  define __NR_epoll_create 4248
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl 4249
+# endif
+# ifndef __NR_epoll_wait
+#  define __NR_epoll_wait 4250
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages 4251
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address 4252
+# endif
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall 4253
+# endif
+# ifndef __NR_fadvise64
+#  define __NR_fadvise64 4254
+# endif
+# ifndef __NR_statfs64
+#  define __NR_statfs64 4255
+# endif
+# ifndef __NR_fstatfs64
+#  define __NR_fstatfs64 4256
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 4257
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime 4258
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime 4259
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun 4260
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete 4261
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime 4262
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime 4263
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres 4264
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep 4265
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill 4266
+# endif
+# ifndef __NR_utimes
+#  define __NR_utimes 4267
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind 4268
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy 4269
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy 4270
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open 4271
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink 4272
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend 4273
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive 4274
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 4275
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr 4276
+# endif
+# ifndef __NR_vserver
+#  define __NR_vserver 4277
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 4278
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key 4280
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key 4281
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl 4282
+# endif
+# ifndef __NR_set_thread_area
+#  define __NR_set_thread_area 4283
+# endif
+# ifndef __NR_inotify_init
+#  define __NR_inotify_init 4284
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch 4285
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch 4286
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages 4287
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 4288
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat 4289
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat 4290
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat 4291
+# endif
+# ifndef __NR_futimesat
+#  define __NR_futimesat 4292
+# endif
+# ifndef __NR_fstatat64
+#  define __NR_fstatat64 4293
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat 4294
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat 4295
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat 4296
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat 4297
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat 4298
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat 4299
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat 4300
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 4301
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll 4302
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare 4303
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 4304
+# endif
+# ifndef __NR_sync_file_range
+#  define __NR_sync_file_range 4305
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 4306
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 4307
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 4308
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 4309
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 4310
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 4311
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu 4312
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait 4313
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set 4314
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get 4315
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat 4316
+# endif
+# ifndef __NR_signalfd
+#  define __NR_signalfd 4317
+# endif
+# ifndef __NR_timerfd
+#  define __NR_timerfd 4318
+# endif
+# ifndef __NR_eventfd
+#  define __NR_eventfd 4319
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate 4320
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create 4321
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime 4322
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime 4323
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 4324
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 4325
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 4326
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 4327
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 4328
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 4329
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 4330
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 4331
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 4332
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open 4333
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 4334
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 4335
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init 4336
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark 4337
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 4338
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at 4339
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at 4340
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime 4341
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 4342
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 4343
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 4344
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 4345
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 4346
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp 4347
+# endif
+# ifndef __NR_finit_module
+#  define __NR_finit_module 4348
+# endif
+# ifndef __NR_sched_setattr
+#  define __NR_sched_setattr 4349
+# endif
+# ifndef __NR_sched_getattr
+#  define __NR_sched_getattr 4350
+# endif
+# ifndef __NR_renameat2
+#  define __NR_renameat2 4351
+# endif
+# ifndef __NR_seccomp
+#  define __NR_seccomp 4352
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom 4353
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 4354
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf 4355
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 4356
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd 4357
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 4358
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 4359
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 4360
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 4361
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 4362
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect 4363
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc 4364
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free 4365
+# endif
+# ifndef __NR_statx
+#  define __NR_statx 4366
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq 4367
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents 4368
+# endif
+# ifndef __NR_semget
+#  define __NR_semget 4393
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl 4394
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget 4395
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl 4396
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat 4397
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt 4398
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget 4399
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd 4400
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv 4401
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl 4402
+# endif
+# ifndef __NR_clock_gettime64
+#  define __NR_clock_gettime64 4403
+# endif
+# ifndef __NR_clock_settime64
+#  define __NR_clock_settime64 4404
+# endif
+# ifndef __NR_clock_adjtime64
+#  define __NR_clock_adjtime64 4405
+# endif
+# ifndef __NR_clock_getres_time64
+#  define __NR_clock_getres_time64 4406
+# endif
+# ifndef __NR_clock_nanosleep_time64
+#  define __NR_clock_nanosleep_time64 4407
+# endif
+# ifndef __NR_timer_gettime64
+#  define __NR_timer_gettime64 4408
+# endif
+# ifndef __NR_timer_settime64
+#  define __NR_timer_settime64 4409
+# endif
+# ifndef __NR_timerfd_gettime64
+#  define __NR_timerfd_gettime64 4410
+# endif
+# ifndef __NR_timerfd_settime64
+#  define __NR_timerfd_settime64 4411
+# endif
+# ifndef __NR_utimensat_time64
+#  define __NR_utimensat_time64 4412
+# endif
+# ifndef __NR_pselect6_time64
+#  define __NR_pselect6_time64 4413
+# endif
+# ifndef __NR_ppoll_time64
+#  define __NR_ppoll_time64 4414
+# endif
+# ifndef __NR_io_pgetevents_time64
+#  define __NR_io_pgetevents_time64 4416
+# endif
+# ifndef __NR_recvmmsg_time64
+#  define __NR_recvmmsg_time64 4417
+# endif
+# ifndef __NR_mq_timedsend_time64
+#  define __NR_mq_timedsend_time64 4418
+# endif
+# ifndef __NR_mq_timedreceive_time64
+#  define __NR_mq_timedreceive_time64 4419
+# endif
+# ifndef __NR_semtimedop_time64
+#  define __NR_semtimedop_time64 4420
+# endif
+# ifndef __NR_rt_sigtimedwait_time64
+#  define __NR_rt_sigtimedwait_time64 4421
+# endif
+# ifndef __NR_futex_time64
+#  define __NR_futex_time64 4422
+# endif
+# ifndef __NR_sched_rr_get_interval_time64
+#  define __NR_sched_rr_get_interval_time64 4423
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 4424
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 4425
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 4426
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 4427
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 4428
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 4429
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 4430
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 4431
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 4432
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 4433
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 4434
+# endif
+# ifndef __NR_clone3
+#  define __NR_clone3 4435
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 4436
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 4437
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd 4438
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 4439
+# endif
+# ifndef __NR_process_madvise
+#  define __NR_process_madvise 4440
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 4441
+# endif
+# ifndef __NR_mount_setattr
+#  define __NR_mount_setattr 4442
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 4443
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 4444
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 4445
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 4446
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 4449
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 4451
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 4452
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 4462
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 4457
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 4458
+# endif
+#endif
+
+
+#ifdef __hppa__
+# ifndef __NR__sysctl
+#  define __NR__sysctl 149
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 275
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat (__NR_openat + 1)
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat (__NR_openat + 2)
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat (__NR_openat + 3)
+# endif
+# ifndef __NR_futimesat
+#  define __NR_futimesat (__NR_openat + 4)
+# endif
+# ifndef __NR_newfstatat
+#  define __NR_newfstatat (__NR_openat + 5)
+# endif
+# ifndef __NR_fstatat64
+#  define __NR_fstatat64 (__NR_openat + 5)
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat (__NR_openat + 6)
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat (__NR_openat + 7)
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat (__NR_openat + 8)
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat (__NR_openat + 9)
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat (__NR_openat + 10)
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat (__NR_openat + 11)
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat (__NR_openat + 12)
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 291
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 293
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 294
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 327
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 328
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 330
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 331
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 340
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 343
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 342
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 345
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 346
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 347
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 348
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents 350
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 424
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 425
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 426
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 427
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 428
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 429
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 430
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 431
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 432
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 433
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 434
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 436
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 439
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 441
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 443
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 444
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 445
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 446
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 449
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 451
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 452
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 462
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 457
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 458
+# endif
+#endif
+
+
+#ifdef __powerpc64__
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall 0
+# endif
+# ifndef __NR_exit
+#  define __NR_exit 1
+# endif
+# ifndef __NR_fork
+#  define __NR_fork 2
+# endif
+# ifndef __NR_read
+#  define __NR_read 3
+# endif
+# ifndef __NR_write
+#  define __NR_write 4
+# endif
+# ifndef __NR_open
+#  define __NR_open 5
+# endif
+# ifndef __NR_close
+#  define __NR_close 6
+# endif
+# ifndef __NR_waitpid
+#  define __NR_waitpid 7
+# endif
+# ifndef __NR_creat
+#  define __NR_creat 8
+# endif
+# ifndef __NR_link
+#  define __NR_link 9
+# endif
+# ifndef __NR_unlink
+#  define __NR_unlink 10
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 11
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir 12
+# endif
+# ifndef __NR_time
+#  define __NR_time 13
+# endif
+# ifndef __NR_mknod
+#  define __NR_mknod 14
+# endif
+# ifndef __NR_chmod
+#  define __NR_chmod 15
+# endif
+# ifndef __NR_lchown
+#  define __NR_lchown 16
+# endif
+# ifndef __NR_break
+#  define __NR_break 17
+# endif
+# ifndef __NR_oldstat
+#  define __NR_oldstat 18
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek 19
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid 20
+# endif
+# ifndef __NR_mount
+#  define __NR_mount 21
+# endif
+# ifndef __NR_umount
+#  define __NR_umount 22
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid 23
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid 24
+# endif
+# ifndef __NR_stime
+#  define __NR_stime 25
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 26
+# endif
+# ifndef __NR_alarm
+#  define __NR_alarm 27
+# endif
+# ifndef __NR_oldfstat
+#  define __NR_oldfstat 28
+# endif
+# ifndef __NR_pause
+#  define __NR_pause 29
+# endif
+# ifndef __NR_utime
+#  define __NR_utime 30
+# endif
+# ifndef __NR_stty
+#  define __NR_stty 31
+# endif
+# ifndef __NR_gtty
+#  define __NR_gtty 32
+# endif
+# ifndef __NR_access
+#  define __NR_access 33
+# endif
+# ifndef __NR_nice
+#  define __NR_nice 34
+# endif
+# ifndef __NR_ftime
+#  define __NR_ftime 35
+# endif
+# ifndef __NR_sync
+#  define __NR_sync 36
+# endif
+# ifndef __NR_kill
+#  define __NR_kill 37
+# endif
+# ifndef __NR_rename
+#  define __NR_rename 38
+# endif
+# ifndef __NR_mkdir
+#  define __NR_mkdir 39
+# endif
+# ifndef __NR_rmdir
+#  define __NR_rmdir 40
+# endif
+# ifndef __NR_dup
+#  define __NR_dup 41
+# endif
+# ifndef __NR_pipe
+#  define __NR_pipe 42
+# endif
+# ifndef __NR_times
+#  define __NR_times 43
+# endif
+# ifndef __NR_prof
+#  define __NR_prof 44
+# endif
+# ifndef __NR_brk
+#  define __NR_brk 45
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid 46
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid 47
+# endif
+# ifndef __NR_signal
+#  define __NR_signal 48
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid 49
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid 50
+# endif
+# ifndef __NR_acct
+#  define __NR_acct 51
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 52
+# endif
+# ifndef __NR_lock
+#  define __NR_lock 53
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 54
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl 55
+# endif
+# ifndef __NR_mpx
+#  define __NR_mpx 56
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid 57
+# endif
+# ifndef __NR_ulimit
+#  define __NR_ulimit 58
+# endif
+# ifndef __NR_oldolduname
+#  define __NR_oldolduname 59
+# endif
+# ifndef __NR_umask
+#  define __NR_umask 60
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot 61
+# endif
+# ifndef __NR_ustat
+#  define __NR_ustat 62
+# endif
+# ifndef __NR_dup2
+#  define __NR_dup2 63
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid 64
+# endif
+# ifndef __NR_getpgrp
+#  define __NR_getpgrp 65
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid 66
+# endif
+# ifndef __NR_sigaction
+#  define __NR_sigaction 67
+# endif
+# ifndef __NR_sgetmask
+#  define __NR_sgetmask 68
+# endif
+# ifndef __NR_ssetmask
+#  define __NR_ssetmask 69
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid 70
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid 71
+# endif
+# ifndef __NR_sigsuspend
+#  define __NR_sigsuspend 72
+# endif
+# ifndef __NR_sigpending
+#  define __NR_sigpending 73
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname 74
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit 75
+# endif
+# ifndef __NR_getrlimit
+#  define __NR_getrlimit 76
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage 77
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday 78
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday 79
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups 80
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups 81
+# endif
+# ifndef __NR_select
+#  define __NR_select 82
+# endif
+# ifndef __NR_symlink
+#  define __NR_symlink 83
+# endif
+# ifndef __NR_oldlstat
+#  define __NR_oldlstat 84
+# endif
+# ifndef __NR_readlink
+#  define __NR_readlink 85
+# endif
+# ifndef __NR_uselib
+#  define __NR_uselib 86
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon 87
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot 88
+# endif
+# ifndef __NR_readdir
+#  define __NR_readdir 89
+# endif
+# ifndef __NR_mmap
+#  define __NR_mmap 90
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap 91
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate 92
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate 93
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod 94
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown 95
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority 96
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority 97
+# endif
+# ifndef __NR_profil
+#  define __NR_profil 98
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs 99
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs 100
+# endif
+# ifndef __NR_ioperm
+#  define __NR_ioperm 101
+# endif
+# ifndef __NR_socketcall
+#  define __NR_socketcall 102
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog 103
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer 104
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer 105
+# endif
+# ifndef __NR_stat
+#  define __NR_stat 106
+# endif
+# ifndef __NR_lstat
+#  define __NR_lstat 107
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat 108
+# endif
+# ifndef __NR_olduname
+#  define __NR_olduname 109
+# endif
+# ifndef __NR_iopl
+#  define __NR_iopl 110
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup 111
+# endif
+# ifndef __NR_idle
+#  define __NR_idle 112
+# endif
+# ifndef __NR_vm86
+#  define __NR_vm86 113
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 114
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff 115
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo 116
+# endif
+# ifndef __NR_ipc
+#  define __NR_ipc 117
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync 118
+# endif
+# ifndef __NR_sigreturn
+#  define __NR_sigreturn 119
+# endif
+# ifndef __NR_clone
+#  define __NR_clone 120
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname 121
+# endif
+# ifndef __NR_uname
+#  define __NR_uname 122
+# endif
+# ifndef __NR_modify_ldt
+#  define __NR_modify_ldt 123
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex 124
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect 125
+# endif
+# ifndef __NR_sigprocmask
+#  define __NR_sigprocmask 126
+# endif
+# ifndef __NR_create_module
+#  define __NR_create_module 127
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module 128
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module 129
+# endif
+# ifndef __NR_get_kernel_syms
+#  define __NR_get_kernel_syms 130
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl 131
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid 132
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir 133
+# endif
+# ifndef __NR_bdflush
+#  define __NR_bdflush 134
+# endif
+# ifndef __NR_sysfs
+#  define __NR_sysfs 135
+# endif
+# ifndef __NR_personality
+#  define __NR_personality 136
+# endif
+# ifndef __NR_afs_syscall
+#  define __NR_afs_syscall 137
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid 138
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid 139
+# endif
+# ifndef __NR__llseek
+#  define __NR__llseek 140
+# endif
+# ifndef __NR_getdents
+#  define __NR_getdents 141
+# endif
+# ifndef __NR__newselect
+#  define __NR__newselect 142
+# endif
+# ifndef __NR_flock
+#  define __NR_flock 143
+# endif
+# ifndef __NR_msync
+#  define __NR_msync 144
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 145
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 146
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid 147
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync 148
+# endif
+# ifndef __NR__sysctl
+#  define __NR__sysctl 149
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock 150
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock 151
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall 152
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall 153
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam 154
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam 155
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler 156
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler 157
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield 158
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max 159
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min 160
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval 161
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep 162
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap 163
+# endif
+# ifndef __NR_setresuid
+#  define __NR_setresuid 164
+# endif
+# ifndef __NR_getresuid
+#  define __NR_getresuid 165
+# endif
+# ifndef __NR_query_module
+#  define __NR_query_module 166
+# endif
+# ifndef __NR_poll
+#  define __NR_poll 167
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl 168
+# endif
+# ifndef __NR_setresgid
+#  define __NR_setresgid 169
+# endif
+# ifndef __NR_getresgid
+#  define __NR_getresgid 170
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl 171
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 172
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 173
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask 174
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 175
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 176
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 177
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend 178
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 179
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 180
+# endif
+# ifndef __NR_chown
+#  define __NR_chown 181
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd 182
+# endif
+# ifndef __NR_capget
+#  define __NR_capget 183
+# endif
+# ifndef __NR_capset
+#  define __NR_capset 184
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 185
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile 186
+# endif
+# ifndef __NR_getpmsg
+#  define __NR_getpmsg 187
+# endif
+# ifndef __NR_putpmsg
+#  define __NR_putpmsg 188
+# endif
+# ifndef __NR_vfork
+#  define __NR_vfork 189
+# endif
+# ifndef __NR_ugetrlimit
+#  define __NR_ugetrlimit 190
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead 191
+# endif
+# ifndef __NR_mmap2
+#  define __NR_mmap2 192
+# endif
+# ifndef __NR_truncate64
+#  define __NR_truncate64 193
+# endif
+# ifndef __NR_ftruncate64
+#  define __NR_ftruncate64 194
+# endif
+# ifndef __NR_stat64
+#  define __NR_stat64 195
+# endif
+# ifndef __NR_lstat64
+#  define __NR_lstat64 196
+# endif
+# ifndef __NR_fstat64
+#  define __NR_fstat64 197
+# endif
+# ifndef __NR_pciconfig_read
+#  define __NR_pciconfig_read 198
+# endif
+# ifndef __NR_pciconfig_write
+#  define __NR_pciconfig_write 199
+# endif
+# ifndef __NR_pciconfig_iobase
+#  define __NR_pciconfig_iobase 200
+# endif
+# ifndef __NR_multiplexer
+#  define __NR_multiplexer 201
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 202
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root 203
+# endif
+# ifndef __NR_fcntl64
+#  define __NR_fcntl64 204
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise 205
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore 206
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid 207
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill 208
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr 209
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr 210
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr 211
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr 212
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr 213
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr 214
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr 215
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr 216
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr 217
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr 218
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr 219
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr 220
+# endif
+# ifndef __NR_futex
+#  define __NR_futex 221
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity 222
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity 223
+# endif
+# ifndef __NR_tuxcall
+#  define __NR_tuxcall 225
+# endif
+# ifndef __NR_sendfile64
+#  define __NR_sendfile64 226
+# endif
+# ifndef __NR_io_setup
+#  define __NR_io_setup 227
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy 228
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents 229
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 230
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel 231
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address 232
+# endif
+# ifndef __NR_fadvise64
+#  define __NR_fadvise64 233
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group 234
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie 235
+# endif
+# ifndef __NR_epoll_create
+#  define __NR_epoll_create 236
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl 237
+# endif
+# ifndef __NR_epoll_wait
+#  define __NR_epoll_wait 238
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages 239
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 240
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime 241
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime 242
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun 243
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete 244
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime 245
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime 246
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres 247
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep 248
+# endif
+# ifndef __NR_swapcontext
+#  define __NR_swapcontext 249
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill 250
+# endif
+# ifndef __NR_utimes
+#  define __NR_utimes 251
+# endif
+# ifndef __NR_statfs64
+#  define __NR_statfs64 252
+# endif
+# ifndef __NR_fstatfs64
+#  define __NR_fstatfs64 253
+# endif
+# ifndef __NR_fadvise64_64
+#  define __NR_fadvise64_64 254
+# endif
+# ifndef __NR_rtas
+#  define __NR_rtas 255
+# endif
+# ifndef __NR_sys_debug_setcontext
+#  define __NR_sys_debug_setcontext 256
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages 258
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind 259
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy 260
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy 261
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open 262
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink 263
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend 264
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive 265
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 266
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr 267
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 268
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key 269
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key 270
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl 271
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 272
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set 273
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get 274
+# endif
+# ifndef __NR_inotify_init
+#  define __NR_inotify_init 275
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch 276
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch 277
+# endif
+# ifndef __NR_spu_run
+#  define __NR_spu_run 278
+# endif
+# ifndef __NR_spu_create
+#  define __NR_spu_create 279
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 280
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll 281
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare 282
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 283
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 284
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 285
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 286
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat 287
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat 288
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat 289
+# endif
+# ifndef __NR_futimesat
+#  define __NR_futimesat 290
+# endif
+# ifndef __NR_newfstatat
+#  define __NR_newfstatat 291
+# endif
+# ifndef __NR_fstatat64
+#  define __NR_fstatat64 291
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat 292
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat 293
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat 294
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat 295
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat 296
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat 297
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat 298
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 299
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 300
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 301
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu 302
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait 303
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat 304
+# endif
+# ifndef __NR_signalfd
+#  define __NR_signalfd 305
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create 306
+# endif
+# ifndef __NR_eventfd
+#  define __NR_eventfd 307
+# endif
+# ifndef __NR_sync_file_range2
+#  define __NR_sync_file_range2 308
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate 309
+# endif
+# ifndef __NR_subpage_prot
+#  define __NR_subpage_prot 310
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime 311
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime 312
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 313
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 314
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 315
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 316
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 317
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 318
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open 319
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 320
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 321
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 322
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init 323
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark 324
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 325
+# endif
+# ifndef __NR_socket
+#  define __NR_socket 326
+# endif
+# ifndef __NR_bind
+#  define __NR_bind 327
+# endif
+# ifndef __NR_connect
+#  define __NR_connect 328
+# endif
+# ifndef __NR_listen
+#  define __NR_listen 329
+# endif
+# ifndef __NR_accept
+#  define __NR_accept 330
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname 331
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername 332
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair 333
+# endif
+# ifndef __NR_send
+#  define __NR_send 334
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto 335
+# endif
+# ifndef __NR_recv
+#  define __NR_recv 336
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 337
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown 338
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 339
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 340
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 341
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 342
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 343
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 344
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at 345
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at 346
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime 347
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 348
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 349
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 350
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 351
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 352
+# endif
+# ifndef __NR_finit_module
+#  define __NR_finit_module 353
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp 354
+# endif
+# ifndef __NR_sched_setattr
+#  define __NR_sched_setattr 355
+# endif
+# ifndef __NR_sched_getattr
+#  define __NR_sched_getattr 356
+# endif
+# ifndef __NR_renameat2
+#  define __NR_renameat2 357
+# endif
+# ifndef __NR_seccomp
+#  define __NR_seccomp 358
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom 359
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 360
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf 361
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 362
+# endif
+# ifndef __NR_switch_endian
+#  define __NR_switch_endian 363
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd 364
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 365
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 378
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 379
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 380
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 381
+# endif
+# ifndef __NR_kexec_file_load
+#  define __NR_kexec_file_load 382
+# endif
+# ifndef __NR_statx
+#  define __NR_statx 383
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc 384
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free 385
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect 386
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq 387
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents 388
+# endif
+# ifndef __NR_semtimedop
+#  define __NR_semtimedop 392
+# endif
+# ifndef __NR_semget
+#  define __NR_semget 393
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl 394
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget 395
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl 396
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat 397
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt 398
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget 399
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd 400
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv 401
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl 402
+# endif
+# ifndef __NR_clock_gettime64
+#  define __NR_clock_gettime64 403
+# endif
+# ifndef __NR_clock_settime64
+#  define __NR_clock_settime64 404
+# endif
+# ifndef __NR_clock_adjtime64
+#  define __NR_clock_adjtime64 405
+# endif
+# ifndef __NR_clock_getres_time64
+#  define __NR_clock_getres_time64 406
+# endif
+# ifndef __NR_clock_nanosleep_time64
+#  define __NR_clock_nanosleep_time64 407
+# endif
+# ifndef __NR_timer_gettime64
+#  define __NR_timer_gettime64 408
+# endif
+# ifndef __NR_timer_settime64
+#  define __NR_timer_settime64 409
+# endif
+# ifndef __NR_timerfd_gettime64
+#  define __NR_timerfd_gettime64 410
+# endif
+# ifndef __NR_timerfd_settime64
+#  define __NR_timerfd_settime64 411
+# endif
+# ifndef __NR_utimensat_time64
+#  define __NR_utimensat_time64 412
+# endif
+# ifndef __NR_pselect6_time64
+#  define __NR_pselect6_time64 413
+# endif
+# ifndef __NR_ppoll_time64
+#  define __NR_ppoll_time64 414
+# endif
+# ifndef __NR_io_pgetevents_time64
+#  define __NR_io_pgetevents_time64 416
+# endif
+# ifndef __NR_recvmmsg_time64
+#  define __NR_recvmmsg_time64 417
+# endif
+# ifndef __NR_mq_timedsend_time64
+#  define __NR_mq_timedsend_time64 418
+# endif
+# ifndef __NR_mq_timedreceive_time64
+#  define __NR_mq_timedreceive_time64 419
+# endif
+# ifndef __NR_semtimedop_time64
+#  define __NR_semtimedop_time64 420
+# endif
+# ifndef __NR_rt_sigtimedwait_time64
+#  define __NR_rt_sigtimedwait_time64 421
+# endif
+# ifndef __NR_futex_time64
+#  define __NR_futex_time64 422
+# endif
+# ifndef __NR_sched_rr_get_interval_time64
+#  define __NR_sched_rr_get_interval_time64 423
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 424
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 425
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 426
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 427
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 428
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 429
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 430
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 431
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 432
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 433
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 434
+# endif
+# ifndef __NR_clone3
+#  define __NR_clone3 435
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 436
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 437
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd 438
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 439
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 441
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 443
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 444
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 445
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 446
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 449
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 451
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 452
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 462
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 457
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 458
+# endif
+#endif
+
+
+#ifdef __powerpc__
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall 0
+# endif
+# ifndef __NR_exit
+#  define __NR_exit 1
+# endif
+# ifndef __NR_fork
+#  define __NR_fork 2
+# endif
+# ifndef __NR_read
+#  define __NR_read 3
+# endif
+# ifndef __NR_write
+#  define __NR_write 4
+# endif
+# ifndef __NR_open
+#  define __NR_open 5
+# endif
+# ifndef __NR_close
+#  define __NR_close 6
+# endif
+# ifndef __NR_waitpid
+#  define __NR_waitpid 7
+# endif
+# ifndef __NR_creat
+#  define __NR_creat 8
+# endif
+# ifndef __NR_link
+#  define __NR_link 9
+# endif
+# ifndef __NR_unlink
+#  define __NR_unlink 10
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 11
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir 12
+# endif
+# ifndef __NR_time
+#  define __NR_time 13
+# endif
+# ifndef __NR_mknod
+#  define __NR_mknod 14
+# endif
+# ifndef __NR_chmod
+#  define __NR_chmod 15
+# endif
+# ifndef __NR_lchown
+#  define __NR_lchown 16
+# endif
+# ifndef __NR_break
+#  define __NR_break 17
+# endif
+# ifndef __NR_oldstat
+#  define __NR_oldstat 18
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek 19
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid 20
+# endif
+# ifndef __NR_mount
+#  define __NR_mount 21
+# endif
+# ifndef __NR_umount
+#  define __NR_umount 22
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid 23
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid 24
+# endif
+# ifndef __NR_stime
+#  define __NR_stime 25
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 26
+# endif
+# ifndef __NR_alarm
+#  define __NR_alarm 27
+# endif
+# ifndef __NR_oldfstat
+#  define __NR_oldfstat 28
+# endif
+# ifndef __NR_pause
+#  define __NR_pause 29
+# endif
+# ifndef __NR_utime
+#  define __NR_utime 30
+# endif
+# ifndef __NR_stty
+#  define __NR_stty 31
+# endif
+# ifndef __NR_gtty
+#  define __NR_gtty 32
+# endif
+# ifndef __NR_access
+#  define __NR_access 33
+# endif
+# ifndef __NR_nice
+#  define __NR_nice 34
+# endif
+# ifndef __NR_ftime
+#  define __NR_ftime 35
+# endif
+# ifndef __NR_sync
+#  define __NR_sync 36
+# endif
+# ifndef __NR_kill
+#  define __NR_kill 37
+# endif
+# ifndef __NR_rename
+#  define __NR_rename 38
+# endif
+# ifndef __NR_mkdir
+#  define __NR_mkdir 39
+# endif
+# ifndef __NR_rmdir
+#  define __NR_rmdir 40
+# endif
+# ifndef __NR_dup
+#  define __NR_dup 41
+# endif
+# ifndef __NR_pipe
+#  define __NR_pipe 42
+# endif
+# ifndef __NR_times
+#  define __NR_times 43
+# endif
+# ifndef __NR_prof
+#  define __NR_prof 44
+# endif
+# ifndef __NR_brk
+#  define __NR_brk 45
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid 46
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid 47
+# endif
+# ifndef __NR_signal
+#  define __NR_signal 48
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid 49
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid 50
+# endif
+# ifndef __NR_acct
+#  define __NR_acct 51
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 52
+# endif
+# ifndef __NR_lock
+#  define __NR_lock 53
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 54
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl 55
+# endif
+# ifndef __NR_mpx
+#  define __NR_mpx 56
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid 57
+# endif
+# ifndef __NR_ulimit
+#  define __NR_ulimit 58
+# endif
+# ifndef __NR_oldolduname
+#  define __NR_oldolduname 59
+# endif
+# ifndef __NR_umask
+#  define __NR_umask 60
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot 61
+# endif
+# ifndef __NR_ustat
+#  define __NR_ustat 62
+# endif
+# ifndef __NR_dup2
+#  define __NR_dup2 63
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid 64
+# endif
+# ifndef __NR_getpgrp
+#  define __NR_getpgrp 65
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid 66
+# endif
+# ifndef __NR_sigaction
+#  define __NR_sigaction 67
+# endif
+# ifndef __NR_sgetmask
+#  define __NR_sgetmask 68
+# endif
+# ifndef __NR_ssetmask
+#  define __NR_ssetmask 69
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid 70
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid 71
+# endif
+# ifndef __NR_sigsuspend
+#  define __NR_sigsuspend 72
+# endif
+# ifndef __NR_sigpending
+#  define __NR_sigpending 73
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname 74
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit 75
+# endif
+# ifndef __NR_getrlimit
+#  define __NR_getrlimit 76
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage 77
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday 78
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday 79
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups 80
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups 81
+# endif
+# ifndef __NR_select
+#  define __NR_select 82
+# endif
+# ifndef __NR_symlink
+#  define __NR_symlink 83
+# endif
+# ifndef __NR_oldlstat
+#  define __NR_oldlstat 84
+# endif
+# ifndef __NR_readlink
+#  define __NR_readlink 85
+# endif
+# ifndef __NR_uselib
+#  define __NR_uselib 86
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon 87
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot 88
+# endif
+# ifndef __NR_readdir
+#  define __NR_readdir 89
+# endif
+# ifndef __NR_mmap
+#  define __NR_mmap 90
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap 91
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate 92
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate 93
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod 94
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown 95
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority 96
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority 97
+# endif
+# ifndef __NR_profil
+#  define __NR_profil 98
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs 99
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs 100
+# endif
+# ifndef __NR_ioperm
+#  define __NR_ioperm 101
+# endif
+# ifndef __NR_socketcall
+#  define __NR_socketcall 102
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog 103
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer 104
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer 105
+# endif
+# ifndef __NR_stat
+#  define __NR_stat 106
+# endif
+# ifndef __NR_lstat
+#  define __NR_lstat 107
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat 108
+# endif
+# ifndef __NR_olduname
+#  define __NR_olduname 109
+# endif
+# ifndef __NR_iopl
+#  define __NR_iopl 110
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup 111
+# endif
+# ifndef __NR_idle
+#  define __NR_idle 112
+# endif
+# ifndef __NR_vm86
+#  define __NR_vm86 113
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 114
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff 115
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo 116
+# endif
+# ifndef __NR_ipc
+#  define __NR_ipc 117
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync 118
+# endif
+# ifndef __NR_sigreturn
+#  define __NR_sigreturn 119
+# endif
+# ifndef __NR_clone
+#  define __NR_clone 120
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname 121
+# endif
+# ifndef __NR_uname
+#  define __NR_uname 122
+# endif
+# ifndef __NR_modify_ldt
+#  define __NR_modify_ldt 123
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex 124
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect 125
+# endif
+# ifndef __NR_sigprocmask
+#  define __NR_sigprocmask 126
+# endif
+# ifndef __NR_create_module
+#  define __NR_create_module 127
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module 128
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module 129
+# endif
+# ifndef __NR_get_kernel_syms
+#  define __NR_get_kernel_syms 130
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl 131
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid 132
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir 133
+# endif
+# ifndef __NR_bdflush
+#  define __NR_bdflush 134
+# endif
+# ifndef __NR_sysfs
+#  define __NR_sysfs 135
+# endif
+# ifndef __NR_personality
+#  define __NR_personality 136
+# endif
+# ifndef __NR_afs_syscall
+#  define __NR_afs_syscall 137
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid 138
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid 139
+# endif
+# ifndef __NR__llseek
+#  define __NR__llseek 140
+# endif
+# ifndef __NR_getdents
+#  define __NR_getdents 141
+# endif
+# ifndef __NR__newselect
+#  define __NR__newselect 142
+# endif
+# ifndef __NR_flock
+#  define __NR_flock 143
+# endif
+# ifndef __NR_msync
+#  define __NR_msync 144
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 145
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 146
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid 147
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync 148
+# endif
+# ifndef __NR__sysctl
+#  define __NR__sysctl 149
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock 150
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock 151
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall 152
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall 153
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam 154
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam 155
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler 156
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler 157
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield 158
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max 159
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min 160
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval 161
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep 162
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap 163
+# endif
+# ifndef __NR_setresuid
+#  define __NR_setresuid 164
+# endif
+# ifndef __NR_getresuid
+#  define __NR_getresuid 165
+# endif
+# ifndef __NR_query_module
+#  define __NR_query_module 166
+# endif
+# ifndef __NR_poll
+#  define __NR_poll 167
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl 168
+# endif
+# ifndef __NR_setresgid
+#  define __NR_setresgid 169
+# endif
+# ifndef __NR_getresgid
+#  define __NR_getresgid 170
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl 171
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 172
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 173
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask 174
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 175
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 176
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 177
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend 178
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 179
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 180
+# endif
+# ifndef __NR_chown
+#  define __NR_chown 181
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd 182
+# endif
+# ifndef __NR_capget
+#  define __NR_capget 183
+# endif
+# ifndef __NR_capset
+#  define __NR_capset 184
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 185
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile 186
+# endif
+# ifndef __NR_getpmsg
+#  define __NR_getpmsg 187
+# endif
+# ifndef __NR_putpmsg
+#  define __NR_putpmsg 188
+# endif
+# ifndef __NR_vfork
+#  define __NR_vfork 189
+# endif
+# ifndef __NR_ugetrlimit
+#  define __NR_ugetrlimit 190
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead 191
+# endif
+# ifndef __NR_mmap2
+#  define __NR_mmap2 192
+# endif
+# ifndef __NR_truncate64
+#  define __NR_truncate64 193
+# endif
+# ifndef __NR_ftruncate64
+#  define __NR_ftruncate64 194
+# endif
+# ifndef __NR_stat64
+#  define __NR_stat64 195
+# endif
+# ifndef __NR_lstat64
+#  define __NR_lstat64 196
+# endif
+# ifndef __NR_fstat64
+#  define __NR_fstat64 197
+# endif
+# ifndef __NR_pciconfig_read
+#  define __NR_pciconfig_read 198
+# endif
+# ifndef __NR_pciconfig_write
+#  define __NR_pciconfig_write 199
+# endif
+# ifndef __NR_pciconfig_iobase
+#  define __NR_pciconfig_iobase 200
+# endif
+# ifndef __NR_multiplexer
+#  define __NR_multiplexer 201
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 202
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root 203
+# endif
+# ifndef __NR_fcntl64
+#  define __NR_fcntl64 204
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise 205
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore 206
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid 207
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill 208
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr 209
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr 210
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr 211
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr 212
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr 213
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr 214
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr 215
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr 216
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr 217
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr 218
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr 219
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr 220
+# endif
+# ifndef __NR_futex
+#  define __NR_futex 221
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity 222
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity 223
+# endif
+# ifndef __NR_tuxcall
+#  define __NR_tuxcall 225
+# endif
+# ifndef __NR_sendfile64
+#  define __NR_sendfile64 226
+# endif
+# ifndef __NR_io_setup
+#  define __NR_io_setup 227
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy 228
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents 229
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 230
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel 231
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address 232
+# endif
+# ifndef __NR_fadvise64
+#  define __NR_fadvise64 233
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group 234
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie 235
+# endif
+# ifndef __NR_epoll_create
+#  define __NR_epoll_create 236
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl 237
+# endif
+# ifndef __NR_epoll_wait
+#  define __NR_epoll_wait 238
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages 239
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 240
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime 241
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime 242
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun 243
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete 244
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime 245
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime 246
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres 247
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep 248
+# endif
+# ifndef __NR_swapcontext
+#  define __NR_swapcontext 249
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill 250
+# endif
+# ifndef __NR_utimes
+#  define __NR_utimes 251
+# endif
+# ifndef __NR_statfs64
+#  define __NR_statfs64 252
+# endif
+# ifndef __NR_fstatfs64
+#  define __NR_fstatfs64 253
+# endif
+# ifndef __NR_fadvise64_64
+#  define __NR_fadvise64_64 254
+# endif
+# ifndef __NR_rtas
+#  define __NR_rtas 255
+# endif
+# ifndef __NR_sys_debug_setcontext
+#  define __NR_sys_debug_setcontext 256
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages 258
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind 259
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy 260
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy 261
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open 262
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink 263
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend 264
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive 265
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 266
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr 267
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 268
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key 269
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key 270
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl 271
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 272
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set 273
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get 274
+# endif
+# ifndef __NR_inotify_init
+#  define __NR_inotify_init 275
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch 276
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch 277
+# endif
+# ifndef __NR_spu_run
+#  define __NR_spu_run 278
+# endif
+# ifndef __NR_spu_create
+#  define __NR_spu_create 279
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 280
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll 281
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare 282
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 283
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 284
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 285
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 286
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat 287
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat 288
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat 289
+# endif
+# ifndef __NR_futimesat
+#  define __NR_futimesat 290
+# endif
+# ifndef __NR_newfstatat
+#  define __NR_newfstatat 291
+# endif
+# ifndef __NR_fstatat64
+#  define __NR_fstatat64 291
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat 292
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat 293
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat 294
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat 295
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat 296
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat 297
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat 298
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 299
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 300
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 301
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu 302
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait 303
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat 304
+# endif
+# ifndef __NR_signalfd
+#  define __NR_signalfd 305
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create 306
+# endif
+# ifndef __NR_eventfd
+#  define __NR_eventfd 307
+# endif
+# ifndef __NR_sync_file_range2
+#  define __NR_sync_file_range2 308
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate 309
+# endif
+# ifndef __NR_subpage_prot
+#  define __NR_subpage_prot 310
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime 311
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime 312
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 313
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 314
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 315
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 316
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 317
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 318
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open 319
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 320
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 321
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 322
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init 323
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark 324
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 325
+# endif
+# ifndef __NR_socket
+#  define __NR_socket 326
+# endif
+# ifndef __NR_bind
+#  define __NR_bind 327
+# endif
+# ifndef __NR_connect
+#  define __NR_connect 328
+# endif
+# ifndef __NR_listen
+#  define __NR_listen 329
+# endif
+# ifndef __NR_accept
+#  define __NR_accept 330
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname 331
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername 332
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair 333
+# endif
+# ifndef __NR_send
+#  define __NR_send 334
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto 335
+# endif
+# ifndef __NR_recv
+#  define __NR_recv 336
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 337
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown 338
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 339
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 340
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 341
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 342
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 343
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 344
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at 345
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at 346
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime 347
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 348
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 349
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 350
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 351
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 352
+# endif
+# ifndef __NR_finit_module
+#  define __NR_finit_module 353
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp 354
+# endif
+# ifndef __NR_sched_setattr
+#  define __NR_sched_setattr 355
+# endif
+# ifndef __NR_sched_getattr
+#  define __NR_sched_getattr 356
+# endif
+# ifndef __NR_renameat2
+#  define __NR_renameat2 357
+# endif
+# ifndef __NR_seccomp
+#  define __NR_seccomp 358
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom 359
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 360
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf 361
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 362
+# endif
+# ifndef __NR_switch_endian
+#  define __NR_switch_endian 363
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd 364
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 365
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 378
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 379
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 380
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 381
+# endif
+# ifndef __NR_kexec_file_load
+#  define __NR_kexec_file_load 382
+# endif
+# ifndef __NR_statx
+#  define __NR_statx 383
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc 384
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free 385
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect 386
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq 387
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents 388
+# endif
+# ifndef __NR_semtimedop
+#  define __NR_semtimedop 392
+# endif
+# ifndef __NR_semget
+#  define __NR_semget 393
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl 394
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget 395
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl 396
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat 397
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt 398
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget 399
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd 400
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv 401
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl 402
+# endif
+# ifndef __NR_clock_gettime64
+#  define __NR_clock_gettime64 403
+# endif
+# ifndef __NR_clock_settime64
+#  define __NR_clock_settime64 404
+# endif
+# ifndef __NR_clock_adjtime64
+#  define __NR_clock_adjtime64 405
+# endif
+# ifndef __NR_clock_getres_time64
+#  define __NR_clock_getres_time64 406
+# endif
+# ifndef __NR_clock_nanosleep_time64
+#  define __NR_clock_nanosleep_time64 407
+# endif
+# ifndef __NR_timer_gettime64
+#  define __NR_timer_gettime64 408
+# endif
+# ifndef __NR_timer_settime64
+#  define __NR_timer_settime64 409
+# endif
+# ifndef __NR_timerfd_gettime64
+#  define __NR_timerfd_gettime64 410
+# endif
+# ifndef __NR_timerfd_settime64
+#  define __NR_timerfd_settime64 411
+# endif
+# ifndef __NR_utimensat_time64
+#  define __NR_utimensat_time64 412
+# endif
+# ifndef __NR_pselect6_time64
+#  define __NR_pselect6_time64 413
+# endif
+# ifndef __NR_ppoll_time64
+#  define __NR_ppoll_time64 414
+# endif
+# ifndef __NR_io_pgetevents_time64
+#  define __NR_io_pgetevents_time64 416
+# endif
+# ifndef __NR_recvmmsg_time64
+#  define __NR_recvmmsg_time64 417
+# endif
+# ifndef __NR_mq_timedsend_time64
+#  define __NR_mq_timedsend_time64 418
+# endif
+# ifndef __NR_mq_timedreceive_time64
+#  define __NR_mq_timedreceive_time64 419
+# endif
+# ifndef __NR_semtimedop_time64
+#  define __NR_semtimedop_time64 420
+# endif
+# ifndef __NR_rt_sigtimedwait_time64
+#  define __NR_rt_sigtimedwait_time64 421
+# endif
+# ifndef __NR_futex_time64
+#  define __NR_futex_time64 422
+# endif
+# ifndef __NR_sched_rr_get_interval_time64
+#  define __NR_sched_rr_get_interval_time64 423
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 424
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 425
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 426
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 427
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 428
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 429
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 430
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 431
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 432
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 433
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 434
+# endif
+# ifndef __NR_clone3
+#  define __NR_clone3 435
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 436
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 437
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd 438
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 439
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 441
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 443
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 444
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 445
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 446
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 449
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 451
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 452
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 462
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 457
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 458
+# endif
+#endif
+
+
+#ifdef __s390x__
+# ifndef __NR_exit
+#  define __NR_exit 1
+# endif
+# ifndef __NR_fork
+#  define __NR_fork 2
+# endif
+# ifndef __NR_read
+#  define __NR_read 3
+# endif
+# ifndef __NR_write
+#  define __NR_write 4
+# endif
+# ifndef __NR_open
+#  define __NR_open 5
+# endif
+# ifndef __NR_close
+#  define __NR_close 6
+# endif
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall 7
+# endif
+# ifndef __NR_creat
+#  define __NR_creat 8
+# endif
+# ifndef __NR_link
+#  define __NR_link 9
+# endif
+# ifndef __NR_unlink
+#  define __NR_unlink 10
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 11
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir 12
+# endif
+# ifndef __NR_mknod
+#  define __NR_mknod 14
+# endif
+# ifndef __NR_chmod
+#  define __NR_chmod 15
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek 19
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid 20
+# endif
+# ifndef __NR_mount
+#  define __NR_mount 21
+# endif
+# ifndef __NR_umount
+#  define __NR_umount 22
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 26
+# endif
+# ifndef __NR_alarm
+#  define __NR_alarm 27
+# endif
+# ifndef __NR_pause
+#  define __NR_pause 29
+# endif
+# ifndef __NR_utime
+#  define __NR_utime 30
+# endif
+# ifndef __NR_access
+#  define __NR_access 33
+# endif
+# ifndef __NR_nice
+#  define __NR_nice 34
+# endif
+# ifndef __NR_sync
+#  define __NR_sync 36
+# endif
+# ifndef __NR_kill
+#  define __NR_kill 37
+# endif
+# ifndef __NR_rename
+#  define __NR_rename 38
+# endif
+# ifndef __NR_mkdir
+#  define __NR_mkdir 39
+# endif
+# ifndef __NR_rmdir
+#  define __NR_rmdir 40
+# endif
+# ifndef __NR_dup
+#  define __NR_dup 41
+# endif
+# ifndef __NR_pipe
+#  define __NR_pipe 42
+# endif
+# ifndef __NR_times
+#  define __NR_times 43
+# endif
+# ifndef __NR_brk
+#  define __NR_brk 45
+# endif
+# ifndef __NR_signal
+#  define __NR_signal 48
+# endif
+# ifndef __NR_acct
+#  define __NR_acct 51
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 52
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 54
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl 55
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid 57
+# endif
+# ifndef __NR_umask
+#  define __NR_umask 60
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot 61
+# endif
+# ifndef __NR_ustat
+#  define __NR_ustat 62
+# endif
+# ifndef __NR_dup2
+#  define __NR_dup2 63
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid 64
+# endif
+# ifndef __NR_getpgrp
+#  define __NR_getpgrp 65
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid 66
+# endif
+# ifndef __NR_sigaction
+#  define __NR_sigaction 67
+# endif
+# ifndef __NR_sigsuspend
+#  define __NR_sigsuspend 72
+# endif
+# ifndef __NR_sigpending
+#  define __NR_sigpending 73
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname 74
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit 75
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage 77
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday 78
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday 79
+# endif
+# ifndef __NR_symlink
+#  define __NR_symlink 83
+# endif
+# ifndef __NR_readlink
+#  define __NR_readlink 85
+# endif
+# ifndef __NR_uselib
+#  define __NR_uselib 86
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon 87
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot 88
+# endif
+# ifndef __NR_readdir
+#  define __NR_readdir 89
+# endif
+# ifndef __NR_mmap
+#  define __NR_mmap 90
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap 91
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate 92
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate 93
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod 94
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority 96
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority 97
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs 99
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs 100
+# endif
+# ifndef __NR_socketcall
+#  define __NR_socketcall 102
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog 103
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer 104
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer 105
+# endif
+# ifndef __NR_stat
+#  define __NR_stat 106
+# endif
+# ifndef __NR_lstat
+#  define __NR_lstat 107
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat 108
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie 110
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup 111
+# endif
+# ifndef __NR_idle
+#  define __NR_idle 112
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 114
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff 115
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo 116
+# endif
+# ifndef __NR_ipc
+#  define __NR_ipc 117
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync 118
+# endif
+# ifndef __NR_sigreturn
+#  define __NR_sigreturn 119
+# endif
+# ifndef __NR_clone
+#  define __NR_clone 120
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname 121
+# endif
+# ifndef __NR_uname
+#  define __NR_uname 122
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex 124
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect 125
+# endif
+# ifndef __NR_sigprocmask
+#  define __NR_sigprocmask 126
+# endif
+# ifndef __NR_create_module
+#  define __NR_create_module 127
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module 128
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module 129
+# endif
+# ifndef __NR_get_kernel_syms
+#  define __NR_get_kernel_syms 130
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl 131
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid 132
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir 133
+# endif
+# ifndef __NR_bdflush
+#  define __NR_bdflush 134
+# endif
+# ifndef __NR_sysfs
+#  define __NR_sysfs 135
+# endif
+# ifndef __NR_personality
+#  define __NR_personality 136
+# endif
+# ifndef __NR_afs_syscall
+#  define __NR_afs_syscall 137
+# endif
+# ifndef __NR_getdents
+#  define __NR_getdents 141
+# endif
+# ifndef __NR_select
+#  define __NR_select 142
+# endif
+# ifndef __NR_flock
+#  define __NR_flock 143
+# endif
+# ifndef __NR_msync
+#  define __NR_msync 144
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 145
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 146
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid 147
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync 148
+# endif
+# ifndef __NR__sysctl
+#  define __NR__sysctl 149
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock 150
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock 151
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall 152
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall 153
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam 154
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam 155
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler 156
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler 157
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield 158
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max 159
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min 160
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval 161
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep 162
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap 163
+# endif
+# ifndef __NR_query_module
+#  define __NR_query_module 167
+# endif
+# ifndef __NR_poll
+#  define __NR_poll 168
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl 169
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl 172
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 173
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 174
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask 175
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 176
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 177
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 178
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend 179
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 180
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 181
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd 183
+# endif
+# ifndef __NR_capget
+#  define __NR_capget 184
+# endif
+# ifndef __NR_capset
+#  define __NR_capset 185
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 186
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile 187
+# endif
+# ifndef __NR_getpmsg
+#  define __NR_getpmsg 188
+# endif
+# ifndef __NR_putpmsg
+#  define __NR_putpmsg 189
+# endif
+# ifndef __NR_vfork
+#  define __NR_vfork 190
+# endif
+# ifndef __NR_getrlimit
+#  define __NR_getrlimit 191
+# endif
+# ifndef __NR_lchown
+#  define __NR_lchown 198
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid 199
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid 200
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid 201
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid 202
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid 203
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid 204
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups 205
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups 206
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown 207
+# endif
+# ifndef __NR_setresuid
+#  define __NR_setresuid 208
+# endif
+# ifndef __NR_getresuid
+#  define __NR_getresuid 209
+# endif
+# ifndef __NR_setresgid
+#  define __NR_setresgid 210
+# endif
+# ifndef __NR_getresgid
+#  define __NR_getresgid 211
+# endif
+# ifndef __NR_chown
+#  define __NR_chown 212
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid 213
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid 214
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid 215
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid 216
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root 217
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore 218
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise 219
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 220
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead 222
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr 224
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr 225
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr 226
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr 227
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr 228
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr 229
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr 230
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr 231
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr 232
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr 233
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr 234
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr 235
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid 236
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill 237
+# endif
+# ifndef __NR_futex
+#  define __NR_futex 238
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity 239
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity 240
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill 241
+# endif
+# ifndef __NR_io_setup
+#  define __NR_io_setup 243
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy 244
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents 245
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 246
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel 247
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group 248
+# endif
+# ifndef __NR_epoll_create
+#  define __NR_epoll_create 249
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl 250
+# endif
+# ifndef __NR_epoll_wait
+#  define __NR_epoll_wait 251
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address 252
+# endif
+# ifndef __NR_fadvise64
+#  define __NR_fadvise64 253
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 254
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime 255
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime 256
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun 257
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete 258
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime 259
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime 260
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres 261
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep 262
+# endif
+# ifndef __NR_statfs64
+#  define __NR_statfs64 265
+# endif
+# ifndef __NR_fstatfs64
+#  define __NR_fstatfs64 266
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages 267
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind 268
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy 269
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy 270
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open 271
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink 272
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend 273
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive 274
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 275
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr 276
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 277
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key 278
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key 279
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl 280
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 281
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set 282
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get 283
+# endif
+# ifndef __NR_inotify_init
+#  define __NR_inotify_init 284
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch 285
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch 286
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages 287
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 288
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat 289
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat 290
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat 291
+# endif
+# ifndef __NR_futimesat
+#  define __NR_futimesat 292
+# endif
+# ifndef __NR_newfstatat
+#  define __NR_newfstatat 293
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat 294
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat 295
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat 296
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat 297
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat 298
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat 299
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat 300
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 301
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll 302
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare 303
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 304
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 305
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 306
+# endif
+# ifndef __NR_sync_file_range
+#  define __NR_sync_file_range 307
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 308
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 309
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 310
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu 311
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait 312
+# endif
+# ifndef __NR_utimes
+#  define __NR_utimes 313
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate 314
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat 315
+# endif
+# ifndef __NR_signalfd
+#  define __NR_signalfd 316
+# endif
+# ifndef __NR_timerfd
+#  define __NR_timerfd 317
+# endif
+# ifndef __NR_eventfd
+#  define __NR_eventfd 318
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create 319
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime 320
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime 321
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 322
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 323
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 324
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 325
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 326
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 327
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 328
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 329
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 330
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open 331
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init 332
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark 333
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 334
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at 335
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at 336
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime 337
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 338
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 339
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 340
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 341
+# endif
+# ifndef __NR_s390_runtime_instr
+#  define __NR_s390_runtime_instr 342
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp 343
+# endif
+# ifndef __NR_finit_module
+#  define __NR_finit_module 344
+# endif
+# ifndef __NR_sched_setattr
+#  define __NR_sched_setattr 345
+# endif
+# ifndef __NR_sched_getattr
+#  define __NR_sched_getattr 346
+# endif
+# ifndef __NR_renameat2
+#  define __NR_renameat2 347
+# endif
+# ifndef __NR_seccomp
+#  define __NR_seccomp 348
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom 349
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 350
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf 351
+# endif
+# ifndef __NR_s390_pci_mmio_write
+#  define __NR_s390_pci_mmio_write 352
+# endif
+# ifndef __NR_s390_pci_mmio_read
+#  define __NR_s390_pci_mmio_read 353
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 354
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd 355
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 356
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 357
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 358
+# endif
+# ifndef __NR_socket
+#  define __NR_socket 359
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair 360
+# endif
+# ifndef __NR_bind
+#  define __NR_bind 361
+# endif
+# ifndef __NR_connect
+#  define __NR_connect 362
+# endif
+# ifndef __NR_listen
+#  define __NR_listen 363
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 364
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 365
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 366
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname 367
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername 368
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto 369
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 370
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 371
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 372
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown 373
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 374
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 375
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 376
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 377
+# endif
+# ifndef __NR_s390_guarded_storage
+#  define __NR_s390_guarded_storage 378
+# endif
+# ifndef __NR_statx
+#  define __NR_statx 379
+# endif
+# ifndef __NR_s390_sthyi
+#  define __NR_s390_sthyi 380
+# endif
+# ifndef __NR_kexec_file_load
+#  define __NR_kexec_file_load 381
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents 382
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq 383
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect 384
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc 385
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free 386
+# endif
+# ifndef __NR_semtimedop
+#  define __NR_semtimedop 392
+# endif
+# ifndef __NR_semget
+#  define __NR_semget 393
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl 394
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget 395
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl 396
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat 397
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt 398
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget 399
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd 400
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv 401
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl 402
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 424
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 425
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 426
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 427
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 428
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 429
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 430
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 431
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 432
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 433
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 434
+# endif
+# ifndef __NR_clone3
+#  define __NR_clone3 435
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 436
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 437
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd 438
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 439
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 441
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 443
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 444
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 445
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 446
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 449
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 451
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 452
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 462
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 457
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 458
+# endif
+#endif
+
+
+#if defined(__s390__) && !defined(__s390x__)
+# ifndef __NR_exit
+#  define __NR_exit 1
+# endif
+# ifndef __NR_fork
+#  define __NR_fork 2
+# endif
+# ifndef __NR_read
+#  define __NR_read 3
+# endif
+# ifndef __NR_write
+#  define __NR_write 4
+# endif
+# ifndef __NR_open
+#  define __NR_open 5
+# endif
+# ifndef __NR_close
+#  define __NR_close 6
+# endif
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall 7
+# endif
+# ifndef __NR_creat
+#  define __NR_creat 8
+# endif
+# ifndef __NR_link
+#  define __NR_link 9
+# endif
+# ifndef __NR_unlink
+#  define __NR_unlink 10
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 11
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir 12
+# endif
+# ifndef __NR_time
+#  define __NR_time 13
+# endif
+# ifndef __NR_mknod
+#  define __NR_mknod 14
+# endif
+# ifndef __NR_chmod
+#  define __NR_chmod 15
+# endif
+# ifndef __NR_lchown
+#  define __NR_lchown 16
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek 19
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid 20
+# endif
+# ifndef __NR_mount
+#  define __NR_mount 21
+# endif
+# ifndef __NR_umount
+#  define __NR_umount 22
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid 23
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid 24
+# endif
+# ifndef __NR_stime
+#  define __NR_stime 25
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 26
+# endif
+# ifndef __NR_alarm
+#  define __NR_alarm 27
+# endif
+# ifndef __NR_pause
+#  define __NR_pause 29
+# endif
+# ifndef __NR_utime
+#  define __NR_utime 30
+# endif
+# ifndef __NR_access
+#  define __NR_access 33
+# endif
+# ifndef __NR_nice
+#  define __NR_nice 34
+# endif
+# ifndef __NR_sync
+#  define __NR_sync 36
+# endif
+# ifndef __NR_kill
+#  define __NR_kill 37
+# endif
+# ifndef __NR_rename
+#  define __NR_rename 38
+# endif
+# ifndef __NR_mkdir
+#  define __NR_mkdir 39
+# endif
+# ifndef __NR_rmdir
+#  define __NR_rmdir 40
+# endif
+# ifndef __NR_dup
+#  define __NR_dup 41
+# endif
+# ifndef __NR_pipe
+#  define __NR_pipe 42
+# endif
+# ifndef __NR_times
+#  define __NR_times 43
+# endif
+# ifndef __NR_brk
+#  define __NR_brk 45
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid 46
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid 47
+# endif
+# ifndef __NR_signal
+#  define __NR_signal 48
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid 49
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid 50
+# endif
+# ifndef __NR_acct
+#  define __NR_acct 51
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 52
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 54
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl 55
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid 57
+# endif
+# ifndef __NR_umask
+#  define __NR_umask 60
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot 61
+# endif
+# ifndef __NR_ustat
+#  define __NR_ustat 62
+# endif
+# ifndef __NR_dup2
+#  define __NR_dup2 63
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid 64
+# endif
+# ifndef __NR_getpgrp
+#  define __NR_getpgrp 65
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid 66
+# endif
+# ifndef __NR_sigaction
+#  define __NR_sigaction 67
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid 70
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid 71
+# endif
+# ifndef __NR_sigsuspend
+#  define __NR_sigsuspend 72
+# endif
+# ifndef __NR_sigpending
+#  define __NR_sigpending 73
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname 74
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit 75
+# endif
+# ifndef __NR_getrlimit
+#  define __NR_getrlimit 76
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage 77
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday 78
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday 79
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups 80
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups 81
+# endif
+# ifndef __NR_symlink
+#  define __NR_symlink 83
+# endif
+# ifndef __NR_readlink
+#  define __NR_readlink 85
+# endif
+# ifndef __NR_uselib
+#  define __NR_uselib 86
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon 87
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot 88
+# endif
+# ifndef __NR_readdir
+#  define __NR_readdir 89
+# endif
+# ifndef __NR_mmap
+#  define __NR_mmap 90
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap 91
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate 92
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate 93
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod 94
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown 95
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority 96
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority 97
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs 99
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs 100
+# endif
+# ifndef __NR_ioperm
+#  define __NR_ioperm 101
+# endif
+# ifndef __NR_socketcall
+#  define __NR_socketcall 102
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog 103
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer 104
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer 105
+# endif
+# ifndef __NR_stat
+#  define __NR_stat 106
+# endif
+# ifndef __NR_lstat
+#  define __NR_lstat 107
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat 108
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie 110
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup 111
+# endif
+# ifndef __NR_idle
+#  define __NR_idle 112
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 114
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff 115
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo 116
+# endif
+# ifndef __NR_ipc
+#  define __NR_ipc 117
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync 118
+# endif
+# ifndef __NR_sigreturn
+#  define __NR_sigreturn 119
+# endif
+# ifndef __NR_clone
+#  define __NR_clone 120
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname 121
+# endif
+# ifndef __NR_uname
+#  define __NR_uname 122
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex 124
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect 125
+# endif
+# ifndef __NR_sigprocmask
+#  define __NR_sigprocmask 126
+# endif
+# ifndef __NR_create_module
+#  define __NR_create_module 127
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module 128
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module 129
+# endif
+# ifndef __NR_get_kernel_syms
+#  define __NR_get_kernel_syms 130
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl 131
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid 132
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir 133
+# endif
+# ifndef __NR_bdflush
+#  define __NR_bdflush 134
+# endif
+# ifndef __NR_sysfs
+#  define __NR_sysfs 135
+# endif
+# ifndef __NR_personality
+#  define __NR_personality 136
+# endif
+# ifndef __NR_afs_syscall
+#  define __NR_afs_syscall 137
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid 138
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid 139
+# endif
+# ifndef __NR__llseek
+#  define __NR__llseek 140
+# endif
+# ifndef __NR_getdents
+#  define __NR_getdents 141
+# endif
+# ifndef __NR__newselect
+#  define __NR__newselect 142
+# endif
+# ifndef __NR_flock
+#  define __NR_flock 143
+# endif
+# ifndef __NR_msync
+#  define __NR_msync 144
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 145
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 146
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid 147
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync 148
+# endif
+# ifndef __NR__sysctl
+#  define __NR__sysctl 149
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock 150
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock 151
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall 152
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall 153
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam 154
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam 155
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler 156
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler 157
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield 158
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max 159
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min 160
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval 161
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep 162
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap 163
+# endif
+# ifndef __NR_setresuid
+#  define __NR_setresuid 164
+# endif
+# ifndef __NR_getresuid
+#  define __NR_getresuid 165
+# endif
+# ifndef __NR_query_module
+#  define __NR_query_module 167
+# endif
+# ifndef __NR_poll
+#  define __NR_poll 168
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl 169
+# endif
+# ifndef __NR_setresgid
+#  define __NR_setresgid 170
+# endif
+# ifndef __NR_getresgid
+#  define __NR_getresgid 171
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl 172
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 173
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 174
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask 175
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 176
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 177
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 178
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend 179
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 180
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 181
+# endif
+# ifndef __NR_chown
+#  define __NR_chown 182
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd 183
+# endif
+# ifndef __NR_capget
+#  define __NR_capget 184
+# endif
+# ifndef __NR_capset
+#  define __NR_capset 185
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 186
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile 187
+# endif
+# ifndef __NR_getpmsg
+#  define __NR_getpmsg 188
+# endif
+# ifndef __NR_putpmsg
+#  define __NR_putpmsg 189
+# endif
+# ifndef __NR_vfork
+#  define __NR_vfork 190
+# endif
+# ifndef __NR_ugetrlimit
+#  define __NR_ugetrlimit 191
+# endif
+# ifndef __NR_mmap2
+#  define __NR_mmap2 192
+# endif
+# ifndef __NR_truncate64
+#  define __NR_truncate64 193
+# endif
+# ifndef __NR_ftruncate64
+#  define __NR_ftruncate64 194
+# endif
+# ifndef __NR_stat64
+#  define __NR_stat64 195
+# endif
+# ifndef __NR_lstat64
+#  define __NR_lstat64 196
+# endif
+# ifndef __NR_fstat64
+#  define __NR_fstat64 197
+# endif
+# ifndef __NR_lchown32
+#  define __NR_lchown32 198
+# endif
+# ifndef __NR_getuid32
+#  define __NR_getuid32 199
+# endif
+# ifndef __NR_getgid32
+#  define __NR_getgid32 200
+# endif
+# ifndef __NR_geteuid32
+#  define __NR_geteuid32 201
+# endif
+# ifndef __NR_getegid32
+#  define __NR_getegid32 202
+# endif
+# ifndef __NR_setreuid32
+#  define __NR_setreuid32 203
+# endif
+# ifndef __NR_setregid32
+#  define __NR_setregid32 204
+# endif
+# ifndef __NR_getgroups32
+#  define __NR_getgroups32 205
+# endif
+# ifndef __NR_setgroups32
+#  define __NR_setgroups32 206
+# endif
+# ifndef __NR_fchown32
+#  define __NR_fchown32 207
+# endif
+# ifndef __NR_setresuid32
+#  define __NR_setresuid32 208
+# endif
+# ifndef __NR_getresuid32
+#  define __NR_getresuid32 209
+# endif
+# ifndef __NR_setresgid32
+#  define __NR_setresgid32 210
+# endif
+# ifndef __NR_getresgid32
+#  define __NR_getresgid32 211
+# endif
+# ifndef __NR_chown32
+#  define __NR_chown32 212
+# endif
+# ifndef __NR_setuid32
+#  define __NR_setuid32 213
+# endif
+# ifndef __NR_setgid32
+#  define __NR_setgid32 214
+# endif
+# ifndef __NR_setfsuid32
+#  define __NR_setfsuid32 215
+# endif
+# ifndef __NR_setfsgid32
+#  define __NR_setfsgid32 216
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root 217
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore 218
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise 219
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 220
+# endif
+# ifndef __NR_fcntl64
+#  define __NR_fcntl64 221
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead 222
+# endif
+# ifndef __NR_sendfile64
+#  define __NR_sendfile64 223
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr 224
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr 225
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr 226
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr 227
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr 228
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr 229
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr 230
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr 231
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr 232
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr 233
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr 234
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr 235
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid 236
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill 237
+# endif
+# ifndef __NR_futex
+#  define __NR_futex 238
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity 239
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity 240
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill 241
+# endif
+# ifndef __NR_io_setup
+#  define __NR_io_setup 243
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy 244
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents 245
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 246
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel 247
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group 248
+# endif
+# ifndef __NR_epoll_create
+#  define __NR_epoll_create 249
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl 250
+# endif
+# ifndef __NR_epoll_wait
+#  define __NR_epoll_wait 251
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address 252
+# endif
+# ifndef __NR_fadvise64
+#  define __NR_fadvise64 253
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 254
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime 255
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime 256
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun 257
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete 258
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime 259
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime 260
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres 261
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep 262
+# endif
+# ifndef __NR_fadvise64_64
+#  define __NR_fadvise64_64 264
+# endif
+# ifndef __NR_statfs64
+#  define __NR_statfs64 265
+# endif
+# ifndef __NR_fstatfs64
+#  define __NR_fstatfs64 266
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages 267
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind 268
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy 269
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy 270
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open 271
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink 272
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend 273
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive 274
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 275
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr 276
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 277
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key 278
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key 279
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl 280
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 281
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set 282
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get 283
+# endif
+# ifndef __NR_inotify_init
+#  define __NR_inotify_init 284
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch 285
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch 286
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages 287
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 288
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat 289
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat 290
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat 291
+# endif
+# ifndef __NR_futimesat
+#  define __NR_futimesat 292
+# endif
+# ifndef __NR_fstatat64
+#  define __NR_fstatat64 293
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat 294
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat 295
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat 296
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat 297
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat 298
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat 299
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat 300
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 301
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll 302
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare 303
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 304
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 305
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 306
+# endif
+# ifndef __NR_sync_file_range
+#  define __NR_sync_file_range 307
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 308
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 309
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 310
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu 311
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait 312
+# endif
+# ifndef __NR_utimes
+#  define __NR_utimes 313
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate 314
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat 315
+# endif
+# ifndef __NR_signalfd
+#  define __NR_signalfd 316
+# endif
+# ifndef __NR_timerfd
+#  define __NR_timerfd 317
+# endif
+# ifndef __NR_eventfd
+#  define __NR_eventfd 318
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create 319
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime 320
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime 321
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 322
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 323
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 324
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 325
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 326
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 327
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 328
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 329
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 330
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open 331
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init 332
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark 333
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 334
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at 335
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at 336
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime 337
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 338
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 339
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 340
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 341
+# endif
+# ifndef __NR_s390_runtime_instr
+#  define __NR_s390_runtime_instr 342
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp 343
+# endif
+# ifndef __NR_finit_module
+#  define __NR_finit_module 344
+# endif
+# ifndef __NR_sched_setattr
+#  define __NR_sched_setattr 345
+# endif
+# ifndef __NR_sched_getattr
+#  define __NR_sched_getattr 346
+# endif
+# ifndef __NR_renameat2
+#  define __NR_renameat2 347
+# endif
+# ifndef __NR_seccomp
+#  define __NR_seccomp 348
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom 349
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 350
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf 351
+# endif
+# ifndef __NR_s390_pci_mmio_write
+#  define __NR_s390_pci_mmio_write 352
+# endif
+# ifndef __NR_s390_pci_mmio_read
+#  define __NR_s390_pci_mmio_read 353
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 354
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd 355
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 356
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 357
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 358
+# endif
+# ifndef __NR_socket
+#  define __NR_socket 359
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair 360
+# endif
+# ifndef __NR_bind
+#  define __NR_bind 361
+# endif
+# ifndef __NR_connect
+#  define __NR_connect 362
+# endif
+# ifndef __NR_listen
+#  define __NR_listen 363
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 364
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 365
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 366
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname 367
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername 368
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto 369
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 370
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 371
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 372
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown 373
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 374
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 375
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 376
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 377
+# endif
+# ifndef __NR_s390_guarded_storage
+#  define __NR_s390_guarded_storage 378
+# endif
+# ifndef __NR_statx
+#  define __NR_statx 379
+# endif
+# ifndef __NR_s390_sthyi
+#  define __NR_s390_sthyi 380
+# endif
+# ifndef __NR_kexec_file_load
+#  define __NR_kexec_file_load 381
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents 382
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq 383
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect 384
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc 385
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free 386
+# endif
+# ifndef __NR_semget
+#  define __NR_semget 393
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl 394
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget 395
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl 396
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat 397
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt 398
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget 399
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd 400
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv 401
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl 402
+# endif
+# ifndef __NR_clock_gettime64
+#  define __NR_clock_gettime64 403
+# endif
+# ifndef __NR_clock_settime64
+#  define __NR_clock_settime64 404
+# endif
+# ifndef __NR_clock_adjtime64
+#  define __NR_clock_adjtime64 405
+# endif
+# ifndef __NR_clock_getres_time64
+#  define __NR_clock_getres_time64 406
+# endif
+# ifndef __NR_clock_nanosleep_time64
+#  define __NR_clock_nanosleep_time64 407
+# endif
+# ifndef __NR_timer_gettime64
+#  define __NR_timer_gettime64 408
+# endif
+# ifndef __NR_timer_settime64
+#  define __NR_timer_settime64 409
+# endif
+# ifndef __NR_timerfd_gettime64
+#  define __NR_timerfd_gettime64 410
+# endif
+# ifndef __NR_timerfd_settime64
+#  define __NR_timerfd_settime64 411
+# endif
+# ifndef __NR_utimensat_time64
+#  define __NR_utimensat_time64 412
+# endif
+# ifndef __NR_pselect6_time64
+#  define __NR_pselect6_time64 413
+# endif
+# ifndef __NR_ppoll_time64
+#  define __NR_ppoll_time64 414
+# endif
+# ifndef __NR_io_pgetevents_time64
+#  define __NR_io_pgetevents_time64 416
+# endif
+# ifndef __NR_recvmmsg_time64
+#  define __NR_recvmmsg_time64 417
+# endif
+# ifndef __NR_mq_timedsend_time64
+#  define __NR_mq_timedsend_time64 418
+# endif
+# ifndef __NR_mq_timedreceive_time64
+#  define __NR_mq_timedreceive_time64 419
+# endif
+# ifndef __NR_semtimedop_time64
+#  define __NR_semtimedop_time64 420
+# endif
+# ifndef __NR_rt_sigtimedwait_time64
+#  define __NR_rt_sigtimedwait_time64 421
+# endif
+# ifndef __NR_futex_time64
+#  define __NR_futex_time64 422
+# endif
+# ifndef __NR_sched_rr_get_interval_time64
+#  define __NR_sched_rr_get_interval_time64 423
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 424
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 425
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 426
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 427
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 428
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 429
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 430
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 431
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 432
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 433
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 434
+# endif
+# ifndef __NR_clone3
+#  define __NR_clone3 435
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 436
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 437
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd 438
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 439
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 441
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 443
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 444
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 445
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 446
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 449
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 451
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 452
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 462
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 457
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 458
+# endif
+#endif
+
+
+#ifdef __sh__
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall 0
+# endif
+# ifndef __NR_exit
+#  define __NR_exit 1
+# endif
+# ifndef __NR_fork
+#  define __NR_fork 2
+# endif
+# ifndef __NR_read
+#  define __NR_read 3
+# endif
+# ifndef __NR_write
+#  define __NR_write 4
+# endif
+# ifndef __NR_open
+#  define __NR_open 5
+# endif
+# ifndef __NR_close
+#  define __NR_close 6
+# endif
+# ifndef __NR_waitpid
+#  define __NR_waitpid 7
+# endif
+# ifndef __NR_creat
+#  define __NR_creat 8
+# endif
+# ifndef __NR_link
+#  define __NR_link 9
+# endif
+# ifndef __NR_unlink
+#  define __NR_unlink 10
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 11
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir 12
+# endif
+# ifndef __NR_time
+#  define __NR_time 13
+# endif
+# ifndef __NR_mknod
+#  define __NR_mknod 14
+# endif
+# ifndef __NR_chmod
+#  define __NR_chmod 15
+# endif
+# ifndef __NR_lchown
+#  define __NR_lchown 16
+# endif
+# ifndef __NR_oldstat
+#  define __NR_oldstat 18
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek 19
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid 20
+# endif
+# ifndef __NR_mount
+#  define __NR_mount 21
+# endif
+# ifndef __NR_umount
+#  define __NR_umount 22
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid 23
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid 24
+# endif
+# ifndef __NR_stime
+#  define __NR_stime 25
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 26
+# endif
+# ifndef __NR_alarm
+#  define __NR_alarm 27
+# endif
+# ifndef __NR_oldfstat
+#  define __NR_oldfstat 28
+# endif
+# ifndef __NR_pause
+#  define __NR_pause 29
+# endif
+# ifndef __NR_utime
+#  define __NR_utime 30
+# endif
+# ifndef __NR_access
+#  define __NR_access 33
+# endif
+# ifndef __NR_nice
+#  define __NR_nice 34
+# endif
+# ifndef __NR_sync
+#  define __NR_sync 36
+# endif
+# ifndef __NR_kill
+#  define __NR_kill 37
+# endif
+# ifndef __NR_rename
+#  define __NR_rename 38
+# endif
+# ifndef __NR_mkdir
+#  define __NR_mkdir 39
+# endif
+# ifndef __NR_rmdir
+#  define __NR_rmdir 40
+# endif
+# ifndef __NR_dup
+#  define __NR_dup 41
+# endif
+# ifndef __NR_pipe
+#  define __NR_pipe 42
+# endif
+# ifndef __NR_times
+#  define __NR_times 43
+# endif
+# ifndef __NR_brk
+#  define __NR_brk 45
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid 46
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid 47
+# endif
+# ifndef __NR_signal
+#  define __NR_signal 48
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid 49
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid 50
+# endif
+# ifndef __NR_acct
+#  define __NR_acct 51
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 52
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 54
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl 55
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid 57
+# endif
+# ifndef __NR_umask
+#  define __NR_umask 60
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot 61
+# endif
+# ifndef __NR_ustat
+#  define __NR_ustat 62
+# endif
+# ifndef __NR_dup2
+#  define __NR_dup2 63
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid 64
+# endif
+# ifndef __NR_getpgrp
+#  define __NR_getpgrp 65
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid 66
+# endif
+# ifndef __NR_sigaction
+#  define __NR_sigaction 67
+# endif
+# ifndef __NR_sgetmask
+#  define __NR_sgetmask 68
+# endif
+# ifndef __NR_ssetmask
+#  define __NR_ssetmask 69
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid 70
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid 71
+# endif
+# ifndef __NR_sigsuspend
+#  define __NR_sigsuspend 72
+# endif
+# ifndef __NR_sigpending
+#  define __NR_sigpending 73
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname 74
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit 75
+# endif
+# ifndef __NR_getrlimit
+#  define __NR_getrlimit 76
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage 77
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday 78
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday 79
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups 80
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups 81
+# endif
+# ifndef __NR_symlink
+#  define __NR_symlink 83
+# endif
+# ifndef __NR_oldlstat
+#  define __NR_oldlstat 84
+# endif
+# ifndef __NR_readlink
+#  define __NR_readlink 85
+# endif
+# ifndef __NR_uselib
+#  define __NR_uselib 86
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon 87
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot 88
+# endif
+# ifndef __NR_readdir
+#  define __NR_readdir 89
+# endif
+# ifndef __NR_mmap
+#  define __NR_mmap 90
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap 91
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate 92
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate 93
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod 94
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown 95
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority 96
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority 97
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs 99
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs 100
+# endif
+# ifndef __NR_socketcall
+#  define __NR_socketcall 102
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog 103
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer 104
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer 105
+# endif
+# ifndef __NR_stat
+#  define __NR_stat 106
+# endif
+# ifndef __NR_lstat
+#  define __NR_lstat 107
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat 108
+# endif
+# ifndef __NR_olduname
+#  define __NR_olduname 109
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup 111
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 114
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff 115
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo 116
+# endif
+# ifndef __NR_ipc
+#  define __NR_ipc 117
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync 118
+# endif
+# ifndef __NR_sigreturn
+#  define __NR_sigreturn 119
+# endif
+# ifndef __NR_clone
+#  define __NR_clone 120
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname 121
+# endif
+# ifndef __NR_uname
+#  define __NR_uname 122
+# endif
+# ifndef __NR_cacheflush
+#  define __NR_cacheflush 123
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex 124
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect 125
+# endif
+# ifndef __NR_sigprocmask
+#  define __NR_sigprocmask 126
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module 128
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module 129
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl 131
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid 132
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir 133
+# endif
+# ifndef __NR_bdflush
+#  define __NR_bdflush 134
+# endif
+# ifndef __NR_sysfs
+#  define __NR_sysfs 135
+# endif
+# ifndef __NR_personality
+#  define __NR_personality 136
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid 138
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid 139
+# endif
+# ifndef __NR__llseek
+#  define __NR__llseek 140
+# endif
+# ifndef __NR_getdents
+#  define __NR_getdents 141
+# endif
+# ifndef __NR__newselect
+#  define __NR__newselect 142
+# endif
+# ifndef __NR_flock
+#  define __NR_flock 143
+# endif
+# ifndef __NR_msync
+#  define __NR_msync 144
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 145
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 146
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid 147
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync 148
+# endif
+# ifndef __NR__sysctl
+#  define __NR__sysctl 149
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock 150
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock 151
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall 152
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall 153
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam 154
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam 155
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler 156
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler 157
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield 158
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max 159
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min 160
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval 161
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep 162
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap 163
+# endif
+# ifndef __NR_setresuid
+#  define __NR_setresuid 164
+# endif
+# ifndef __NR_getresuid
+#  define __NR_getresuid 165
+# endif
+# ifndef __NR_poll
+#  define __NR_poll 168
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl 169
+# endif
+# ifndef __NR_setresgid
+#  define __NR_setresgid 170
+# endif
+# ifndef __NR_getresgid
+#  define __NR_getresgid 171
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl 172
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 173
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 174
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask 175
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 176
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 177
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 178
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend 179
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 180
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 181
+# endif
+# ifndef __NR_chown
+#  define __NR_chown 182
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd 183
+# endif
+# ifndef __NR_capget
+#  define __NR_capget 184
+# endif
+# ifndef __NR_capset
+#  define __NR_capset 185
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 186
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile 187
+# endif
+# ifndef __NR_vfork
+#  define __NR_vfork 190
+# endif
+# ifndef __NR_ugetrlimit
+#  define __NR_ugetrlimit 191
+# endif
+# ifndef __NR_mmap2
+#  define __NR_mmap2 192
+# endif
+# ifndef __NR_truncate64
+#  define __NR_truncate64 193
+# endif
+# ifndef __NR_ftruncate64
+#  define __NR_ftruncate64 194
+# endif
+# ifndef __NR_stat64
+#  define __NR_stat64 195
+# endif
+# ifndef __NR_lstat64
+#  define __NR_lstat64 196
+# endif
+# ifndef __NR_fstat64
+#  define __NR_fstat64 197
+# endif
+# ifndef __NR_lchown32
+#  define __NR_lchown32 198
+# endif
+# ifndef __NR_getuid32
+#  define __NR_getuid32 199
+# endif
+# ifndef __NR_getgid32
+#  define __NR_getgid32 200
+# endif
+# ifndef __NR_geteuid32
+#  define __NR_geteuid32 201
+# endif
+# ifndef __NR_getegid32
+#  define __NR_getegid32 202
+# endif
+# ifndef __NR_setreuid32
+#  define __NR_setreuid32 203
+# endif
+# ifndef __NR_setregid32
+#  define __NR_setregid32 204
+# endif
+# ifndef __NR_getgroups32
+#  define __NR_getgroups32 205
+# endif
+# ifndef __NR_setgroups32
+#  define __NR_setgroups32 206
+# endif
+# ifndef __NR_fchown32
+#  define __NR_fchown32 207
+# endif
+# ifndef __NR_setresuid32
+#  define __NR_setresuid32 208
+# endif
+# ifndef __NR_getresuid32
+#  define __NR_getresuid32 209
+# endif
+# ifndef __NR_setresgid32
+#  define __NR_setresgid32 210
+# endif
+# ifndef __NR_getresgid32
+#  define __NR_getresgid32 211
+# endif
+# ifndef __NR_chown32
+#  define __NR_chown32 212
+# endif
+# ifndef __NR_setuid32
+#  define __NR_setuid32 213
+# endif
+# ifndef __NR_setgid32
+#  define __NR_setgid32 214
+# endif
+# ifndef __NR_setfsuid32
+#  define __NR_setfsuid32 215
+# endif
+# ifndef __NR_setfsgid32
+#  define __NR_setfsgid32 216
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root 217
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore 218
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise 219
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 220
+# endif
+# ifndef __NR_fcntl64
+#  define __NR_fcntl64 221
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid 224
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead 225
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr 226
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr 227
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr 228
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr 229
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr 230
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr 231
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr 232
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr 233
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr 234
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr 235
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr 236
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr 237
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill 238
+# endif
+# ifndef __NR_sendfile64
+#  define __NR_sendfile64 239
+# endif
+# ifndef __NR_futex
+#  define __NR_futex 240
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity 241
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity 242
+# endif
+# ifndef __NR_io_setup
+#  define __NR_io_setup 245
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy 246
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents 247
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 248
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel 249
+# endif
+# ifndef __NR_fadvise64
+#  define __NR_fadvise64 250
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group 252
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie 253
+# endif
+# ifndef __NR_epoll_create
+#  define __NR_epoll_create 254
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl 255
+# endif
+# ifndef __NR_epoll_wait
+#  define __NR_epoll_wait 256
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages 257
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address 258
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 259
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime 260
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime 261
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun 262
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete 263
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime 264
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime 265
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres 266
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep 267
+# endif
+# ifndef __NR_statfs64
+#  define __NR_statfs64 268
+# endif
+# ifndef __NR_fstatfs64
+#  define __NR_fstatfs64 269
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill 270
+# endif
+# ifndef __NR_utimes
+#  define __NR_utimes 271
+# endif
+# ifndef __NR_fadvise64_64
+#  define __NR_fadvise64_64 272
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind 274
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy 275
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy 276
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open 277
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink 278
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend 279
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive 280
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 281
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr 282
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 283
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 284
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key 285
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key 286
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl 287
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set 288
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get 289
+# endif
+# ifndef __NR_inotify_init
+#  define __NR_inotify_init 290
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch 291
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch 292
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages 294
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 295
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat 296
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat 297
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat 298
+# endif
+# ifndef __NR_futimesat
+#  define __NR_futimesat 299
+# endif
+# ifndef __NR_fstatat64
+#  define __NR_fstatat64 300
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat 301
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat 302
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat 303
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat 304
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat 305
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat 306
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat 307
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 308
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll 309
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare 310
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 311
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 312
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 313
+# endif
+# ifndef __NR_sync_file_range
+#  define __NR_sync_file_range 314
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 315
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 316
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 317
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu 318
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait 319
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat 320
+# endif
+# ifndef __NR_signalfd
+#  define __NR_signalfd 321
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create 322
+# endif
+# ifndef __NR_eventfd
+#  define __NR_eventfd 323
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate 324
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime 325
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime 326
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 327
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 328
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 329
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 330
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 331
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 332
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 333
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 334
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 335
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open 336
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init 337
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark 338
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 339
+# endif
+# ifndef __NR_socket
+#  define __NR_socket 340
+# endif
+# ifndef __NR_bind
+#  define __NR_bind 341
+# endif
+# ifndef __NR_connect
+#  define __NR_connect 342
+# endif
+# ifndef __NR_listen
+#  define __NR_listen 343
+# endif
+# ifndef __NR_accept
+#  define __NR_accept 344
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname 345
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername 346
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair 347
+# endif
+# ifndef __NR_send
+#  define __NR_send 348
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto 349
+# endif
+# ifndef __NR_recv
+#  define __NR_recv 350
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 351
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown 352
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 353
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 354
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 355
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 356
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 357
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 358
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at 359
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at 360
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime 361
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 362
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 363
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 364
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 365
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 366
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp 367
+# endif
+# ifndef __NR_finit_module
+#  define __NR_finit_module 368
+# endif
+# ifndef __NR_sched_getattr
+#  define __NR_sched_getattr 369
+# endif
+# ifndef __NR_sched_setattr
+#  define __NR_sched_setattr 370
+# endif
+# ifndef __NR_renameat2
+#  define __NR_renameat2 371
+# endif
+# ifndef __NR_seccomp
+#  define __NR_seccomp 372
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom 373
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 374
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf 375
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 376
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd 377
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 378
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 379
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 380
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 381
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 382
+# endif
+# ifndef __NR_statx
+#  define __NR_statx 383
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect 384
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc 385
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free 386
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq 387
+# endif
+# ifndef __NR_semget
+#  define __NR_semget 393
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl 394
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget 395
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl 396
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat 397
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt 398
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget 399
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd 400
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv 401
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl 402
+# endif
+# ifndef __NR_clock_gettime64
+#  define __NR_clock_gettime64 403
+# endif
+# ifndef __NR_clock_settime64
+#  define __NR_clock_settime64 404
+# endif
+# ifndef __NR_clock_adjtime64
+#  define __NR_clock_adjtime64 405
+# endif
+# ifndef __NR_clock_getres_time64
+#  define __NR_clock_getres_time64 406
+# endif
+# ifndef __NR_clock_nanosleep_time64
+#  define __NR_clock_nanosleep_time64 407
+# endif
+# ifndef __NR_timer_gettime64
+#  define __NR_timer_gettime64 408
+# endif
+# ifndef __NR_timer_settime64
+#  define __NR_timer_settime64 409
+# endif
+# ifndef __NR_timerfd_gettime64
+#  define __NR_timerfd_gettime64 410
+# endif
+# ifndef __NR_timerfd_settime64
+#  define __NR_timerfd_settime64 411
+# endif
+# ifndef __NR_utimensat_time64
+#  define __NR_utimensat_time64 412
+# endif
+# ifndef __NR_pselect6_time64
+#  define __NR_pselect6_time64 413
+# endif
+# ifndef __NR_ppoll_time64
+#  define __NR_ppoll_time64 414
+# endif
+# ifndef __NR_io_pgetevents_time64
+#  define __NR_io_pgetevents_time64 416
+# endif
+# ifndef __NR_recvmmsg_time64
+#  define __NR_recvmmsg_time64 417
+# endif
+# ifndef __NR_mq_timedsend_time64
+#  define __NR_mq_timedsend_time64 418
+# endif
+# ifndef __NR_mq_timedreceive_time64
+#  define __NR_mq_timedreceive_time64 419
+# endif
+# ifndef __NR_semtimedop_time64
+#  define __NR_semtimedop_time64 420
+# endif
+# ifndef __NR_rt_sigtimedwait_time64
+#  define __NR_rt_sigtimedwait_time64 421
+# endif
+# ifndef __NR_futex_time64
+#  define __NR_futex_time64 422
+# endif
+# ifndef __NR_sched_rr_get_interval_time64
+#  define __NR_sched_rr_get_interval_time64 423
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 424
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 425
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 426
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 427
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 428
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 429
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 430
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 431
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 432
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 433
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 434
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 436
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 437
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd 438
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 439
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 441
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 443
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 444
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 445
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 446
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 449
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 451
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 452
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 462
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 457
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 458
+# endif
+#endif
+
+
+#if defined(__sparc__) && defined(__arch64__)
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall 0
+# endif
+# ifndef __NR_exit
+#  define __NR_exit 1
+# endif
+# ifndef __NR_fork
+#  define __NR_fork 2
+# endif
+# ifndef __NR_read
+#  define __NR_read 3
+# endif
+# ifndef __NR_write
+#  define __NR_write 4
+# endif
+# ifndef __NR_open
+#  define __NR_open 5
+# endif
+# ifndef __NR_close
+#  define __NR_close 6
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 7
+# endif
+# ifndef __NR_creat
+#  define __NR_creat 8
+# endif
+# ifndef __NR_link
+#  define __NR_link 9
+# endif
+# ifndef __NR_unlink
+#  define __NR_unlink 10
+# endif
+# ifndef __NR_execv
+#  define __NR_execv 11
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir 12
+# endif
+# ifndef __NR_chown
+#  define __NR_chown 13
+# endif
+# ifndef __NR_mknod
+#  define __NR_mknod 14
+# endif
+# ifndef __NR_chmod
+#  define __NR_chmod 15
+# endif
+# ifndef __NR_lchown
+#  define __NR_lchown 16
+# endif
+# ifndef __NR_brk
+#  define __NR_brk 17
+# endif
+# ifndef __NR_perfctr
+#  define __NR_perfctr 18
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek 19
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid 20
+# endif
+# ifndef __NR_capget
+#  define __NR_capget 21
+# endif
+# ifndef __NR_capset
+#  define __NR_capset 22
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid 23
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid 24
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 25
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 26
+# endif
+# ifndef __NR_alarm
+#  define __NR_alarm 27
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 28
+# endif
+# ifndef __NR_pause
+#  define __NR_pause 29
+# endif
+# ifndef __NR_utime
+#  define __NR_utime 30
+# endif
+# ifndef __NR_lchown32
+#  define __NR_lchown32 31
+# endif
+# ifndef __NR_fchown32
+#  define __NR_fchown32 32
+# endif
+# ifndef __NR_access
+#  define __NR_access 33
+# endif
+# ifndef __NR_nice
+#  define __NR_nice 34
+# endif
+# ifndef __NR_sync
+#  define __NR_sync 36
+# endif
+# ifndef __NR_kill
+#  define __NR_kill 37
+# endif
+# ifndef __NR_stat
+#  define __NR_stat 38
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile 39
+# endif
+# ifndef __NR_lstat
+#  define __NR_lstat 40
+# endif
+# ifndef __NR_dup
+#  define __NR_dup 41
+# endif
+# ifndef __NR_pipe
+#  define __NR_pipe 42
+# endif
+# ifndef __NR_times
+#  define __NR_times 43
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 45
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid 46
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid 47
+# endif
+# ifndef __NR_signal
+#  define __NR_signal 48
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid 49
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid 50
+# endif
+# ifndef __NR_acct
+#  define __NR_acct 51
+# endif
+# ifndef __NR_memory_ordering
+#  define __NR_memory_ordering 52
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 54
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot 55
+# endif
+# ifndef __NR_symlink
+#  define __NR_symlink 57
+# endif
+# ifndef __NR_readlink
+#  define __NR_readlink 58
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 59
+# endif
+# ifndef __NR_umask
+#  define __NR_umask 60
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot 61
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat 62
+# endif
+# ifndef __NR_fstat64
+#  define __NR_fstat64 63
+# endif
+# ifndef __NR_getpagesize
+#  define __NR_getpagesize 64
+# endif
+# ifndef __NR_msync
+#  define __NR_msync 65
+# endif
+# ifndef __NR_vfork
+#  define __NR_vfork 66
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 67
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 68
+# endif
+# ifndef __NR_mmap
+#  define __NR_mmap 71
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap 73
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect 74
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise 75
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup 76
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore 78
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups 79
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups 80
+# endif
+# ifndef __NR_getpgrp
+#  define __NR_getpgrp 81
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer 83
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon 85
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer 86
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname 88
+# endif
+# ifndef __NR_dup2
+#  define __NR_dup2 90
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl 92
+# endif
+# ifndef __NR_select
+#  define __NR_select 93
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync 95
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority 96
+# endif
+# ifndef __NR_socket
+#  define __NR_socket 97
+# endif
+# ifndef __NR_connect
+#  define __NR_connect 98
+# endif
+# ifndef __NR_accept
+#  define __NR_accept 99
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority 100
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 101
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 102
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask 103
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 104
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 105
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 106
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend 107
+# endif
+# ifndef __NR_setresuid
+#  define __NR_setresuid 108
+# endif
+# ifndef __NR_getresuid
+#  define __NR_getresuid 109
+# endif
+# ifndef __NR_setresgid
+#  define __NR_setresgid 110
+# endif
+# ifndef __NR_getresgid
+#  define __NR_getresgid 111
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 113
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 114
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday 116
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage 117
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 118
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd 119
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 120
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 121
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday 122
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown 123
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod 124
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 125
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid 126
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid 127
+# endif
+# ifndef __NR_rename
+#  define __NR_rename 128
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate 129
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate 130
+# endif
+# ifndef __NR_flock
+#  define __NR_flock 131
+# endif
+# ifndef __NR_lstat64
+#  define __NR_lstat64 132
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto 133
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown 134
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair 135
+# endif
+# ifndef __NR_mkdir
+#  define __NR_mkdir 136
+# endif
+# ifndef __NR_rmdir
+#  define __NR_rmdir 137
+# endif
+# ifndef __NR_utimes
+#  define __NR_utimes 138
+# endif
+# ifndef __NR_stat64
+#  define __NR_stat64 139
+# endif
+# ifndef __NR_sendfile64
+#  define __NR_sendfile64 140
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername 141
+# endif
+# ifndef __NR_futex
+#  define __NR_futex 142
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid 143
+# endif
+# ifndef __NR_getrlimit
+#  define __NR_getrlimit 144
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit 145
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root 146
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl 147
+# endif
+# ifndef __NR_pciconfig_read
+#  define __NR_pciconfig_read 148
+# endif
+# ifndef __NR_pciconfig_write
+#  define __NR_pciconfig_write 149
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname 150
+# endif
+# ifndef __NR_inotify_init
+#  define __NR_inotify_init 151
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch 152
+# endif
+# ifndef __NR_poll
+#  define __NR_poll 153
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 154
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch 156
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs 157
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs 158
+# endif
+# ifndef __NR_umount
+#  define __NR_umount 159
+# endif
+# ifndef __NR_sched_set_affinity
+#  define __NR_sched_set_affinity 160
+# endif
+# ifndef __NR_sched_get_affinity
+#  define __NR_sched_get_affinity 161
+# endif
+# ifndef __NR_getdomainname
+#  define __NR_getdomainname 162
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname 163
+# endif
+# ifndef __NR_utrap_install
+#  define __NR_utrap_install 164
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl 165
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address 166
+# endif
+# ifndef __NR_mount
+#  define __NR_mount 167
+# endif
+# ifndef __NR_ustat
+#  define __NR_ustat 168
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr 169
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr 170
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr 171
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr 172
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr 173
+# endif
+# ifndef __NR_getdents
+#  define __NR_getdents 174
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid 175
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir 176
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr 177
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr 178
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr 179
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr 180
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr 181
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr 182
+# endif
+# ifndef __NR_sigpending
+#  define __NR_sigpending 183
+# endif
+# ifndef __NR_query_module
+#  define __NR_query_module 184
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid 185
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr 186
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill 187
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group 188
+# endif
+# ifndef __NR_uname
+#  define __NR_uname 189
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module 190
+# endif
+# ifndef __NR_personality
+#  define __NR_personality 191
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages 192
+# endif
+# ifndef __NR_epoll_create
+#  define __NR_epoll_create 193
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl 194
+# endif
+# ifndef __NR_epoll_wait
+#  define __NR_epoll_wait 195
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set 196
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid 197
+# endif
+# ifndef __NR_sigaction
+#  define __NR_sigaction 198
+# endif
+# ifndef __NR_sgetmask
+#  define __NR_sgetmask 199
+# endif
+# ifndef __NR_ssetmask
+#  define __NR_ssetmask 200
+# endif
+# ifndef __NR_sigsuspend
+#  define __NR_sigsuspend 201
+# endif
+# ifndef __NR_oldlstat
+#  define __NR_oldlstat 202
+# endif
+# ifndef __NR_uselib
+#  define __NR_uselib 203
+# endif
+# ifndef __NR_readdir
+#  define __NR_readdir 204
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead 205
+# endif
+# ifndef __NR_socketcall
+#  define __NR_socketcall 206
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog 207
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie 208
+# endif
+# ifndef __NR_fadvise64
+#  define __NR_fadvise64 209
+# endif
+# ifndef __NR_fadvise64_64
+#  define __NR_fadvise64_64 210
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill 211
+# endif
+# ifndef __NR_waitpid
+#  define __NR_waitpid 212
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff 213
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo 214
+# endif
+# ifndef __NR_ipc
+#  define __NR_ipc 215
+# endif
+# ifndef __NR_sigreturn
+#  define __NR_sigreturn 216
+# endif
+# ifndef __NR_clone
+#  define __NR_clone 217
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get 218
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex 219
+# endif
+# ifndef __NR_sigprocmask
+#  define __NR_sigprocmask 220
+# endif
+# ifndef __NR_create_module
+#  define __NR_create_module 221
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module 222
+# endif
+# ifndef __NR_get_kernel_syms
+#  define __NR_get_kernel_syms 223
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid 224
+# endif
+# ifndef __NR_bdflush
+#  define __NR_bdflush 225
+# endif
+# ifndef __NR_sysfs
+#  define __NR_sysfs 226
+# endif
+# ifndef __NR_afs_syscall
+#  define __NR_afs_syscall 227
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid 228
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid 229
+# endif
+# ifndef __NR__newselect
+#  define __NR__newselect 230
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 232
+# endif
+# ifndef __NR_stime
+#  define __NR_stime 233
+# endif
+# ifndef __NR_statfs64
+#  define __NR_statfs64 234
+# endif
+# ifndef __NR_fstatfs64
+#  define __NR_fstatfs64 235
+# endif
+# ifndef __NR__llseek
+#  define __NR__llseek 236
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock 237
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock 238
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall 239
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall 240
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam 241
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam 242
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler 243
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler 244
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield 245
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max 246
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min 247
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval 248
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep 249
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap 250
+# endif
+# ifndef __NR__sysctl
+#  define __NR__sysctl 251
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid 252
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync 253
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl 254
+# endif
+# ifndef __NR_sync_file_range
+#  define __NR_sync_file_range 255
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime 256
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime 257
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres 258
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep 259
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity 260
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity 261
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime 262
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime 263
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun 264
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete 265
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 266
+# endif
+# ifndef __NR_vserver
+#  define __NR_vserver 267
+# endif
+# ifndef __NR_io_setup
+#  define __NR_io_setup 268
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy 269
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 270
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel 271
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents 272
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open 273
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink 274
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend 275
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive 276
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 277
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr 278
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 279
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 280
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key 281
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key 282
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl 283
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 284
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat 285
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat 286
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat 287
+# endif
+# ifndef __NR_futimesat
+#  define __NR_futimesat 288
+# endif
+# ifndef __NR_fstatat64
+#  define __NR_fstatat64 289
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat 290
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat 291
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat 292
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat 293
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat 294
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat 295
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat 296
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 297
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll 298
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare 299
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 300
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 301
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages 302
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind 303
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy 304
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy 305
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 306
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 307
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu 308
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait 309
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat 310
+# endif
+# ifndef __NR_signalfd
+#  define __NR_signalfd 311
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create 312
+# endif
+# ifndef __NR_eventfd
+#  define __NR_eventfd 313
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate 314
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime 315
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime 316
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 317
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 318
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 319
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 320
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 321
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 322
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 323
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 324
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 325
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 326
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open 327
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 328
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init 329
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark 330
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 331
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at 332
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at 333
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime 334
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 335
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 336
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 337
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 338
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 339
+# endif
+# ifndef __NR_kern_features
+#  define __NR_kern_features 340
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp 341
+# endif
+# ifndef __NR_finit_module
+#  define __NR_finit_module 342
+# endif
+# ifndef __NR_sched_setattr
+#  define __NR_sched_setattr 343
+# endif
+# ifndef __NR_sched_getattr
+#  define __NR_sched_getattr 344
+# endif
+# ifndef __NR_renameat2
+#  define __NR_renameat2 345
+# endif
+# ifndef __NR_seccomp
+#  define __NR_seccomp 346
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom 347
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 348
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf 349
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 350
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 351
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd 352
+# endif
+# ifndef __NR_bind
+#  define __NR_bind 353
+# endif
+# ifndef __NR_listen
+#  define __NR_listen 354
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 355
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 356
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 357
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 358
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 359
+# endif
+# ifndef __NR_statx
+#  define __NR_statx 360
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents 361
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect 362
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc 363
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free 364
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq 365
+# endif
+# ifndef __NR_semtimedop
+#  define __NR_semtimedop 392
+# endif
+# ifndef __NR_semget
+#  define __NR_semget 393
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl 394
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget 395
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl 396
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat 397
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt 398
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget 399
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd 400
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv 401
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl 402
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 424
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 425
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 426
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 427
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 428
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 429
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 430
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 431
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 432
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 433
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 434
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 436
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 437
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd 438
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 439
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 441
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 443
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 444
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 445
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 446
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 449
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 451
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 452
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 462
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 457
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 458
+# endif
+#endif
+
+
+#if defined(__sparc__) && !defined(__arch64__)
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall 0
+# endif
+# ifndef __NR_exit
+#  define __NR_exit 1
+# endif
+# ifndef __NR_fork
+#  define __NR_fork 2
+# endif
+# ifndef __NR_read
+#  define __NR_read 3
+# endif
+# ifndef __NR_write
+#  define __NR_write 4
+# endif
+# ifndef __NR_open
+#  define __NR_open 5
+# endif
+# ifndef __NR_close
+#  define __NR_close 6
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 7
+# endif
+# ifndef __NR_creat
+#  define __NR_creat 8
+# endif
+# ifndef __NR_link
+#  define __NR_link 9
+# endif
+# ifndef __NR_unlink
+#  define __NR_unlink 10
+# endif
+# ifndef __NR_execv
+#  define __NR_execv 11
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir 12
+# endif
+# ifndef __NR_chown
+#  define __NR_chown 13
+# endif
+# ifndef __NR_mknod
+#  define __NR_mknod 14
+# endif
+# ifndef __NR_chmod
+#  define __NR_chmod 15
+# endif
+# ifndef __NR_lchown
+#  define __NR_lchown 16
+# endif
+# ifndef __NR_brk
+#  define __NR_brk 17
+# endif
+# ifndef __NR_perfctr
+#  define __NR_perfctr 18
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek 19
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid 20
+# endif
+# ifndef __NR_capget
+#  define __NR_capget 21
+# endif
+# ifndef __NR_capset
+#  define __NR_capset 22
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid 23
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid 24
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 25
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 26
+# endif
+# ifndef __NR_alarm
+#  define __NR_alarm 27
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 28
+# endif
+# ifndef __NR_pause
+#  define __NR_pause 29
+# endif
+# ifndef __NR_utime
+#  define __NR_utime 30
+# endif
+# ifndef __NR_lchown32
+#  define __NR_lchown32 31
+# endif
+# ifndef __NR_fchown32
+#  define __NR_fchown32 32
+# endif
+# ifndef __NR_access
+#  define __NR_access 33
+# endif
+# ifndef __NR_nice
+#  define __NR_nice 34
+# endif
+# ifndef __NR_chown32
+#  define __NR_chown32 35
+# endif
+# ifndef __NR_sync
+#  define __NR_sync 36
+# endif
+# ifndef __NR_kill
+#  define __NR_kill 37
+# endif
+# ifndef __NR_stat
+#  define __NR_stat 38
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile 39
+# endif
+# ifndef __NR_lstat
+#  define __NR_lstat 40
+# endif
+# ifndef __NR_dup
+#  define __NR_dup 41
+# endif
+# ifndef __NR_pipe
+#  define __NR_pipe 42
+# endif
+# ifndef __NR_times
+#  define __NR_times 43
+# endif
+# ifndef __NR_getuid32
+#  define __NR_getuid32 44
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 45
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid 46
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid 47
+# endif
+# ifndef __NR_signal
+#  define __NR_signal 48
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid 49
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid 50
+# endif
+# ifndef __NR_acct
+#  define __NR_acct 51
+# endif
+# ifndef __NR_getgid32
+#  define __NR_getgid32 53
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 54
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot 55
+# endif
+# ifndef __NR_mmap2
+#  define __NR_mmap2 56
+# endif
+# ifndef __NR_symlink
+#  define __NR_symlink 57
+# endif
+# ifndef __NR_readlink
+#  define __NR_readlink 58
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 59
+# endif
+# ifndef __NR_umask
+#  define __NR_umask 60
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot 61
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat 62
+# endif
+# ifndef __NR_fstat64
+#  define __NR_fstat64 63
+# endif
+# ifndef __NR_getpagesize
+#  define __NR_getpagesize 64
+# endif
+# ifndef __NR_msync
+#  define __NR_msync 65
+# endif
+# ifndef __NR_vfork
+#  define __NR_vfork 66
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 67
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 68
+# endif
+# ifndef __NR_geteuid32
+#  define __NR_geteuid32 69
+# endif
+# ifndef __NR_getegid32
+#  define __NR_getegid32 70
+# endif
+# ifndef __NR_mmap
+#  define __NR_mmap 71
+# endif
+# ifndef __NR_setreuid32
+#  define __NR_setreuid32 72
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap 73
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect 74
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise 75
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup 76
+# endif
+# ifndef __NR_truncate64
+#  define __NR_truncate64 77
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore 78
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups 79
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups 80
+# endif
+# ifndef __NR_getpgrp
+#  define __NR_getpgrp 81
+# endif
+# ifndef __NR_setgroups32
+#  define __NR_setgroups32 82
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer 83
+# endif
+# ifndef __NR_ftruncate64
+#  define __NR_ftruncate64 84
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon 85
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer 86
+# endif
+# ifndef __NR_setuid32
+#  define __NR_setuid32 87
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname 88
+# endif
+# ifndef __NR_setgid32
+#  define __NR_setgid32 89
+# endif
+# ifndef __NR_dup2
+#  define __NR_dup2 90
+# endif
+# ifndef __NR_setfsuid32
+#  define __NR_setfsuid32 91
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl 92
+# endif
+# ifndef __NR_select
+#  define __NR_select 93
+# endif
+# ifndef __NR_setfsgid32
+#  define __NR_setfsgid32 94
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync 95
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority 96
+# endif
+# ifndef __NR_socket
+#  define __NR_socket 97
+# endif
+# ifndef __NR_connect
+#  define __NR_connect 98
+# endif
+# ifndef __NR_accept
+#  define __NR_accept 99
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority 100
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 101
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 102
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask 103
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 104
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 105
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 106
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend 107
+# endif
+# ifndef __NR_setresuid32
+#  define __NR_setresuid32 108
+# endif
+# ifndef __NR_getresuid32
+#  define __NR_getresuid32 109
+# endif
+# ifndef __NR_setresgid32
+#  define __NR_setresgid32 110
+# endif
+# ifndef __NR_getresgid32
+#  define __NR_getresgid32 111
+# endif
+# ifndef __NR_setregid32
+#  define __NR_setregid32 112
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 113
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 114
+# endif
+# ifndef __NR_getgroups32
+#  define __NR_getgroups32 115
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday 116
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage 117
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 118
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd 119
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 120
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 121
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday 122
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown 123
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod 124
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 125
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid 126
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid 127
+# endif
+# ifndef __NR_rename
+#  define __NR_rename 128
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate 129
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate 130
+# endif
+# ifndef __NR_flock
+#  define __NR_flock 131
+# endif
+# ifndef __NR_lstat64
+#  define __NR_lstat64 132
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto 133
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown 134
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair 135
+# endif
+# ifndef __NR_mkdir
+#  define __NR_mkdir 136
+# endif
+# ifndef __NR_rmdir
+#  define __NR_rmdir 137
+# endif
+# ifndef __NR_utimes
+#  define __NR_utimes 138
+# endif
+# ifndef __NR_stat64
+#  define __NR_stat64 139
+# endif
+# ifndef __NR_sendfile64
+#  define __NR_sendfile64 140
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername 141
+# endif
+# ifndef __NR_futex
+#  define __NR_futex 142
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid 143
+# endif
+# ifndef __NR_getrlimit
+#  define __NR_getrlimit 144
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit 145
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root 146
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl 147
+# endif
+# ifndef __NR_pciconfig_read
+#  define __NR_pciconfig_read 148
+# endif
+# ifndef __NR_pciconfig_write
+#  define __NR_pciconfig_write 149
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname 150
+# endif
+# ifndef __NR_inotify_init
+#  define __NR_inotify_init 151
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch 152
+# endif
+# ifndef __NR_poll
+#  define __NR_poll 153
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 154
+# endif
+# ifndef __NR_fcntl64
+#  define __NR_fcntl64 155
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch 156
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs 157
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs 158
+# endif
+# ifndef __NR_umount
+#  define __NR_umount 159
+# endif
+# ifndef __NR_sched_set_affinity
+#  define __NR_sched_set_affinity 160
+# endif
+# ifndef __NR_sched_get_affinity
+#  define __NR_sched_get_affinity 161
+# endif
+# ifndef __NR_getdomainname
+#  define __NR_getdomainname 162
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname 163
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl 165
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address 166
+# endif
+# ifndef __NR_mount
+#  define __NR_mount 167
+# endif
+# ifndef __NR_ustat
+#  define __NR_ustat 168
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr 169
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr 170
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr 171
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr 172
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr 173
+# endif
+# ifndef __NR_getdents
+#  define __NR_getdents 174
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid 175
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir 176
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr 177
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr 178
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr 179
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr 180
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr 181
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr 182
+# endif
+# ifndef __NR_sigpending
+#  define __NR_sigpending 183
+# endif
+# ifndef __NR_query_module
+#  define __NR_query_module 184
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid 185
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr 186
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill 187
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group 188
+# endif
+# ifndef __NR_uname
+#  define __NR_uname 189
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module 190
+# endif
+# ifndef __NR_personality
+#  define __NR_personality 191
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages 192
+# endif
+# ifndef __NR_epoll_create
+#  define __NR_epoll_create 193
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl 194
+# endif
+# ifndef __NR_epoll_wait
+#  define __NR_epoll_wait 195
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set 196
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid 197
+# endif
+# ifndef __NR_sigaction
+#  define __NR_sigaction 198
+# endif
+# ifndef __NR_sgetmask
+#  define __NR_sgetmask 199
+# endif
+# ifndef __NR_ssetmask
+#  define __NR_ssetmask 200
+# endif
+# ifndef __NR_sigsuspend
+#  define __NR_sigsuspend 201
+# endif
+# ifndef __NR_oldlstat
+#  define __NR_oldlstat 202
+# endif
+# ifndef __NR_uselib
+#  define __NR_uselib 203
+# endif
+# ifndef __NR_readdir
+#  define __NR_readdir 204
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead 205
+# endif
+# ifndef __NR_socketcall
+#  define __NR_socketcall 206
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog 207
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie 208
+# endif
+# ifndef __NR_fadvise64
+#  define __NR_fadvise64 209
+# endif
+# ifndef __NR_fadvise64_64
+#  define __NR_fadvise64_64 210
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill 211
+# endif
+# ifndef __NR_waitpid
+#  define __NR_waitpid 212
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff 213
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo 214
+# endif
+# ifndef __NR_ipc
+#  define __NR_ipc 215
+# endif
+# ifndef __NR_sigreturn
+#  define __NR_sigreturn 216
+# endif
+# ifndef __NR_clone
+#  define __NR_clone 217
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get 218
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex 219
+# endif
+# ifndef __NR_sigprocmask
+#  define __NR_sigprocmask 220
+# endif
+# ifndef __NR_create_module
+#  define __NR_create_module 221
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module 222
+# endif
+# ifndef __NR_get_kernel_syms
+#  define __NR_get_kernel_syms 223
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid 224
+# endif
+# ifndef __NR_bdflush
+#  define __NR_bdflush 225
+# endif
+# ifndef __NR_sysfs
+#  define __NR_sysfs 226
+# endif
+# ifndef __NR_afs_syscall
+#  define __NR_afs_syscall 227
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid 228
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid 229
+# endif
+# ifndef __NR__newselect
+#  define __NR__newselect 230
+# endif
+# ifndef __NR_time
+#  define __NR_time 231
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 232
+# endif
+# ifndef __NR_stime
+#  define __NR_stime 233
+# endif
+# ifndef __NR_statfs64
+#  define __NR_statfs64 234
+# endif
+# ifndef __NR_fstatfs64
+#  define __NR_fstatfs64 235
+# endif
+# ifndef __NR__llseek
+#  define __NR__llseek 236
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock 237
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock 238
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall 239
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall 240
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam 241
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam 242
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler 243
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler 244
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield 245
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max 246
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min 247
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval 248
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep 249
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap 250
+# endif
+# ifndef __NR__sysctl
+#  define __NR__sysctl 251
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid 252
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync 253
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl 254
+# endif
+# ifndef __NR_sync_file_range
+#  define __NR_sync_file_range 255
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime 256
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime 257
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres 258
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep 259
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity 260
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity 261
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime 262
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime 263
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun 264
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete 265
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 266
+# endif
+# ifndef __NR_vserver
+#  define __NR_vserver 267
+# endif
+# ifndef __NR_io_setup
+#  define __NR_io_setup 268
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy 269
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 270
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel 271
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents 272
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open 273
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink 274
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend 275
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive 276
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 277
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr 278
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 279
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 280
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key 281
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key 282
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl 283
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 284
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat 285
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat 286
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat 287
+# endif
+# ifndef __NR_futimesat
+#  define __NR_futimesat 288
+# endif
+# ifndef __NR_fstatat64
+#  define __NR_fstatat64 289
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat 290
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat 291
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat 292
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat 293
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat 294
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat 295
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat 296
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 297
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll 298
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare 299
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 300
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 301
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages 302
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind 303
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy 304
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy 305
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 306
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 307
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu 308
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait 309
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat 310
+# endif
+# ifndef __NR_signalfd
+#  define __NR_signalfd 311
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create 312
+# endif
+# ifndef __NR_eventfd
+#  define __NR_eventfd 313
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate 314
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime 315
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime 316
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 317
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 318
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 319
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 320
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 321
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 322
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 323
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 324
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 325
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 326
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open 327
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 328
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init 329
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark 330
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 331
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at 332
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at 333
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime 334
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 335
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 336
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 337
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 338
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 339
+# endif
+# ifndef __NR_kern_features
+#  define __NR_kern_features 340
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp 341
+# endif
+# ifndef __NR_finit_module
+#  define __NR_finit_module 342
+# endif
+# ifndef __NR_sched_setattr
+#  define __NR_sched_setattr 343
+# endif
+# ifndef __NR_sched_getattr
+#  define __NR_sched_getattr 344
+# endif
+# ifndef __NR_renameat2
+#  define __NR_renameat2 345
+# endif
+# ifndef __NR_seccomp
+#  define __NR_seccomp 346
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom 347
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 348
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf 349
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 350
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 351
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd 352
+# endif
+# ifndef __NR_bind
+#  define __NR_bind 353
+# endif
+# ifndef __NR_listen
+#  define __NR_listen 354
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 355
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 356
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 357
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 358
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 359
+# endif
+# ifndef __NR_statx
+#  define __NR_statx 360
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents 361
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect 362
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc 363
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free 364
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq 365
+# endif
+# ifndef __NR_semget
+#  define __NR_semget 393
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl 394
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget 395
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl 396
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat 397
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt 398
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget 399
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd 400
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv 401
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl 402
+# endif
+# ifndef __NR_clock_gettime64
+#  define __NR_clock_gettime64 403
+# endif
+# ifndef __NR_clock_settime64
+#  define __NR_clock_settime64 404
+# endif
+# ifndef __NR_clock_adjtime64
+#  define __NR_clock_adjtime64 405
+# endif
+# ifndef __NR_clock_getres_time64
+#  define __NR_clock_getres_time64 406
+# endif
+# ifndef __NR_clock_nanosleep_time64
+#  define __NR_clock_nanosleep_time64 407
+# endif
+# ifndef __NR_timer_gettime64
+#  define __NR_timer_gettime64 408
+# endif
+# ifndef __NR_timer_settime64
+#  define __NR_timer_settime64 409
+# endif
+# ifndef __NR_timerfd_gettime64
+#  define __NR_timerfd_gettime64 410
+# endif
+# ifndef __NR_timerfd_settime64
+#  define __NR_timerfd_settime64 411
+# endif
+# ifndef __NR_utimensat_time64
+#  define __NR_utimensat_time64 412
+# endif
+# ifndef __NR_pselect6_time64
+#  define __NR_pselect6_time64 413
+# endif
+# ifndef __NR_ppoll_time64
+#  define __NR_ppoll_time64 414
+# endif
+# ifndef __NR_io_pgetevents_time64
+#  define __NR_io_pgetevents_time64 416
+# endif
+# ifndef __NR_recvmmsg_time64
+#  define __NR_recvmmsg_time64 417
+# endif
+# ifndef __NR_mq_timedsend_time64
+#  define __NR_mq_timedsend_time64 418
+# endif
+# ifndef __NR_mq_timedreceive_time64
+#  define __NR_mq_timedreceive_time64 419
+# endif
+# ifndef __NR_semtimedop_time64
+#  define __NR_semtimedop_time64 420
+# endif
+# ifndef __NR_rt_sigtimedwait_time64
+#  define __NR_rt_sigtimedwait_time64 421
+# endif
+# ifndef __NR_futex_time64
+#  define __NR_futex_time64 422
+# endif
+# ifndef __NR_sched_rr_get_interval_time64
+#  define __NR_sched_rr_get_interval_time64 423
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 424
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 425
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 426
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 427
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 428
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 429
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 430
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 431
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 432
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 433
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 434
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 436
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 437
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd 438
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 439
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 441
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 443
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 444
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 445
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 446
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 449
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 451
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 452
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 462
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 457
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 458
+# endif
+#endif
+
+
+#ifdef __x86_64__
+# ifndef __NR_read
+#  define __NR_read 0
+# endif
+# ifndef __NR_write
+#  define __NR_write 1
+# endif
+# ifndef __NR_open
+#  define __NR_open 2
+# endif
+# ifndef __NR_close
+#  define __NR_close 3
+# endif
+# ifndef __NR_stat
+#  define __NR_stat 4
+# endif
+# ifndef __NR_fstat
+#  define __NR_fstat 5
+# endif
+# ifndef __NR_lstat
+#  define __NR_lstat 6
+# endif
+# ifndef __NR_poll
+#  define __NR_poll 7
+# endif
+# ifndef __NR_lseek
+#  define __NR_lseek 8
+# endif
+# ifndef __NR_mmap
+#  define __NR_mmap 9
+# endif
+# ifndef __NR_mprotect
+#  define __NR_mprotect 10
+# endif
+# ifndef __NR_munmap
+#  define __NR_munmap 11
+# endif
+# ifndef __NR_brk
+#  define __NR_brk 12
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 13
+# endif
+# ifndef __NR_rt_sigprocmask
+#  define __NR_rt_sigprocmask 14
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 15
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 16
+# endif
+# ifndef __NR_pread64
+#  define __NR_pread64 17
+# endif
+# ifndef __NR_pwrite64
+#  define __NR_pwrite64 18
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 19
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 20
+# endif
+# ifndef __NR_access
+#  define __NR_access 21
+# endif
+# ifndef __NR_pipe
+#  define __NR_pipe 22
+# endif
+# ifndef __NR_select
+#  define __NR_select 23
+# endif
+# ifndef __NR_sched_yield
+#  define __NR_sched_yield 24
+# endif
+# ifndef __NR_mremap
+#  define __NR_mremap 25
+# endif
+# ifndef __NR_msync
+#  define __NR_msync 26
+# endif
+# ifndef __NR_mincore
+#  define __NR_mincore 27
+# endif
+# ifndef __NR_madvise
+#  define __NR_madvise 28
+# endif
+# ifndef __NR_shmget
+#  define __NR_shmget 29
+# endif
+# ifndef __NR_shmat
+#  define __NR_shmat 30
+# endif
+# ifndef __NR_shmctl
+#  define __NR_shmctl 31
+# endif
+# ifndef __NR_dup
+#  define __NR_dup 32
+# endif
+# ifndef __NR_dup2
+#  define __NR_dup2 33
+# endif
+# ifndef __NR_pause
+#  define __NR_pause 34
+# endif
+# ifndef __NR_nanosleep
+#  define __NR_nanosleep 35
+# endif
+# ifndef __NR_getitimer
+#  define __NR_getitimer 36
+# endif
+# ifndef __NR_alarm
+#  define __NR_alarm 37
+# endif
+# ifndef __NR_setitimer
+#  define __NR_setitimer 38
+# endif
+# ifndef __NR_getpid
+#  define __NR_getpid 39
+# endif
+# ifndef __NR_sendfile
+#  define __NR_sendfile 40
+# endif
+# ifndef __NR_socket
+#  define __NR_socket 41
+# endif
+# ifndef __NR_connect
+#  define __NR_connect 42
+# endif
+# ifndef __NR_accept
+#  define __NR_accept 43
+# endif
+# ifndef __NR_sendto
+#  define __NR_sendto 44
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 45
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 46
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 47
+# endif
+# ifndef __NR_shutdown
+#  define __NR_shutdown 48
+# endif
+# ifndef __NR_bind
+#  define __NR_bind 49
+# endif
+# ifndef __NR_listen
+#  define __NR_listen 50
+# endif
+# ifndef __NR_getsockname
+#  define __NR_getsockname 51
+# endif
+# ifndef __NR_getpeername
+#  define __NR_getpeername 52
+# endif
+# ifndef __NR_socketpair
+#  define __NR_socketpair 53
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 54
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 55
+# endif
+# ifndef __NR_clone
+#  define __NR_clone 56
+# endif
+# ifndef __NR_fork
+#  define __NR_fork 57
+# endif
+# ifndef __NR_vfork
+#  define __NR_vfork 58
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 59
+# endif
+# ifndef __NR_exit
+#  define __NR_exit 60
+# endif
+# ifndef __NR_wait4
+#  define __NR_wait4 61
+# endif
+# ifndef __NR_kill
+#  define __NR_kill 62
+# endif
+# ifndef __NR_uname
+#  define __NR_uname 63
+# endif
+# ifndef __NR_semget
+#  define __NR_semget 64
+# endif
+# ifndef __NR_semop
+#  define __NR_semop 65
+# endif
+# ifndef __NR_semctl
+#  define __NR_semctl 66
+# endif
+# ifndef __NR_shmdt
+#  define __NR_shmdt 67
+# endif
+# ifndef __NR_msgget
+#  define __NR_msgget 68
+# endif
+# ifndef __NR_msgsnd
+#  define __NR_msgsnd 69
+# endif
+# ifndef __NR_msgrcv
+#  define __NR_msgrcv 70
+# endif
+# ifndef __NR_msgctl
+#  define __NR_msgctl 71
+# endif
+# ifndef __NR_fcntl
+#  define __NR_fcntl 72
+# endif
+# ifndef __NR_flock
+#  define __NR_flock 73
+# endif
+# ifndef __NR_fsync
+#  define __NR_fsync 74
+# endif
+# ifndef __NR_fdatasync
+#  define __NR_fdatasync 75
+# endif
+# ifndef __NR_truncate
+#  define __NR_truncate 76
+# endif
+# ifndef __NR_ftruncate
+#  define __NR_ftruncate 77
+# endif
+# ifndef __NR_getdents
+#  define __NR_getdents 78
+# endif
+# ifndef __NR_getcwd
+#  define __NR_getcwd 79
+# endif
+# ifndef __NR_chdir
+#  define __NR_chdir 80
+# endif
+# ifndef __NR_fchdir
+#  define __NR_fchdir 81
+# endif
+# ifndef __NR_rename
+#  define __NR_rename 82
+# endif
+# ifndef __NR_mkdir
+#  define __NR_mkdir 83
+# endif
+# ifndef __NR_rmdir
+#  define __NR_rmdir 84
+# endif
+# ifndef __NR_creat
+#  define __NR_creat 85
+# endif
+# ifndef __NR_link
+#  define __NR_link 86
+# endif
+# ifndef __NR_unlink
+#  define __NR_unlink 87
+# endif
+# ifndef __NR_symlink
+#  define __NR_symlink 88
+# endif
+# ifndef __NR_readlink
+#  define __NR_readlink 89
+# endif
+# ifndef __NR_chmod
+#  define __NR_chmod 90
+# endif
+# ifndef __NR_fchmod
+#  define __NR_fchmod 91
+# endif
+# ifndef __NR_chown
+#  define __NR_chown 92
+# endif
+# ifndef __NR_fchown
+#  define __NR_fchown 93
+# endif
+# ifndef __NR_lchown
+#  define __NR_lchown 94
+# endif
+# ifndef __NR_umask
+#  define __NR_umask 95
+# endif
+# ifndef __NR_gettimeofday
+#  define __NR_gettimeofday 96
+# endif
+# ifndef __NR_getrlimit
+#  define __NR_getrlimit 97
+# endif
+# ifndef __NR_getrusage
+#  define __NR_getrusage 98
+# endif
+# ifndef __NR_sysinfo
+#  define __NR_sysinfo 99
+# endif
+# ifndef __NR_times
+#  define __NR_times 100
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 101
+# endif
+# ifndef __NR_getuid
+#  define __NR_getuid 102
+# endif
+# ifndef __NR_syslog
+#  define __NR_syslog 103
+# endif
+# ifndef __NR_getgid
+#  define __NR_getgid 104
+# endif
+# ifndef __NR_setuid
+#  define __NR_setuid 105
+# endif
+# ifndef __NR_setgid
+#  define __NR_setgid 106
+# endif
+# ifndef __NR_geteuid
+#  define __NR_geteuid 107
+# endif
+# ifndef __NR_getegid
+#  define __NR_getegid 108
+# endif
+# ifndef __NR_setpgid
+#  define __NR_setpgid 109
+# endif
+# ifndef __NR_getppid
+#  define __NR_getppid 110
+# endif
+# ifndef __NR_getpgrp
+#  define __NR_getpgrp 111
+# endif
+# ifndef __NR_setsid
+#  define __NR_setsid 112
+# endif
+# ifndef __NR_setreuid
+#  define __NR_setreuid 113
+# endif
+# ifndef __NR_setregid
+#  define __NR_setregid 114
+# endif
+# ifndef __NR_getgroups
+#  define __NR_getgroups 115
+# endif
+# ifndef __NR_setgroups
+#  define __NR_setgroups 116
+# endif
+# ifndef __NR_setresuid
+#  define __NR_setresuid 117
+# endif
+# ifndef __NR_getresuid
+#  define __NR_getresuid 118
+# endif
+# ifndef __NR_setresgid
+#  define __NR_setresgid 119
+# endif
+# ifndef __NR_getresgid
+#  define __NR_getresgid 120
+# endif
+# ifndef __NR_getpgid
+#  define __NR_getpgid 121
+# endif
+# ifndef __NR_setfsuid
+#  define __NR_setfsuid 122
+# endif
+# ifndef __NR_setfsgid
+#  define __NR_setfsgid 123
+# endif
+# ifndef __NR_getsid
+#  define __NR_getsid 124
+# endif
+# ifndef __NR_capget
+#  define __NR_capget 125
+# endif
+# ifndef __NR_capset
+#  define __NR_capset 126
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 127
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 128
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 129
+# endif
+# ifndef __NR_rt_sigsuspend
+#  define __NR_rt_sigsuspend 130
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 131
+# endif
+# ifndef __NR_utime
+#  define __NR_utime 132
+# endif
+# ifndef __NR_mknod
+#  define __NR_mknod 133
+# endif
+# ifndef __NR_uselib
+#  define __NR_uselib 134
+# endif
+# ifndef __NR_personality
+#  define __NR_personality 135
+# endif
+# ifndef __NR_ustat
+#  define __NR_ustat 136
+# endif
+# ifndef __NR_statfs
+#  define __NR_statfs 137
+# endif
+# ifndef __NR_fstatfs
+#  define __NR_fstatfs 138
+# endif
+# ifndef __NR_sysfs
+#  define __NR_sysfs 139
+# endif
+# ifndef __NR_getpriority
+#  define __NR_getpriority 140
+# endif
+# ifndef __NR_setpriority
+#  define __NR_setpriority 141
+# endif
+# ifndef __NR_sched_setparam
+#  define __NR_sched_setparam 142
+# endif
+# ifndef __NR_sched_getparam
+#  define __NR_sched_getparam 143
+# endif
+# ifndef __NR_sched_setscheduler
+#  define __NR_sched_setscheduler 144
+# endif
+# ifndef __NR_sched_getscheduler
+#  define __NR_sched_getscheduler 145
+# endif
+# ifndef __NR_sched_get_priority_max
+#  define __NR_sched_get_priority_max 146
+# endif
+# ifndef __NR_sched_get_priority_min
+#  define __NR_sched_get_priority_min 147
+# endif
+# ifndef __NR_sched_rr_get_interval
+#  define __NR_sched_rr_get_interval 148
+# endif
+# ifndef __NR_mlock
+#  define __NR_mlock 149
+# endif
+# ifndef __NR_munlock
+#  define __NR_munlock 150
+# endif
+# ifndef __NR_mlockall
+#  define __NR_mlockall 151
+# endif
+# ifndef __NR_munlockall
+#  define __NR_munlockall 152
+# endif
+# ifndef __NR_vhangup
+#  define __NR_vhangup 153
+# endif
+# ifndef __NR_modify_ldt
+#  define __NR_modify_ldt 154
+# endif
+# ifndef __NR_pivot_root
+#  define __NR_pivot_root 155
+# endif
+# ifndef __NR__sysctl
+#  define __NR__sysctl 156
+# endif
+# ifndef __NR_prctl
+#  define __NR_prctl 157
+# endif
+# ifndef __NR_arch_prctl
+#  define __NR_arch_prctl 158
+# endif
+# ifndef __NR_adjtimex
+#  define __NR_adjtimex 159
+# endif
+# ifndef __NR_setrlimit
+#  define __NR_setrlimit 160
+# endif
+# ifndef __NR_chroot
+#  define __NR_chroot 161
+# endif
+# ifndef __NR_sync
+#  define __NR_sync 162
+# endif
+# ifndef __NR_acct
+#  define __NR_acct 163
+# endif
+# ifndef __NR_settimeofday
+#  define __NR_settimeofday 164
+# endif
+# ifndef __NR_mount
+#  define __NR_mount 165
+# endif
+# ifndef __NR_umount2
+#  define __NR_umount2 166
+# endif
+# ifndef __NR_swapon
+#  define __NR_swapon 167
+# endif
+# ifndef __NR_swapoff
+#  define __NR_swapoff 168
+# endif
+# ifndef __NR_reboot
+#  define __NR_reboot 169
+# endif
+# ifndef __NR_sethostname
+#  define __NR_sethostname 170
+# endif
+# ifndef __NR_setdomainname
+#  define __NR_setdomainname 171
+# endif
+# ifndef __NR_iopl
+#  define __NR_iopl 172
+# endif
+# ifndef __NR_ioperm
+#  define __NR_ioperm 173
+# endif
+# ifndef __NR_create_module
+#  define __NR_create_module 174
+# endif
+# ifndef __NR_init_module
+#  define __NR_init_module 175
+# endif
+# ifndef __NR_delete_module
+#  define __NR_delete_module 176
+# endif
+# ifndef __NR_get_kernel_syms
+#  define __NR_get_kernel_syms 177
+# endif
+# ifndef __NR_query_module
+#  define __NR_query_module 178
+# endif
+# ifndef __NR_quotactl
+#  define __NR_quotactl 179
+# endif
+# ifndef __NR_nfsservctl
+#  define __NR_nfsservctl 180
+# endif
+# ifndef __NR_getpmsg
+#  define __NR_getpmsg 181
+# endif
+# ifndef __NR_putpmsg
+#  define __NR_putpmsg 182
+# endif
+# ifndef __NR_afs_syscall
+#  define __NR_afs_syscall 183
+# endif
+# ifndef __NR_tuxcall
+#  define __NR_tuxcall 184
+# endif
+# ifndef __NR_security
+#  define __NR_security 185
+# endif
+# ifndef __NR_gettid
+#  define __NR_gettid 186
+# endif
+# ifndef __NR_readahead
+#  define __NR_readahead 187
+# endif
+# ifndef __NR_setxattr
+#  define __NR_setxattr 188
+# endif
+# ifndef __NR_lsetxattr
+#  define __NR_lsetxattr 189
+# endif
+# ifndef __NR_fsetxattr
+#  define __NR_fsetxattr 190
+# endif
+# ifndef __NR_getxattr
+#  define __NR_getxattr 191
+# endif
+# ifndef __NR_lgetxattr
+#  define __NR_lgetxattr 192
+# endif
+# ifndef __NR_fgetxattr
+#  define __NR_fgetxattr 193
+# endif
+# ifndef __NR_listxattr
+#  define __NR_listxattr 194
+# endif
+# ifndef __NR_llistxattr
+#  define __NR_llistxattr 195
+# endif
+# ifndef __NR_flistxattr
+#  define __NR_flistxattr 196
+# endif
+# ifndef __NR_removexattr
+#  define __NR_removexattr 197
+# endif
+# ifndef __NR_lremovexattr
+#  define __NR_lremovexattr 198
+# endif
+# ifndef __NR_fremovexattr
+#  define __NR_fremovexattr 199
+# endif
+# ifndef __NR_tkill
+#  define __NR_tkill 200
+# endif
+# ifndef __NR_time
+#  define __NR_time 201
+# endif
+# ifndef __NR_futex
+#  define __NR_futex 202
+# endif
+# ifndef __NR_sched_setaffinity
+#  define __NR_sched_setaffinity 203
+# endif
+# ifndef __NR_sched_getaffinity
+#  define __NR_sched_getaffinity 204
+# endif
+# ifndef __NR_set_thread_area
+#  define __NR_set_thread_area 205
+# endif
+# ifndef __NR_io_setup
+#  define __NR_io_setup 206
+# endif
+# ifndef __NR_io_destroy
+#  define __NR_io_destroy 207
+# endif
+# ifndef __NR_io_getevents
+#  define __NR_io_getevents 208
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 209
+# endif
+# ifndef __NR_io_cancel
+#  define __NR_io_cancel 210
+# endif
+# ifndef __NR_get_thread_area
+#  define __NR_get_thread_area 211
+# endif
+# ifndef __NR_lookup_dcookie
+#  define __NR_lookup_dcookie 212
+# endif
+# ifndef __NR_epoll_create
+#  define __NR_epoll_create 213
+# endif
+# ifndef __NR_epoll_ctl_old
+#  define __NR_epoll_ctl_old 214
+# endif
+# ifndef __NR_epoll_wait_old
+#  define __NR_epoll_wait_old 215
+# endif
+# ifndef __NR_remap_file_pages
+#  define __NR_remap_file_pages 216
+# endif
+# ifndef __NR_getdents64
+#  define __NR_getdents64 217
+# endif
+# ifndef __NR_set_tid_address
+#  define __NR_set_tid_address 218
+# endif
+# ifndef __NR_restart_syscall
+#  define __NR_restart_syscall 219
+# endif
+# ifndef __NR_semtimedop
+#  define __NR_semtimedop 220
+# endif
+# ifndef __NR_fadvise64
+#  define __NR_fadvise64 221
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 222
+# endif
+# ifndef __NR_timer_settime
+#  define __NR_timer_settime 223
+# endif
+# ifndef __NR_timer_gettime
+#  define __NR_timer_gettime 224
+# endif
+# ifndef __NR_timer_getoverrun
+#  define __NR_timer_getoverrun 225
+# endif
+# ifndef __NR_timer_delete
+#  define __NR_timer_delete 226
+# endif
+# ifndef __NR_clock_settime
+#  define __NR_clock_settime 227
+# endif
+# ifndef __NR_clock_gettime
+#  define __NR_clock_gettime 228
+# endif
+# ifndef __NR_clock_getres
+#  define __NR_clock_getres 229
+# endif
+# ifndef __NR_clock_nanosleep
+#  define __NR_clock_nanosleep 230
+# endif
+# ifndef __NR_exit_group
+#  define __NR_exit_group 231
+# endif
+# ifndef __NR_epoll_wait
+#  define __NR_epoll_wait 232
+# endif
+# ifndef __NR_epoll_ctl
+#  define __NR_epoll_ctl 233
+# endif
+# ifndef __NR_tgkill
+#  define __NR_tgkill 234
+# endif
+# ifndef __NR_utimes
+#  define __NR_utimes 235
+# endif
+# ifndef __NR_vserver
+#  define __NR_vserver 236
+# endif
+# ifndef __NR_mbind
+#  define __NR_mbind 237
+# endif
+# ifndef __NR_set_mempolicy
+#  define __NR_set_mempolicy 238
+# endif
+# ifndef __NR_get_mempolicy
+#  define __NR_get_mempolicy 239
+# endif
+# ifndef __NR_mq_open
+#  define __NR_mq_open 240
+# endif
+# ifndef __NR_mq_unlink
+#  define __NR_mq_unlink 241
+# endif
+# ifndef __NR_mq_timedsend
+#  define __NR_mq_timedsend 242
+# endif
+# ifndef __NR_mq_timedreceive
+#  define __NR_mq_timedreceive 243
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 244
+# endif
+# ifndef __NR_mq_getsetattr
+#  define __NR_mq_getsetattr 245
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 246
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 247
+# endif
+# ifndef __NR_add_key
+#  define __NR_add_key 248
+# endif
+# ifndef __NR_request_key
+#  define __NR_request_key 249
+# endif
+# ifndef __NR_keyctl
+#  define __NR_keyctl 250
+# endif
+# ifndef __NR_ioprio_set
+#  define __NR_ioprio_set 251
+# endif
+# ifndef __NR_ioprio_get
+#  define __NR_ioprio_get 252
+# endif
+# ifndef __NR_inotify_init
+#  define __NR_inotify_init 253
+# endif
+# ifndef __NR_inotify_add_watch
+#  define __NR_inotify_add_watch 254
+# endif
+# ifndef __NR_inotify_rm_watch
+#  define __NR_inotify_rm_watch 255
+# endif
+# ifndef __NR_migrate_pages
+#  define __NR_migrate_pages 256
+# endif
+# ifndef __NR_openat
+#  define __NR_openat 257
+# endif
+# ifndef __NR_mkdirat
+#  define __NR_mkdirat 258
+# endif
+# ifndef __NR_mknodat
+#  define __NR_mknodat 259
+# endif
+# ifndef __NR_fchownat
+#  define __NR_fchownat 260
+# endif
+# ifndef __NR_futimesat
+#  define __NR_futimesat 261
+# endif
+# ifndef __NR_newfstatat
+#  define __NR_newfstatat 262
+# endif
+# ifndef __NR_unlinkat
+#  define __NR_unlinkat 263
+# endif
+# ifndef __NR_renameat
+#  define __NR_renameat 264
+# endif
+# ifndef __NR_linkat
+#  define __NR_linkat 265
+# endif
+# ifndef __NR_symlinkat
+#  define __NR_symlinkat 266
+# endif
+# ifndef __NR_readlinkat
+#  define __NR_readlinkat 267
+# endif
+# ifndef __NR_fchmodat
+#  define __NR_fchmodat 268
+# endif
+# ifndef __NR_faccessat
+#  define __NR_faccessat 269
+# endif
+# ifndef __NR_pselect6
+#  define __NR_pselect6 270
+# endif
+# ifndef __NR_ppoll
+#  define __NR_ppoll 271
+# endif
+# ifndef __NR_unshare
+#  define __NR_unshare 272
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 273
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 274
+# endif
+# ifndef __NR_splice
+#  define __NR_splice 275
+# endif
+# ifndef __NR_tee
+#  define __NR_tee 276
+# endif
+# ifndef __NR_sync_file_range
+#  define __NR_sync_file_range 277
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 278
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 279
+# endif
+# ifndef __NR_utimensat
+#  define __NR_utimensat 280
+# endif
+# ifndef __NR_epoll_pwait
+#  define __NR_epoll_pwait 281
+# endif
+# ifndef __NR_signalfd
+#  define __NR_signalfd 282
+# endif
+# ifndef __NR_timerfd_create
+#  define __NR_timerfd_create 283
+# endif
+# ifndef __NR_eventfd
+#  define __NR_eventfd 284
+# endif
+# ifndef __NR_fallocate
+#  define __NR_fallocate 285
+# endif
+# ifndef __NR_timerfd_settime
+#  define __NR_timerfd_settime 286
+# endif
+# ifndef __NR_timerfd_gettime
+#  define __NR_timerfd_gettime 287
+# endif
+# ifndef __NR_accept4
+#  define __NR_accept4 288
+# endif
+# ifndef __NR_signalfd4
+#  define __NR_signalfd4 289
+# endif
+# ifndef __NR_eventfd2
+#  define __NR_eventfd2 290
+# endif
+# ifndef __NR_epoll_create1
+#  define __NR_epoll_create1 291
+# endif
+# ifndef __NR_dup3
+#  define __NR_dup3 292
+# endif
+# ifndef __NR_pipe2
+#  define __NR_pipe2 293
+# endif
+# ifndef __NR_inotify_init1
+#  define __NR_inotify_init1 294
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 295
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 296
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 297
+# endif
+# ifndef __NR_perf_event_open
+#  define __NR_perf_event_open 298
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 299
+# endif
+# ifndef __NR_fanotify_init
+#  define __NR_fanotify_init 300
+# endif
+# ifndef __NR_fanotify_mark
+#  define __NR_fanotify_mark 301
+# endif
+# ifndef __NR_prlimit64
+#  define __NR_prlimit64 302
+# endif
+# ifndef __NR_name_to_handle_at
+#  define __NR_name_to_handle_at 303
+# endif
+# ifndef __NR_open_by_handle_at
+#  define __NR_open_by_handle_at 304
+# endif
+# ifndef __NR_clock_adjtime
+#  define __NR_clock_adjtime 305
+# endif
+# ifndef __NR_syncfs
+#  define __NR_syncfs 306
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 307
+# endif
+# ifndef __NR_setns
+#  define __NR_setns 308
+# endif
+# ifndef __NR_getcpu
+#  define __NR_getcpu 309
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 310
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 311
+# endif
+# ifndef __NR_kcmp
+#  define __NR_kcmp 312
+# endif
+# ifndef __NR_finit_module
+#  define __NR_finit_module 313
+# endif
+# ifndef __NR_sched_setattr
+#  define __NR_sched_setattr 314
+# endif
+# ifndef __NR_sched_getattr
+#  define __NR_sched_getattr 315
+# endif
+# ifndef __NR_renameat2
+#  define __NR_renameat2 316
+# endif
+# ifndef __NR_seccomp
+#  define __NR_seccomp 317
+# endif
+# ifndef __NR_getrandom
+#  define __NR_getrandom 318
+# endif
+# ifndef __NR_memfd_create
+#  define __NR_memfd_create 319
+# endif
+# ifndef __NR_kexec_file_load
+#  define __NR_kexec_file_load 320
+# endif
+# ifndef __NR_bpf
+#  define __NR_bpf 321
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 322
+# endif
+# ifndef __NR_userfaultfd
+#  define __NR_userfaultfd 323
+# endif
+# ifndef __NR_membarrier
+#  define __NR_membarrier 324
+# endif
+# ifndef __NR_mlock2
+#  define __NR_mlock2 325
+# endif
+# ifndef __NR_copy_file_range
+#  define __NR_copy_file_range 326
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 327
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 328
+# endif
+# ifndef __NR_pkey_mprotect
+#  define __NR_pkey_mprotect 329
+# endif
+# ifndef __NR_pkey_alloc
+#  define __NR_pkey_alloc 330
+# endif
+# ifndef __NR_pkey_free
+#  define __NR_pkey_free 331
+# endif
+# ifndef __NR_statx
+#  define __NR_statx 332
+# endif
+# ifndef __NR_io_pgetevents
+#  define __NR_io_pgetevents 333
+# endif
+# ifndef __NR_rseq
+#  define __NR_rseq 334
+# endif
+# ifndef __NR_pidfd_send_signal
+#  define __NR_pidfd_send_signal 424
+# endif
+# ifndef __NR_io_uring_setup
+#  define __NR_io_uring_setup 425
+# endif
+# ifndef __NR_io_uring_enter
+#  define __NR_io_uring_enter 426
+# endif
+# ifndef __NR_io_uring_register
+#  define __NR_io_uring_register 427
+# endif
+# ifndef __NR_open_tree
+#  define __NR_open_tree 428
+# endif
+# ifndef __NR_move_mount
+#  define __NR_move_mount 429
+# endif
+# ifndef __NR_fsopen
+#  define __NR_fsopen 430
+# endif
+# ifndef __NR_fsconfig
+#  define __NR_fsconfig 431
+# endif
+# ifndef __NR_fsmount
+#  define __NR_fsmount 432
+# endif
+# ifndef __NR_fspick
+#  define __NR_fspick 433
+# endif
+# ifndef __NR_pidfd_open
+#  define __NR_pidfd_open 434
+# endif
+# ifndef __NR_clone3
+#  define __NR_clone3 435
+# endif
+# ifndef __NR_close_range
+#  define __NR_close_range 436
+# endif
+# ifndef __NR_openat2
+#  define __NR_openat2 437
+# endif
+# ifndef __NR_pidfd_getfd
+#  define __NR_pidfd_getfd 438
+# endif
+# ifndef __NR_faccessat2
+#  define __NR_faccessat2 439
+# endif
+# ifndef __NR_epoll_pwait2
+#  define __NR_epoll_pwait2 441
+# endif
+# ifndef __NR_quotactl_fd
+#  define __NR_quotactl_fd 443
+# endif
+# ifndef __NR_landlock_create_ruleset
+#  define __NR_landlock_create_ruleset 444
+# endif
+# ifndef __NR_landlock_add_rule
+#  define __NR_landlock_add_rule 445
+# endif
+# ifndef __NR_landlock_restrict_self
+#  define __NR_landlock_restrict_self 446
+# endif
+# ifndef __NR_futex_waitv
+#  define __NR_futex_waitv 449
+# endif
+# ifndef __NR_cachestat
+#  define __NR_cachestat 451
+# endif
+# ifndef __NR_fchmodat2
+#  define __NR_fchmodat2 452
+# endif
+# ifndef __NR_mseal
+#  define __NR_mseal 462
+# endif
+# ifndef __NR_statmount
+#  define __NR_statmount 457
+# endif
+# ifndef __NR_listmount
+#  define __NR_listmount 458
+# endif
+# ifndef __NR_rt_sigaction
+#  define __NR_rt_sigaction 512
+# endif
+# ifndef __NR_rt_sigreturn
+#  define __NR_rt_sigreturn 513
+# endif
+# ifndef __NR_ioctl
+#  define __NR_ioctl 514
+# endif
+# ifndef __NR_readv
+#  define __NR_readv 515
+# endif
+# ifndef __NR_writev
+#  define __NR_writev 516
+# endif
+# ifndef __NR_recvfrom
+#  define __NR_recvfrom 517
+# endif
+# ifndef __NR_sendmsg
+#  define __NR_sendmsg 518
+# endif
+# ifndef __NR_recvmsg
+#  define __NR_recvmsg 519
+# endif
+# ifndef __NR_execve
+#  define __NR_execve 520
+# endif
+# ifndef __NR_ptrace
+#  define __NR_ptrace 521
+# endif
+# ifndef __NR_rt_sigpending
+#  define __NR_rt_sigpending 522
+# endif
+# ifndef __NR_rt_sigtimedwait
+#  define __NR_rt_sigtimedwait 523
+# endif
+# ifndef __NR_rt_sigqueueinfo
+#  define __NR_rt_sigqueueinfo 524
+# endif
+# ifndef __NR_sigaltstack
+#  define __NR_sigaltstack 525
+# endif
+# ifndef __NR_timer_create
+#  define __NR_timer_create 526
+# endif
+# ifndef __NR_mq_notify
+#  define __NR_mq_notify 527
+# endif
+# ifndef __NR_kexec_load
+#  define __NR_kexec_load 528
+# endif
+# ifndef __NR_waitid
+#  define __NR_waitid 529
+# endif
+# ifndef __NR_set_robust_list
+#  define __NR_set_robust_list 530
+# endif
+# ifndef __NR_get_robust_list
+#  define __NR_get_robust_list 531
+# endif
+# ifndef __NR_vmsplice
+#  define __NR_vmsplice 532
+# endif
+# ifndef __NR_move_pages
+#  define __NR_move_pages 533
+# endif
+# ifndef __NR_preadv
+#  define __NR_preadv 534
+# endif
+# ifndef __NR_pwritev
+#  define __NR_pwritev 535
+# endif
+# ifndef __NR_rt_tgsigqueueinfo
+#  define __NR_rt_tgsigqueueinfo 536
+# endif
+# ifndef __NR_recvmmsg
+#  define __NR_recvmmsg 537
+# endif
+# ifndef __NR_sendmmsg
+#  define __NR_sendmmsg 538
+# endif
+# ifndef __NR_process_vm_readv
+#  define __NR_process_vm_readv 539
+# endif
+# ifndef __NR_process_vm_writev
+#  define __NR_process_vm_writev 540
+# endif
+# ifndef __NR_setsockopt
+#  define __NR_setsockopt 541
+# endif
+# ifndef __NR_getsockopt
+#  define __NR_getsockopt 542
+# endif
+# ifndef __NR_io_setup
+#  define __NR_io_setup 543
+# endif
+# ifndef __NR_io_submit
+#  define __NR_io_submit 544
+# endif
+# ifndef __NR_execveat
+#  define __NR_execveat 545
+# endif
+# ifndef __NR_preadv2
+#  define __NR_preadv2 546
+# endif
+# ifndef __NR_pwritev2
+#  define __NR_pwritev2 547
+# endif
+#endif
+
+
+/* Common stubs */
+# ifndef __NR__llseek
+#  define __NR__llseek __LTP__NR_INVALID_SYSCALL
+# endif
